@@ -1,0 +1,63 @@
+name: Deploy production to awakeningeden.org
+
+# Manual, owner-triggered release. Builds the exact commit on main with the
+# production origin and deploys the existing `awakening-eden` Worker
+# (wrangler.production.jsonc) — the same command used for earlier releases.
+# Requires the repository secret CLOUDFLARE_API_TOKEN (Edit Cloudflare Workers).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "publish" to deploy main to awakeningeden.org'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'publish'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Enforce zero-cost hosting policy
+        run: node scripts/check-zero-cost.mjs
+
+      - name: Enforce Awakening Eden visual lock
+        run: node scripts/check-visual-lock.mjs
+
+      - name: Build production artifact
+        env:
+          AWAKENING_EDEN_PUBLIC_ORIGIN: https://awakeningeden.org
+        run: node scripts/build-cloudflare.mjs
+
+      - name: Verify November launch artwork is complete
+        run: node scripts/check-launch-artwork.mjs
+
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.122.0 deploy --config wrangler.production.jsonc --message "GitHub ${{ github.sha }}"
+
+      - name: Smoke-test the live site
+        shell: bash
+        run: |
+          set -euo pipefail
+          sleep 20
+          for route in / /start-here /living-library /work-with-benjy /sofia /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://awakeningeden.org${route}")
+            echo "${route} ${code}"
+            test "$code" = 200
+          done
