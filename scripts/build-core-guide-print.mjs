@@ -68,6 +68,17 @@ try {
     await Promise.all(Array.from(document.images, async img => {
       await img.decode();
       if(!img.naturalWidth) throw Error(img.src);
+      if (/\.svg(?:\?|$)/i.test(img.src)) return;
+      const scale = Math.min(1, 1650/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth*scale);
+      canvas.height = Math.round(img.naturalHeight*scale);
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(img,0,0,canvas.width,canvas.height);
+      img.src = canvas.toDataURL('image/jpeg',0.87);
+      await img.decode();
     }));
   });
   const file = process.argv[2] || 'Awakening-Regeneration-Guide.pdf';
