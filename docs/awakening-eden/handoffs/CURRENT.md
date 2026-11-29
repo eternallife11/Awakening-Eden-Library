@@ -1,5 +1,38 @@
 # Awakening Eden — current handoff
 
+## 29 November 2026 · Combined release #52 + #53 + #48 + #49 + #51 (Claude Code)
+
+- Owner (Benjy) asked in chat to reconcile #52, #48, #49 and #51 into one release, add handpan, kookaburra, magpie and Indian/native flutes to Lemuria, test and deploy to awakeningeden.org through the existing Cloudflare setup. #50 (Creation Studio) stays separate.
+- Release branch `claude/adoring-turing-ci16vn` (PR #52, already containing #53). Merged #48 `e44fac8`, #49 `f6231e8`, #51 `3f5d22b`. Conflicts: `CURRENT.md` (both sections kept), Work with Benjy hero (kept #51's newer owner wording; it still names food forests, orchards, water, Central Portugal, online).
+- Services published as in #51: €111 online Clarity Session, €150 Initial Land Walk, flexible help within €150–€250, roadmaps from €450 online / €650 on site, whole-property design from €1,500, indicative establishment ranges. #51 had already removed the €295 package. The €95/€225 drafts remain unpublished.
+- Lemuria: Australian magpie song (DangerLaef, dbache), native flutes (RJ Roush/CVLTIV8R, Wood_Flutes), bansuri (Ninad_P), new "Flutes & handpan" soundscape. All CC0 and credited; sources in `docs/lemuria-audio-sources-2026-11-02.md`.
+- Release fixes: thank-you page font path; public mailto links now use regenerativeeden@gmail.com.
+- Enquiry form stays in visitor-controlled email-draft mode (no Worker email secrets configured on production).
+- Pre-deploy production Worker version (rollback): `d882ecd9-ea6e-48d1-9596-0fb078a87a08` (5 Nov). Deploy result and live verification are recorded in PR #52.
+
+## 6 November · Search readiness and mobile rendering (release candidate)
+
+- Branch `codex/search-performance-nov6`, based on published PR #47 main `260967d`. Owner requested SEO/site optimization across Google, Bing, Ecosia and AI-assisted discovery; prior publication authorization remains in force. No new outreach, paid service, analytics or business profile activated.
+- Distinct titles/descriptions and matching social metadata on 13 meaningful entry pages. Consistent Organization/Person/WebPage/Service graphs describe actual published offers; Portugal and worldwide online land consulting are clear. Sofia now explains holistic/wholistic practices and everyday renewal without medical detoxification claims or invented availability/pricing.
+- Sitemap lastmod updated only for meaningfully changed pages. Crawlable source HTML/canonicals preserved. IndexNow public verification key prepared; no URL notification submitted pending exact-URL confirmation required by the indexing workflow.
+- Original typography is self-hosted with all three OFL licences. Homepage styles combine into a content-hashed asset; distant sections render on approach. Fragment/print layout remains full and section links are immediate. Actual Work with Benjy hero preload corrected. Approved artwork, Fiona privacy edits, prices and gentle Lemuria unchanged.
+- Zero-cost, visual-lock and six-artwork guards, all 13 Worker tests, focused search/font/anchor checks and 14 main-route desktop/phone Axe checks pass locally. Desktop/mobile visual previews reviewed, and new checks also pass in Firefox and WebKit. Full GitHub CI and public verification are the remaining release gates. GSC Wizard subscription errors prevent live Search Console/Bing report verification; do not claim indexing/rankings checked.
+- [Search focus map, evidence, sources and next actions](../search/SEARCH_READINESS_2026-11-06.md).
+- Current public rollback: Cloudflare `d882ecd9-ea6e-48d1-9596-0fb078a87a08`. This note does not claim production deployment.
+
+## 11 November 2026 · Benjy's personal why and mission update
+
+- Owner requested strengthening the existing manifesto on the website; retained /regenerate-together, its layout, artwork and existing mission. Added a first-person note about illness and loss around Benjy, his father's illness, over a decade of learning and land work, and the invitation to protect, serve and co-create life. No medical cause is asserted and no claim that his father died is added.
+- Linked the personal why from About and Living Library; homepage already links to manifesto. No new page, imagery, dependencies or language-switch UI.
+- Branch: codex/manifesto-personal-why-2026-11-11; source base: 260967d1e55ee613c312acb85ba8a8b731798892.
+- Passed: production build (448 files, 122.3 MiB), zero-cost, visual-lock, launch-artwork guards; diff whitespace check; 77 internal link/anchor checks, unique IDs and single h1 across changed pages; internal docs excluded.
+- Live /regenerate-together returned HTTP 200 and contains the existing English manifesto. Repo scan found no pt-PT locale, language switch or Portuguese translated-page system. Full Portuguese work remains separate; no native-speaker review claimed.
+- Browser visual QA attempted but blocked: installed Playwright browser absent; system Chromium fails at process singleton socket creation with Operation not permitted. No new visual screenshots or browser success claimed.
+- No Cloudflare credentials configured in this runtime. No production deployment or merge performed. This is a prepared website change, not a claim of live publication.
+- Next: run desktop/phone browser review and CI on PR; fix any demonstrated issues; use the existing authenticated Cloudflare release environment to publish the owner-requested copy; verify live /regenerate-together#our-why, About and Library; then plan full EN/pt-PT.
+- Designer sprint is documented separately at docs/30_BILINGUAL_WELCOME_AND_JOURNEY_SPRINT_2026-11-11.md in eden-designer.
+- Historical handoff entries below remain history, not current release status.
+
 ## 5 November · Owner-selected Fiona web design journey, anonymized
 
 - Newest owner direction chooses the complete web design-journey board, including sketches, questions and final map, instead of the standalone concept. Public name is Fiona’s Oasis; no locality in the card heading.
