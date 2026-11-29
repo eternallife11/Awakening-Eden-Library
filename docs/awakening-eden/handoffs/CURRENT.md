@@ -1,5 +1,15 @@
 # Awakening Eden — current handoff
 
+## 29 November 2026 · Combined release #52 + #53 + #48 + #49 + #51 (Claude Code)
+
+- Owner (Benjy) asked in chat to reconcile #52, #48, #49 and #51 into one release, add handpan, kookaburra, magpie and Indian/native flutes to Lemuria, test and deploy to awakeningeden.org through the existing Cloudflare setup. #50 (Creation Studio) stays separate.
+- Release branch `claude/adoring-turing-ci16vn` (PR #52, already containing #53). Merged #48 `e44fac8`, #49 `f6231e8`, #51 `3f5d22b`. Conflicts: `CURRENT.md` (both sections kept), Work with Benjy hero (kept #51's newer owner wording; it still names food forests, orchards, water, Central Portugal, online).
+- Services published as in #51: €111 online Clarity Session, €150 Initial Land Walk, flexible help within €150–€250, roadmaps from €450 online / €650 on site, whole-property design from €1,500, indicative establishment ranges. #51 had already removed the €295 package. The €95/€225 drafts remain unpublished.
+- Lemuria: Australian magpie song (DangerLaef, dbache), native flutes (RJ Roush/CVLTIV8R, Wood_Flutes), bansuri (Ninad_P), new "Flutes & handpan" soundscape. All CC0 and credited; sources in `docs/lemuria-audio-sources-2026-11-02.md`.
+- Release fixes: thank-you page font path; public mailto links now use regenerativeeden@gmail.com.
+- Enquiry form stays in visitor-controlled email-draft mode (no Worker email secrets configured on production).
+- Pre-deploy production Worker version (rollback): `d882ecd9-ea6e-48d1-9596-0fb078a87a08` (5 Nov). Deploy result and live verification are recorded in PR #52.
+
 ## 6 November · Search readiness and mobile rendering (release candidate)
 
 - Branch `codex/search-performance-nov6`, based on published PR #47 main `260967d`. Owner requested SEO/site optimization across Google, Bing, Ecosia and AI-assisted discovery; prior publication authorization remains in force. No new outreach, paid service, analytics or business profile activated.
