@@ -412,3 +412,17 @@ body.final-home-polish .home-circle-header { margin-top: clamp(2rem,4vw,3.2rem);
 
 /* Make the welcome immediately readable rather than fading in its largest image. */
 body.final-home-polish .home-opening.reveal { animation: none; }
+
+.home-opening .home-opening-paths, nav.welcome-links.home-opening-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  text-align: left;
+}
+nav.welcome-links.home-opening-paths a {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  white-space: normal;
+}
+.home-opening-paths small { font-size: .95rem; line-height: 1.45; }

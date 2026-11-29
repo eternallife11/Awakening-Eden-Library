@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 
 test('Whole-property zoning is readable, uncropped and connected across service pages', async ({ page }, testInfo) => {
   await mkdir('test-results/zoning', {recursive:true});
-  for (const route of ['/village-homes', '/eden-designer']) {
+  for (const route of ['/eden-designer']) {
     const response = await page.goto(route);
     expect(response.status()).toBe(200);
     const art = page.locator('.zone-art-link');
@@ -21,7 +21,7 @@ test('Whole-property zoning is readable, uncropped and connected across service 
     expect(asset.status()).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await art.locator('..').screenshot({path:`test-results/zoning/${route.slice(1)}-${testInfo.project.name}.png`});
-    if (route === '/village-homes') {
+    {
       await expect(page.locator('.zone-reading__grid article')).toHaveCount(6);
       await expect(page.locator('.zone-reading__note')).toContainText('A market garden worked every day may belong in Zone 1');
       await page.locator('#permaculture-zones').screenshot({path:`test-results/zoning/guide-${testInfo.project.name}.png`});
@@ -34,8 +34,9 @@ test('Village Homes offers clear options and connected services on every screen'
   page.on('pageerror', error => errors.push(error.message));
   const response = await page.goto('/village-homes');
   expect(response.status()).toBe(200);
-  await expect(page.getByRole('heading', {level:1})).toHaveText('A home connected to the life around it.');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('New Earth Homes & Village Solutions');
   await expect(page.getByText('Awakening Eden Homes & Living Places', {exact:true})).toBeVisible();
+  await expect(page.locator('.zone-art-link, #whole-place, #permaculture-zones')).toHaveCount(0);
   await expect(page.locator('.homes-option')).toHaveCount(4);
   await expect(page.getByRole('link', {name:'WhatsApp us your home vision'})).toHaveAttribute('href', /wa.me\/351920067347/);
   await expect(page.getByRole('link', {name:'Email Benjy & Sofia'})).toHaveAttribute('href', /^mailto:regenerativeeden@gmail.com/);
