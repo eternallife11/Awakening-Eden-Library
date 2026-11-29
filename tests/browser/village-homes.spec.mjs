@@ -38,7 +38,7 @@ test('Village Homes offers clear options and connected services on every screen'
   await expect(page.getByText('Awakening Eden Homes & Living Places', {exact:true})).toBeVisible();
   await expect(page.locator('.homes-option')).toHaveCount(4);
   await expect(page.getByRole('link', {name:'WhatsApp us your home vision'})).toHaveAttribute('href', /wa.me\/351920067347/);
-  await expect(page.getByRole('link', {name:'Email Benjy & Sofia'})).toHaveAttribute('href', /^mailto:holisticmission8@gmail.com/);
+  await expect(page.getByRole('link', {name:'Email Benjy & Sofia'})).toHaveAttribute('href', /^mailto:regenerativeeden@gmail.com/);
   const localLinks = await page.locator('main a[href^="/"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
   for (const target of new Set(localLinks)) {
     const [route, fragment] = target.split('#');
