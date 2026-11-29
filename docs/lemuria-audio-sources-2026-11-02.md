@@ -10,6 +10,8 @@ All recordings are from Freesound and licensed **Creative Commons 0** (verified 
 | `kookaburra-soundofsong.mp3` | kookaburra by soundofsong · https://freesound.org/people/soundofsong/sounds/841979/ | Added 2 Nov 2026. |
 | `dawn-chorus-kookaburras-maccavictoria.mp3` | Kookaburras and other birds of Dorrigo Rain Forest by maccavictoria · https://freesound.org/people/maccavictoria/sounds/212605/ | Dorrigo World Heritage National Park, NSW, 5:30 am dawn chorus. 21 Nov 2026. |
 | `rainforest-stream-evildavo.mp3` | Queensland Rainforest by EvilDavo · https://freesound.org/people/EvilDavo/sounds/507156/ | Stream, insects and birds, Queensland national park. 21 Nov 2026. |
+| `magpie-morning-dangerlaef.mp3` | AustralianMagpies.wav by DangerLaef · https://freesound.org/people/DangerLaef/sounds/319767/ | Magpie morning song with other birds. Occasional 12–20 s excerpts in the two bird scenes. 29 Nov 2026. |
+| `magpie-family-dbache.mp3` | Australian Magpie by dbache · https://freesound.org/people/dbache/sounds/353060/ | Magpie family group, Kings Park, Perth. Same use. 29 Nov 2026. |
 
 ## Instruments (in the soundscapes, added 21 Nov 2026)
 
@@ -25,8 +27,18 @@ All recordings are from Freesound and licensed **Creative Commons 0** (verified 
 
 Tuning was measured from the strongest spectral peaks (circular mean of their offsets from the A = 440 grid). Sources with a wide spread (chimes, akebono handpan) are left at their recorded pitch rather than claiming a tuning they don't have.
 
+### Flutes (added 29 Nov 2026)
+
+| Public file | Source | Measured tuning | In the player |
+|---|---|---|---|
+| `native-flute-rj-roush-cvltiv8r.mp3` | Natural Native Flute with Lush Reverb, played by RJ Roush, Studio CVLT · https://freesound.org/people/CVLTIV8R/sounds/816095/ | own A ≈ 438.4 Hz | Retuned; Flutes & handpan, Hopeful sunrise, New Earth |
+| `native-flute-low-a-woodflutes.mp3` | Native American Style Flute Bamboo Low A3 Riff by Wood_Flutes · https://freesound.org/people/Wood_Flutes/sounds/265867/ | wide spread | Plays as recorded; excerpts |
+| `bansuri-rag-jog-ninad.mp3` | bansuri_flute_rag_jog.wav, played by Ninad_P · https://freesound.org/people/Ninad_P/sounds/448458/ | wide spread | Plays as recorded |
+
 ## Considered and not used
 
+- PhonosUPF bansuri sets (490809, 490822): cut from a 1976 Hariprasad Chaurasia concert recording; the uploader is unlikely to hold rights to that performance, despite the CC0 label.
+- Flautist@Mudiali (Calcuttan, 249301): a street performer recorded without consent, playing an adaptation of a Bollywood song.
 - Flying over the hill HandPan (szegvari, 548026): melody AI-generated, then converted through a sample library.
 - Handpan Performance (HECKFRICKER, 625312): audible air conditioning.
 - Hawaii birds and soft rain (flio191, 269481): recordist describes the bird as annoying.

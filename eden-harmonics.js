@@ -26,7 +26,7 @@
   restore(volume, 'eden-harmonics-volume');
   restore(frequency, 'eden-harmonics-frequency', ['432', '528']);
   restore(nature, 'eden-harmonics-nature', ['forest', 'dawn', 'stream', 'rain', 'ocean', 'off']);
-  restore(mood, 'eden-harmonics-mood', ['rainforest', 'sunrise', 'heart', 'newearth', 'pure']);
+  restore(mood, 'eden-harmonics-mood', ['rainforest', 'sunrise', 'heart', 'newearth', 'flute', 'pure']);
   restore(natureVolume, 'eden-harmonics-nature-volume');
   restore(instruments, 'eden-harmonics-instruments');
 
@@ -44,8 +44,8 @@
   const root = () => Number(frequency?.value || 432);
   const scene = () => nature?.value || 'off';
   const instrumentsOn = () => instruments?.checked ?? false;
-  const sceneNames = { forest: 'Tropical birds & kookaburra', dawn: 'Rainforest dawn chorus & kookaburras', stream: 'Rainforest stream & birds', rain: 'Gentle rain', ocean: 'Ocean waves', off: 'Nature off' };
-  const moodNames = { rainforest: 'Rainforest dawn', sunrise: 'Hopeful sunrise', heart: 'Empowering heart', newearth: 'New Earth', pure: 'Pure tones' };
+  const sceneNames = { forest: 'Tropical birds, kookaburra & magpies', dawn: 'Rainforest dawn · kookaburras & magpies', stream: 'Rainforest stream & birds', rain: 'Gentle rain', ocean: 'Ocean waves', off: 'Nature off' };
+  const moodNames = { rainforest: 'Rainforest dawn', sunrise: 'Hopeful sunrise', heart: 'Empowering heart', newearth: 'New Earth', flute: 'Flutes & handpan', pure: 'Pure tones' };
   const currentMood = () => mood?.value || 'rainforest';
 
   // Real CC0 recordings from Freesound (credits in the player and in
@@ -62,8 +62,17 @@
     akebono: { file: 'handpan-akebono.mp3' },
     koshi: { file: 'koshi-chimes-kinoton.mp3' },
     chimes: { file: 'chimes-samuelgremaud.mp3' },
-    violin: { file: 'violin-note-poppy-crum.mp3', hz: 774.5 }
+    violin: { file: 'violin-note-poppy-crum.mp3', hz: 774.5 },
+    flute: { file: 'native-flute-rj-roush-cvltiv8r.mp3', a: 438.4 },
+    fluteLow: { file: 'native-flute-low-a-woodflutes.mp3' },
+    bansuri: { file: 'bansuri-rag-jog-ninad.mp3' },
+    magpieMorning: { file: 'magpie-morning-dangerlaef.mp3' },
+    magpieFamily: { file: 'magpie-family-dbache.mp3' }
   };
+  // Australian magpie song now and then in the two bird scenes, like the kookaburra.
+  const MAGPIE_SCENES = { forest: 0.32, dawn: 0.28 };
+  const MAGPIES = ['magpieMorning', 'magpieFamily'];
+  let nextMagpie = 0;
   // Each soundscape is a palette of recorded instruments heard now and then,
   // always over the soft synthesized bowl note. `every` is seconds between
   // entries, `len` the excerpt length, `level` a relative loudness.
@@ -75,7 +84,8 @@
     sunrise: { layers: [
       { s: 'handpan', every: [28, 45], len: [16, 24], level: 0.8, first: 4 },
       { s: 'violin', every: [9, 16], level: 0.7, melody: [560, 1000], first: 10 },
-      { s: 'chimes', every: [45, 75], len: [10, 16], level: 0.7, first: 30 }
+      { s: 'chimes', every: [45, 75], len: [10, 16], level: 0.7, first: 30 },
+      { s: 'flute', every: [55, 85], level: 0.6, first: 46 }
     ] },
     heart: { layers: [
       { s: 'bowlSung', every: [36, 52], level: 1, first: 2 },
@@ -85,7 +95,14 @@
     newearth: { bed: { s: 'crystal', level: 0.75 }, layers: [
       { s: 'koshi', every: [34, 58], len: [16, 24], level: 0.7, first: 12 },
       { s: 'akebono', every: [42, 66], level: 0.75, first: 26 },
-      { s: 'violin', every: [16, 26], level: 0.55, melody: [560, 1000], first: 18 }
+      { s: 'violin', every: [16, 26], level: 0.55, melody: [560, 1000], first: 18 },
+      { s: 'flute', every: [60, 95], level: 0.55, first: 40 }
+    ] },
+    flute: { layers: [
+      { s: 'flute', every: [30, 46], level: 0.8, first: 3 },
+      { s: 'handpan', every: [34, 52], len: [14, 22], level: 0.7, first: 20 },
+      { s: 'bansuri', every: [38, 60], level: 0.75, first: 34 },
+      { s: 'fluteLow', every: [55, 85], len: [16, 26], level: 0.7, first: 56 }
     ] },
     pure: { layers: [] }
   };
@@ -113,6 +130,7 @@
   function neededSamples() {
     const keys = new Set();
     if (NATURE_RECORDINGS[scene()]) keys.add(NATURE_RECORDINGS[scene()].s);
+    if (MAGPIE_SCENES[scene()]) MAGPIES.forEach(key => keys.add(key));
     if (instrumentsOn()) {
       const palette = MOODS[currentMood()];
       if (palette.bed) keys.add(palette.bed.s);
@@ -171,6 +189,14 @@
       const start = Math.max(now + 0.08, nextNatureBed);
       const length = recorded(bed.s, start, { level: bed.level, destination: natureBuses[scene()], fadeIn: 3, fadeOut: 3 });
       nextNatureBed = start + length - 3;
+    }
+    if (MAGPIE_SCENES[scene()] && nextMagpie < now + 1.2) {
+      const key = MAGPIES[Math.floor(Math.random() * MAGPIES.length)];
+      if (buffers[key]) {
+        const start = Math.max(now + 0.08, nextMagpie);
+        recorded(key, start, { level: MAGPIE_SCENES[scene()], destination: natureBuses[scene()], len: between([12, 20]), pan: Math.random() * 0.8 - 0.4, fadeIn: 1.5, fadeOut: 3 });
+        nextMagpie = start + between([80, 140]);
+      }
     }
     if (!instrumentsOn()) return;
     const palette = MOODS[currentMood()];
@@ -375,6 +401,7 @@
     nextKookaburra = context.currentTime + 25;
     nextBed = context.currentTime;
     nextNatureBed = context.currentTime;
+    nextMagpie = context.currentTime + 14;
     layerTimes.clear();
     schedule();
     scheduler = setInterval(schedule, 600);

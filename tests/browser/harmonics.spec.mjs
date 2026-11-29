@@ -26,7 +26,7 @@ test('harmonics play, pause, volume and remembered quiet remain under visitor co
   await page.locator('.harmonics-mix summary').click();
   for (const choice of ['rain', 'ocean', 'forest', 'off']) {
     await page.locator('#harmonics-nature').selectOption(choice);
-    await expect(page.locator('[data-harmonics-status]')).toContainText(choice === 'off' ? 'Nature off' : choice === 'forest' ? 'Tropical birds & kookaburra' : choice === 'rain' ? 'Gentle rain' : 'Ocean waves');
+    await expect(page.locator('[data-harmonics-status]')).toContainText(choice === 'off' ? 'Nature off' : choice === 'forest' ? 'Tropical birds, kookaburra & magpies' : choice === 'rain' ? 'Gentle rain' : 'Ocean waves');
   }
   await page.locator('#harmonics-nature-volume').fill('20');
   await page.locator('#harmonics-instruments').uncheck();
@@ -139,17 +139,17 @@ test('soundscapes load real CC0 recordings, retune them to the chosen tuning and
   // Nothing is fetched before the visitor presses Play.
   expect(loaded).toEqual([]);
   await page.locator('header [data-harmonics-toggle]').click();
-  await expect(page.locator('[data-harmonics-status]')).toContainText('Empowering heart · 432 Hz · Rainforest dawn chorus & kookaburras');
-  await expect.poll(() => loaded.sort()).toEqual(expect.arrayContaining(['dawn-chorus-kookaburras-maccavictoria.mp3', 'singing-bowl-ryancacophony.mp3', 'handpan-melody-soundguy103.mp3', 'violin-note-poppy-crum.mp3']));
+  await expect(page.locator('[data-harmonics-status]')).toContainText('Empowering heart · 432 Hz · Rainforest dawn · kookaburras & magpies');
+  await expect.poll(() => loaded.sort()).toEqual(expect.arrayContaining(['dawn-chorus-kookaburras-maccavictoria.mp3', 'singing-bowl-ryancacophony.mp3', 'handpan-melody-soundguy103.mp3', 'violin-note-poppy-crum.mp3', 'magpie-morning-dangerlaef.mp3', 'magpie-family-dbache.mp3']));
   // The sung bowl (measured A = 449.4 Hz) is retuned to A = 432 Hz.
   await expect.poll(() => page.evaluate(() => window.edenRates.some(({ seconds, rate }) => seconds > 30 && seconds < 45 && Math.abs(rate - 432 / 449.4) < 0.002))).toBe(true);
   await page.locator('.harmonics-card > summary').click();
   await page.locator('.harmonics-mix summary').click();
-  for (const [value, name] of [['rainforest', 'Rainforest dawn'], ['sunrise', 'Hopeful sunrise'], ['newearth', 'New Earth'], ['pure', 'Pure tones']]) {
+  for (const [value, name] of [['rainforest', 'Rainforest dawn'], ['sunrise', 'Hopeful sunrise'], ['newearth', 'New Earth'], ['flute', 'Flutes & handpan'], ['pure', 'Pure tones']]) {
     await page.locator('#harmonics-mood').selectOption(value);
     await expect(page.locator('[data-harmonics-status]')).toContainText(name);
   }
-  for (const creator of ['dubminister', 'soundofsong', 'maccavictoria', 'EvilDavo', 'ryancacophony', 'RedwoodRunner', 'soundguy103', 'Kinoton', 'SamuelGremaud', 'batchku']) {
+  for (const creator of ['dubminister', 'soundofsong', 'maccavictoria', 'EvilDavo', 'ryancacophony', 'RedwoodRunner', 'soundguy103', 'Kinoton', 'SamuelGremaud', 'batchku', 'CVLTIV8R', 'Wood_Flutes', 'Ninad_P', 'DangerLaef', 'dbache']) {
     await expect(page.locator('.harmonics-mix a[href*="freesound.org/people/"]').filter({ hasText: creator })).toHaveCount(1);
   }
   expect(errors).toEqual([]);
