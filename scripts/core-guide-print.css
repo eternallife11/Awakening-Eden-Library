@@ -1,0 +1,17 @@
+@page { size: A4; }
+* { box-sizing:border-box; }
+body { margin:0; color:#293b31; font:11pt/1.37 'Source Sans 3',sans-serif; }
+h1,h2,h3 { font-family:'Cormorant Garamond',Georgia,serif; line-height:1.05; color:#254b3a; break-after:avoid; }
+h1 { font-size:46pt; margin:12mm 0 5mm; } h2 { font-size:26pt; margin:4mm 0; } h3 { font-size:17pt; margin:4mm 0 1mm; }
+p { margin:2mm 0; orphans:3; widows:3; } li { margin:1mm 0; } a { color:#276453; text-decoration:underline; }
+figure { margin:5mm 0; break-inside:avoid; } img { display:block; width:auto; height:auto; max-width:100%; max-height:103mm; margin:0 auto; object-fit:contain; }
+figure img { width:100%; } figcaption { margin:2mm 0; color:#515c4b; font-size:10pt; }
+.chapter-kicker,.guide-number,.credit,.eyebrow { color:#775239; font-weight:600; break-after:avoid; }
+.handwritten { color:#49634a; font:18pt 'Caveat',Georgia,serif; break-after:avoid; }
+.guide-masthead { text-align:center; padding:24mm 10mm 8mm; break-after:page; }
+.guide-promise {font:20pt/1.2 Georgia,serif;} .guide-hero-art img {width:55mm;margin:12mm auto 3mm;}
+main > section { margin:7mm 0; } .field-note,.living-action,.go-deeper {padding:3mm 4mm; margin:4mm 0; background:#f1f3e9; border-left:2px solid #8d9e75;break-inside:avoid;}
+.guide-journey img,.section-divider,.guide-divider,.guide-corner,.botanical-divider,[class*="divider"] {display:none;}
+.chapter-kicker + h2 {margin-top:1mm;} summary {font-weight:700;break-after:avoid;} .eden-field-proof__photo-tag {display:block;color:#745439;}
+.examples {break-before:page;} .examples article {break-inside:avoid;} .examples figure img {max-height:160mm;} .examples article+article {break-before:page;}
+.author-photo img {max-height:82mm;} .closing-tree {max-width:32mm;} .chapter-nav,.visually-hidden {display:none;}

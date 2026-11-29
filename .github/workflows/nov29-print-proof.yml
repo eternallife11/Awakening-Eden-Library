@@ -1,0 +1,55 @@
+name: Prepare November guide proof
+on:
+  push:
+    branches: [codex/nov29-print-proof]
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+      - run: node scripts/build-core-guide-print.mjs /tmp/guide.pdf
+      - name: Verify printed content and create contact sheet
+        run: |
+          sudo apt-get install -y poppler-utils python3-pil
+          pdftotext -layout /tmp/guide.pdf /tmp/guide.txt
+          pdfinfo /tmp/guide.pdf | grep -E 'Pages:|Page size:|File size:'
+          python3 - <<'PY'
+          from pathlib import Path
+          text=Path('/tmp/guide.txt').read_text()
+          flat=' '.join(text.split()).lower()
+          for phrase in ['moinhos','from field observations to a design','from first sketch','give water time','soil sponge','regenerate one corner','one square metre']:
+              assert phrase in flat, phrase
+          print([(n,len(t.strip())) for n,t in enumerate(text.split('\f'),1) if t.strip()])
+          PY
+          mkdir /tmp/proof
+          pdftoppm -scale-to 420 -jpeg /tmp/guide.pdf /tmp/proof/page
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          files=sorted(Path('/tmp/proof').glob('*.jpg'))
+          sheet=Image.new('RGB',(220*5,330*((len(files)+4)//5)),'#e7e4d9')
+          for i,p in enumerate(files):
+              im=Image.open(p); im.thumbnail((212,300)); x=i%5*220; y=i//5*330
+              sheet.paste(im,(x,y)); ImageDraw.Draw(sheet).text((x+4,y+303),str(i+1),fill='black')
+          sheet.save('/tmp/proof.jpg',quality=80)
+          PY
+      - name: Store verified PDF and review sheet as Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in /tmp/guide.pdf /tmp/proof.jpg; do
+            jq -n --rawfile data <(base64 -w0 "$file") '{content:$data,encoding:"base64"}' > /tmp/blob.json
+            sha=$(gh api -X POST "repos/$GITHUB_REPOSITORY/git/blobs" --input /tmp/blob.json --jq .sha)
+            echo "PROOF_OBJECT $(basename "$file") $sha"
+          done
