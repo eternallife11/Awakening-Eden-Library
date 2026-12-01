@@ -99,3 +99,22 @@
 @media(max-width:42rem) { .eden-property-intro {grid-template-columns:1fr;} .eden-opening-grid {grid-template-columns:1fr;} }
 
 @media(min-width:58rem) { .vnext-offer-stack > .eden-implementation:last-child { grid-column:1 / -1; } }
+
+/* Offer chooser and FAQ · Work with Benjy · 1 December 2026
+   Each offer answers: is this for me, what do I take home, where do I click. */
+.eden-offer-compare { max-width:49rem; margin:1rem 0 0; padding:.85rem 1.1rem; border-left:4px solid #b8944b; background:#fbf7ee; border-radius:0 .8rem .8rem 0; color:#3f4f3a; line-height:1.6; }
+.eden-capability-grid article { display:flex; flex-direction:column; gap:.5rem; }
+.eden-capability-grid .eden-capability-grid__wide { grid-column:1/-1; }
+.eden-offer-price { margin:0; color:#85442f; font-size:1.55rem; font-family:var(--display); font-weight:700; line-height:1.1; }
+.eden-offer-price span { display:block; margin-top:.25rem; color:#5b6146; font-family:var(--body); font-size:.82rem; font-weight:700; letter-spacing:.02em; }
+.eden-capability-grid h3 { margin:.1rem 0 .15rem; }
+.eden-offer-fit, .eden-offer-take { margin:0; color:#3f4f3a; line-height:1.6; }
+.eden-offer-fit strong, .eden-offer-take strong { color:#2f4a33; }
+.eden-capability-grid article > a { margin-top:auto; padding-top:.4rem; font-weight:800; color:#2f4a33; text-underline-offset:.2rem; }
+.eden-offer-help { max-width:49rem; margin:0; color:#4a5649; }
+.eden-faq { background:#f7f3e8; }
+.eden-faq__list { max-width:50rem; margin-top:1.2rem; display:grid; gap:.6rem; }
+.eden-faq details { border:1px solid rgb(105 112 82 / .3); border-radius:.9rem; background:#fffdf7; }
+.eden-faq summary { padding:1rem 1.2rem; min-height:3rem; cursor:pointer; color:#2f4a33; font-weight:800; font-size:1.05rem; line-height:1.4; }
+.eden-faq summary:focus-visible { outline:3px solid #a7654f; outline-offset:2px; border-radius:.9rem; }
+.eden-faq details p { margin:0; padding:0 1.2rem 1.1rem; color:#3f4f3a; line-height:1.65; }
