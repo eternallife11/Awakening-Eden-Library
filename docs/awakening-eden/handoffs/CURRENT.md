@@ -1,5 +1,16 @@
 # Awakening Eden — current handoff
 
+## 1 December 2026 · Website audit and Hydropunk Library addition (draft)
+
+- Branch `codex/library-hydropunk-review-dec01`, based on current production main `2de8631`. Hydropunk implementation `9b25940`; detailed audit `e700929`.
+- Verified combined Claude/Codex release #52 and successful production deployment on 29 November. #55 and #56 remain open homepage drafts.
+- Added owner-requested Hydropunk as a featured water/community vision and searchable Library resource, using its official homepage and plan. Existing card styles preserved.
+- [Website review, current prices, video placement and Claude continuation brief](WEBSITE_REVIEW_AND_HYDROPUNK_2026-12-01.md).
+- Work with Benjy findings: paid offers follow too many long sections; move a compact offer chooser near the top. New Regenerating Portugal video is awaiting owner upload. €295 was intentionally removed in the last release.
+- Library findings: four entry paths and starter resources are live; search covers resource cards, not the featured path cards; PDF-version clarity and simpler browsing remain priorities.
+- Source assertions pass for Hydropunk placement, unique ID, search text and safe clean external links. Fresh visual/interaction review unavailable because the execution environment failed. GitHub CI is the next verification gate.
+- No production merge/deployment. Review desktop/mobile before publication. Coordinate with #55/#56 and preserve newer laptop work.
+
 ## 29 November 2026 · Combined release #52 + #53 + #48 + #49 + #51 (Claude Code)
 
 - Owner (Benjy) asked in chat to reconcile #52, #48, #49 and #51 into one release, add handpan, kookaburra, magpie and Indian/native flutes to Lemuria, test and deploy to awakeningeden.org through the existing Cloudflare setup. #50 (Creation Studio) stays separate.
