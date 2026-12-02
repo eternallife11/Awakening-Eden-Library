@@ -85,3 +85,47 @@
 @media (prefers-reduced-motion: reduce) {
   .home-opening .home-land-invite__button:hover { transform: none; }
 }
+
+/* Invitation under the New Earth painting · 29 November 2026
+   A short, poetic welcome in the founders' own words: centred, parchment,
+   generous line length, one handwritten greeting and one closing line. */
+.home-opening .home-invitation {
+  width: min(100%, 38rem);
+  margin: clamp(1.8rem, 4.5vw, 3rem) auto clamp(1.4rem, 3.5vw, 2.4rem);
+  padding: 0 clamp(.25rem, 2vw, 1rem);
+  text-align: center;
+}
+.home-opening .home-invitation__greeting {
+  margin: 0 0 .3rem;
+  color: #a7654f;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+}
+.home-opening .home-invitation h2 {
+  margin: 0 auto clamp(1rem, 2.6vw, 1.5rem);
+  max-width: 18ch;
+  color: #2f4a33;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.home-opening .home-invitation p:not(.home-invitation__greeting):not(.home-invitation__closing) {
+  margin: 0 auto .95rem;
+  max-width: 36rem;
+  color: #3f4f3a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.18rem, 2.3vw, 1.42rem);
+  line-height: 1.55;
+}
+.home-opening .home-invitation__closing {
+  margin: clamp(1.2rem, 3vw, 1.7rem) auto 0;
+  max-width: 34rem;
+  padding-top: clamp(1rem, 2.6vw, 1.4rem);
+  border-top: 1px solid rgb(184 148 75 / .5);
+  color: #2f4a33;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}

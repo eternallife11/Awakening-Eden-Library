@@ -200,7 +200,18 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
   await expect(page.getByRole('heading', { level: 1, name: 'Your land doesn’t need everything at once.' })).toBeVisible();
-  await expect(page.locator('.vnext-hero')).toContainText('understanding where water goes, what the soil needs');
+  await expect(page.locator('.vnext-hero')).toContainText('When I walk a piece of land after rain');
+  await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
+  await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
+  // The offer chooser answers "is it for me / what do I take home" for all five offers, with the approved prices.
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-capability-grid article')).toHaveCount(5);
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-offer-take')).toHaveCount(5);
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€111');
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€150');
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €450');
+  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €1,500');
+  await expect(page.locator('.eden-faq details')).toHaveCount(6);
+  await expect(page.locator('#design-journey')).toContainText('Adam & Sandra’s Family Oasis');
   await expect(page.locator('#selected-work .eden-project-story')).toHaveCount(4);
   await expect(page.locator('#selected-work .eden-project-story').first()).toContainText('Moinhos');
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
