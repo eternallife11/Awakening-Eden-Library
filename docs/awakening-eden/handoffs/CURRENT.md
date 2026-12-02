@@ -11,6 +11,10 @@
 - Source assertions pass for Hydropunk placement, unique ID, search text and safe clean external links. Fresh visual/interaction review unavailable because the execution environment failed. GitHub CI is the next verification gate.
 - No production merge/deployment. Review desktop/mobile before publication. Coordinate with #55/#56 and preserve newer laptop work.
 
+## 29 November · Homepage navigation proposal
+
+Draft from production `2de8631`. Review the homepage paths and the Homes collection on phone and desktop. The zoning lesson moves to Eden Designer. Start Here links to the updated online guide. The downloadable PDF is the earlier print companion. Claude is developing the vision statement separately.
+
 ## 29 November 2026 · Combined release #52 + #53 + #48 + #49 + #51 (Claude Code)
 
 - Owner (Benjy) asked in chat to reconcile #52, #48, #49 and #51 into one release, add handpan, kookaburra, magpie and Indian/native flutes to Lemuria, test and deploy to awakeningeden.org through the existing Cloudflare setup. #50 (Creation Studio) stays separate.
