@@ -999,3 +999,8 @@ body.page-library {
   .library-founders__next { grid-template-columns: 1fr; }
   .library-invite .btn { width: 100%; }
 }
+
+/* Searching also hides featured links that do not match. */
+.path-card[hidden], .path-grid[hidden], .library-finder[hidden] { display: none !important; }
+/* The topic bar now sits right under search: a little breathing room above it. */
+.library-front + .quicknav { margin-top: 0; }

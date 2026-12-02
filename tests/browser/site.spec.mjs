@@ -150,13 +150,17 @@ test('homepage exposes the final opening journey and approved visual choices', a
     return selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY);
   });
   expect(openingOrder).toEqual([...openingOrder].sort((a, b) => a - b));
-  await expect(page.getByRole('link', {name:'Explore regenerative services with Benjy →'})).toHaveAttribute('href','/work-with-benjy');
+  // The land-support invitation near the top is the single place that invites people to work with Benjy.
+  await expect(page.locator('.home-land-invite').getByRole('link', {name:'Work with Benjy'})).toHaveAttribute('href','/work-with-benjy');
+  await expect(page.locator('#hero-land-invitation')).toHaveCount(0);
   await expect(page.locator('.founders-welcome__portrait')).toHaveCount(0);
 
   const circle = page.locator('.home-circle-header');
   await expect(circle.locator('.exact-lotus-art > picture > img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(circle.locator('.exact-lotus-art__lotus')).toHaveCount(0);
-  await expect(circle.getByText('A Circle of Belonging', { exact: true })).toBeVisible();
+  await expect(circle.getByText('Our Vision · a New Earth centre & village', { exact: true })).toBeVisible();
+  await expect(circle).toContainText('regenerative interbeing');
+  await expect(circle).toContainText('still dreaming, planting and walking toward the land');
 
   const fourDoors = page.locator('.grow-section--oct03 .door-card');
   await expect(fourDoors).toHaveCount(4);
@@ -282,8 +286,11 @@ test('Living Library search turns a large collection into a calm, useful doorway
   await expect(search).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Popular Living Library pathways' })).toBeVisible();
 
-  const total = await cards.count();
-  expect(total).toBeGreaterThan(50);
+  const cardCount = await cards.count();
+  expect(cardCount).toBeGreaterThan(50);
+  // The total also counts featured links without their own card, once each.
+  const total = Number((await status.textContent()).match(/Browse (\d+) curated/)[1]);
+  expect(total).toBeGreaterThanOrEqual(cardCount);
 
   await search.fill('Fukuoka');
   await expect(page.getByRole('heading', { level: 3, name: 'The One-Straw Revolution' })).toBeVisible();
@@ -304,7 +311,23 @@ test('Living Library search turns a large collection into a calm, useful doorway
   await search.press('Escape');
   await expect(search).toHaveValue('');
   await expect(status).toContainText(`Browse ${total} curated resources`);
-  expect(await renderedLibraryCards(page)).toBe(total);
+  expect(await renderedLibraryCards(page)).toBe(cardCount);
+
+  // Featured links in the networks list are searchable, and Hydropunk is found by name.
+  await search.fill('hydropunk');
+  await expect(page.locator('#hydropunk')).toBeVisible();
+  await expect(page.locator('#change-platforms .path-card:not([hidden])').first()).toContainText('Hydropunk');
+  await expect(page.locator('#change-platforms .path-card:not([hidden])')).toHaveCount(1);
+  await search.fill('Aluna');
+  await expect(page.locator('#change-platforms .path-card:not([hidden])')).toHaveCount(1);
+  await expect(status).toContainText('Showing');
+  await search.press('Escape');
+  await expect(page.locator('#change-platforms .path-card[hidden]')).toHaveCount(0);
+
+  // The topic bar sits directly under search and the four pathways, before the long lists.
+  const barTop = await page.locator('.quicknav').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  const networksTop = await page.locator('#change-platforms').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  expect(barTop).toBeLessThan(networksTop);
 });
 
 test('Living Library field-guide routes open their intended guide pages', async ({ page }) => {

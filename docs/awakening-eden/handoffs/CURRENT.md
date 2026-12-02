@@ -1,5 +1,15 @@
 # Awakening Eden — current handoff
 
+## 2 December 2026 · Work with Benjy clarity, five homepage routes, Library navigation (Claude Code)
+
+- `main` is at the merge of #56 (`1e00f8b`), which includes Codex #57 (offer chooser, Hydropunk). **Not published**: production still serves the 29 November release (`2de8631`, Cloudflare version `668dcdf4`). Publish with Actions → *Deploy production to awakeningeden.org* → Run workflow (`main`, type `publish`).
+- Next layer is draft PR #58 (branch `claude/adoring-turing-ci16vn`), which also contains Codex #55 (guide-first paths, Village Homes focus, PDF labelled as the earlier print edition). #55's one Eden Designer touch is a text-only zoning lesson on the website page `eden-designer.html`; owner to confirm.
+- Work with Benjy: first-person opening and one primary "Tell me about your land" button; five-offer chooser that answers *is it for me / what do I take home / where do I click* (prices and "introductory price" unchanged); six-answer FAQ; the water/orchard concept is credited to **Adam & Sandra's Family Oasis**.
+- Homepage: one primary button (Start with the free guide) plus four route cards (Living Library, Work with Benjy, Sofia in lilac/mist blue, Our story & vision); Circle of Belonging/Lotus area is now **Our Vision · a New Earth centre & village**; duplicate land invitation removed. Villages remain reachable farther down.
+- Living Library: topic bar now directly under search and the four pathways; search also finds the featured links (counted once); "Written on our own land" became "From our fieldwork in Central Portugal"; every guide has a "← The Living Library" link at the top.
+- **Still missing:** the finished "Regenerating Portugal" video (laptop only), its poster/captions/transcript, a private phone preview link, the guide PDF regeneration, and the older guide artwork decision. The €295 package stays removed; €95/€225 drafts stay unpublished.
+- Not done by choice: four October–November drafts (#37, #39, #40, #42) are stale but were not closed without the owner's say-so.
+
 ## 1 December 2026 · Website audit and Hydropunk Library addition (draft)
 
 - Branch `codex/library-hydropunk-review-dec01`, based on current production main `2de8631`. Hydropunk implementation `9b25940`; detailed audit `e700929`.

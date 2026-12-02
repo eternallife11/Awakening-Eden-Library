@@ -1,0 +1,10 @@
+/* "← The Living Library": a quiet way back from any guide to the other topics. */
+.eden-back-link { width: min(calc(100% - 2.5rem), 75rem); margin: .9rem auto 0; }
+.eden-back-link a {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: .35rem .2rem;
+  color: #2f4a33; font-family: "Source Sans 3", system-ui, sans-serif; font-size: .95rem; font-weight: 800;
+  text-decoration: none; border-bottom: 2px solid rgb(184 148 75 / .55);
+}
+.eden-back-link a:hover { border-bottom-color: #a7654f; }
+.eden-back-link a:focus-visible { outline: 3px solid #a7654f; outline-offset: 3px; }
+@media print { .eden-back-link { display: none; } }
