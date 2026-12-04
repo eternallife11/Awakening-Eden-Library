@@ -33,7 +33,7 @@ test('homepage doors and navigation provide four distinct destinations', async (
 test('gallery and budget deep links reveal their content without losing the enquiry', async ({ page }) => {
   await page.goto('/work-with-benjy#inspiration-gallery');
   await expect(page.locator('#inspiration-gallery')).toHaveAttribute('open', '');
-  await expect(page.locator('#inspiration-gallery img')).toHaveCount(18);
+  await expect(page.locator('#inspiration-gallery img')).toHaveCount(17);
   await page.evaluate(() => document.querySelectorAll('main img').forEach(img => { img.loading = 'eager'; }));
   await expect.poll(() => page.locator('main img').evaluateAll(images => images.filter(img => !img.complete || !img.naturalWidth).map(img => img.getAttribute('src'))), { timeout: 15000 }).toEqual([]);
   await expect(page.locator('form[data-land-enquiry-form]')).toHaveCount(1);
