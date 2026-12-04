@@ -26,3 +26,25 @@
   .design-journey__image img { height: auto; max-height: 29rem; }
   .design-journey__copy { padding: 1.2rem; }
 }
+
+/* 4 Dec 2026 · Fiona full width in two columns; Adam & Sandra collage */
+@media (min-width: 48.01rem) {
+  .design-journey__grid { grid-template-columns: 1fr; }
+  .design-journey__card:not(.design-journey__card--adam) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+}
+.design-journey__card--adam { padding-bottom: .5rem; }
+.adam-collage__head { max-width: 52rem; }
+.adam-collage__hero .design-journey__image img { height: auto; }
+.adam-collage__pair, .adam-collage__steps { display: grid; gap: 1rem; padding: 0 1rem; }
+.adam-collage__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .5rem; }
+.adam-collage__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1rem; }
+.adam-collage__pair .design-journey__image, .adam-collage__steps .design-journey__image { padding: .5rem; border-radius: .8rem; }
+.adam-collage__pair .design-journey__image img { height: 30rem; object-fit: contain; }
+.adam-collage__steps .design-journey__image img { height: auto; aspect-ratio: 1080 / 1250; object-fit: cover; object-position: top; }
+.adam-collage__pair figcaption, .adam-collage__steps figcaption { padding: .6rem .2rem 0; font-size: .95rem; }
+@media (max-width: 48rem) {
+  .adam-collage__pair { grid-template-columns: 1fr; }
+  .adam-collage__pair .design-journey__image img { height: auto; }
+  .adam-collage__steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding-bottom: .5rem; }
+  .adam-collage__steps figure { flex: 0 0 78%; scroll-snap-align: start; }
+}
