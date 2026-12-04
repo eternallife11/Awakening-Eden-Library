@@ -79,28 +79,28 @@
   const MOODS = {
     rainforest: { layers: [
       { s: 'koshi', every: [40, 70], len: [16, 24], level: 0.8, first: 6 },
-      { s: 'handpan', every: [60, 95], len: [14, 20], level: 0.7, first: 22 }
+      { s: 'handpan', every: [30, 46], len: [18, 26], level: 0.5, first: 7 }
     ] },
     sunrise: { layers: [
-      { s: 'handpan', every: [28, 45], len: [16, 24], level: 0.8, first: 4 },
+      { s: 'handpan', every: [28, 45], len: [18, 26], level: 0.6, first: 4 },
       { s: 'violin', every: [9, 16], level: 0.7, melody: [560, 1000], first: 10 },
       { s: 'chimes', every: [45, 75], len: [10, 16], level: 0.7, first: 30 },
       { s: 'flute', every: [55, 85], level: 0.6, first: 46 }
     ] },
     heart: { layers: [
       { s: 'bowlSung', every: [36, 52], level: 1, first: 2 },
-      { s: 'handpan', every: [24, 38], len: [16, 24], level: 0.85, first: 14 },
+      { s: 'handpan', every: [24, 38], len: [18, 26], level: 0.62, first: 10 },
       { s: 'violin', every: [12, 20], level: 0.75, melody: [430, 800], first: 8 }
     ] },
     newearth: { bed: { s: 'crystal', level: 0.75 }, layers: [
       { s: 'koshi', every: [34, 58], len: [16, 24], level: 0.7, first: 12 },
-      { s: 'akebono', every: [42, 66], level: 0.75, first: 26 },
+      { s: 'akebono', every: [42, 66], level: 0.58, first: 26 },
       { s: 'violin', every: [16, 26], level: 0.55, melody: [560, 1000], first: 18 },
       { s: 'flute', every: [60, 95], level: 0.55, first: 40 }
     ] },
     flute: { layers: [
       { s: 'flute', every: [30, 46], level: 0.8, first: 3 },
-      { s: 'handpan', every: [34, 52], len: [14, 22], level: 0.7, first: 20 },
+      { s: 'handpan', every: [30, 46], len: [18, 26], level: 0.55, first: 14 },
       { s: 'bansuri', every: [38, 60], level: 0.75, first: 34 },
       { s: 'fluteLow', every: [55, 85], len: [16, 26], level: 0.7, first: 56 }
     ] },
@@ -168,11 +168,15 @@
     envelope.gain.linearRampToValueAtTime(level, start + Math.min(fadeIn, length / 3));
     envelope.gain.setValueAtTime(level, start + Math.max(length - fadeOut, length / 2));
     envelope.gain.linearRampToValueAtTime(0, start + length);
-    source.connect(envelope).connect(panner).connect(destination);
+    // Handpan sits softly in the background: a gentle low-pass takes the edge off each strike.
+    const soften = /^(handpan|akebono)$/.test(key) ? context.createBiquadFilter() : null;
+    if (soften) { soften.type = 'lowpass'; soften.frequency.value = 2200; soften.Q.value = 0.5; source.connect(soften).connect(envelope); }
+    else source.connect(envelope);
+    envelope.connect(panner).connect(destination);
     if (tuned) tunedSources.add(source);
     transientVoices.add(source);
     fieldSources.add(source);
-    source.onended = () => { transientVoices.delete(source); fieldSources.delete(source); tunedSources.delete(source); source.disconnect(); envelope.disconnect(); panner.disconnect(); };
+    source.onended = () => { transientVoices.delete(source); fieldSources.delete(source); tunedSources.delete(source); source.disconnect(); if (soften) soften.disconnect(); envelope.disconnect(); panner.disconnect(); };
     source.start(start, offset, length * rate);
     return length;
   }

@@ -168,7 +168,7 @@ body.guide-one {
 .growth-path__desc { max-width: 12.5rem; color: var(--umber); font-size: 0.78rem; line-height: 1.45; }
 
 .guide-shell { position: relative; }
-.guide-edge { position: absolute; z-index: 1; top: 3rem; left: max(-8.5rem, calc((100vw - 93rem) / 2)); width: clamp(8rem, 13vw, 13rem); height: auto; opacity: 0.62; pointer-events: none; }
+.guide-edge { position: absolute; z-index: 1; top: 3rem; left: max(-8.5rem, calc((100vw - 93rem) / 2)); width: clamp(8rem, 13vw, 13rem); height: auto; opacity: 0.86; pointer-events: none; }
 .guide-edge--right { right: max(-8.5rem, calc((100vw - 93rem) / 2)); left: auto; transform: scaleX(-1); }
 .guide-content { position: relative; z-index: 2; }
 

@@ -128,25 +128,27 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.getByRole('heading', { level: 1, name: 'Awakening Eden' })).toBeVisible();
-  await expect(page.locator('.hero-promise')).toHaveText('Practical regeneration. Living wisdom. A more beautiful world, already taking root.');
-  await expect(page.locator('.home-opening .hero-library')).toContainText('A regenerative home & living library for the New Earth.');
+  await expect(page.locator('.home-together')).toHaveText('We love regenerating land, life & relationship.');
+  await expect(page.locator('.hero-promise')).toContainText('the New Earth, already taking root.');
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-circle-header, .home-opening__content').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-land-invite, .home-welcome, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
-  const threshold = page.locator('.threshold-section');
-  await expect(threshold.locator('.welcome-home-art')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
+  const welcome = page.locator('.home-welcome');
+  await expect(welcome.locator('img')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
+  await expect(welcome).toContainText('Welcome, beautiful soul.');
+  await expect(page.locator('img[src$="benjy-sofia-tree-planting-1280.webp"]')).toHaveCount(1);
   const openingActions = page.locator('.home-hero-doorways');
   await expect(openingActions.getByRole('heading', {name:'Choose the doorway that calls you.'})).toBeVisible();
   await expect(openingActions.locator('a[href="/start-here"]')).toContainText('Our free foundational guide');
   await expect(openingActions.locator('a[href="/work-with-benjy"]')).toContainText('Online consulting, land visits, whole-property design');
   await expect(openingActions.locator('a.door-card')).toHaveCount(4);
 
-  await expect(page.getByRole('heading', { level: 2, name: /We’re Benjy & Sofia/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'We are Benjy & Sofia.' })).toBeVisible();
   await expect(page.locator('.hero-manifesto')).toContainText('A more beautiful future begins when inner care becomes visible');
   const openingOrder = await page.evaluate(() => {
-    const selectors = ['.home-opening', '.home-opening__harmonics', '.welcome-home-art', '.home-founders-intro', '.hero-manifesto', '.home-hero-doorways'];
+    const selectors = ['.home-opening', '.home-opening__harmonics', '.home-founders-intro', '.hero-manifesto', '.home-hero-doorways'];
     return selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY);
   });
   expect(openingOrder).toEqual([...openingOrder].sort((a, b) => a - b));

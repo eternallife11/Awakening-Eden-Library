@@ -386,7 +386,7 @@ body.final-home-polish .home-circle-header { margin-top: clamp(2rem,4vw,3.2rem);
   }
   body.final-home-polish .home-circle-header,
   body.final-home-polish .hero-copy .threshold-section,
-  body.final-home-polish #meet-benjy-sofia {
+  body.final-home-polish #our-story-home {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 1000px;
   }
@@ -401,12 +401,12 @@ body.final-home-polish .home-circle-header { margin-top: clamp(2rem,4vw,3.2rem);
   body.final-home-polish:has(:target) main > section:not(#home),
   body.final-home-polish:has(:target) .home-circle-header,
   body.final-home-polish:has(:target) .hero-copy .threshold-section,
-  body.final-home-polish:has(:target) #meet-benjy-sofia { content-visibility: visible; }
+  body.final-home-polish:has(:target) #our-story-home { content-visibility: visible; }
   @media print {
     body.final-home-polish main > section:not(#home),
     body.final-home-polish .home-circle-header,
     body.final-home-polish .hero-copy .threshold-section,
-    body.final-home-polish #meet-benjy-sofia { content-visibility: visible; }
+    body.final-home-polish #our-story-home { content-visibility: visible; }
   }
 }
 
