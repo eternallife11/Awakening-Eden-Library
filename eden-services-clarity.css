@@ -118,3 +118,17 @@
 .eden-faq summary { padding:1rem 1.2rem; min-height:3rem; cursor:pointer; color:#2f4a33; font-weight:800; font-size:1.05rem; line-height:1.4; }
 .eden-faq summary:focus-visible { outline:3px solid #a7654f; outline-offset:2px; border-radius:.9rem; }
 .eden-faq details p { margin:0; padding:0 1.2rem 1.1rem; color:#3f4f3a; line-height:1.65; }
+
+/* 4 Dec 2026 · shorter Work with Benjy page */
+.vnext-hero__pair { position: relative; }
+.vnext-hero__photo--pair > img:first-child { object-position: center 30%; }
+.vnext-hero__photo--pair .vnext-hero__inset { position: absolute; right: -.5rem; bottom: -.9rem; width: 44%; aspect-ratio: 4 / 3; border-radius: 1rem; border: .3rem solid var(--paper-light, #fffdf7); box-shadow: 0 10px 26px rgb(35 49 38 / .22); object-fit: cover; object-position: center 35%; }
+@media (max-width: 60rem) { .vnext-hero__photo--pair .vnext-hero__inset { width: 42%; right: -.3rem; bottom: -.7rem; } .vnext-hero__photo--pair figcaption { padding-right: 40%; text-align: left; } }
+.ae-project-portfolio__grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ae-project-portfolio__grid--three .ae-project-portfolio__card--portrait img { object-fit: cover; object-position: center 22%; background: none; }
+@media (max-width: 70rem) and (min-width: 44.01rem) { .ae-project-portfolio__grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; } .ae-project-portfolio__grid--three .ae-project-portfolio__copy h3 { font-size: 1.35rem; } }
+.vnext-offers .vnext-section-heading .eden-offer-compare { margin-inline: auto; text-align: center; border-left: 0; border-radius: .8rem; }
+.vnext-offer .eden-offer-fit { margin: .2rem 0 .9rem; padding: .6rem .85rem; border-radius: .7rem; background: #f6f0e1; }
+.eden-how-we-work { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.eden-how-we-work > .container > details > summary { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.eden-how-we-work details > section { padding-block: 1.5rem 0; background: none; }

@@ -211,20 +211,24 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.vnext-hero')).toContainText('When I walk a piece of land after rain');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
-  // The offer chooser answers "is it for me / what do I take home" for all five offers, with the approved prices.
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-capability-grid article')).toHaveCount(5);
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-offer-take')).toHaveCount(5);
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€111');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€150');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €450');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €1,500');
+  // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
+  await expect(page.locator('#start-together-title')).toHaveCount(0);
+  await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
+  for (const price of ['€111', '€150', 'from €450', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  await expect(page.locator('.vnext-hero img')).toHaveCount(2);
+  await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
+  const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
+  await expect(portfolio).toHaveCount(3);
+  await expect(portfolio.nth(0)).toContainText('Moinhos Retreat, Algarve');
+  await expect(portfolio.nth(1)).toContainText('Design concept · Luísa & Sim');
+  await expect(portfolio.nth(2)).toContainText('Adam & Sandra’s Family Oasis');
+  const order = await page.evaluate(() => ['.vnext-hero', '#quick-project-portfolio', '#design-journey', '#services', '#land-vision', '#selected-work'].map(sel => document.querySelector(sel).getBoundingClientRect().top + scrollY));
+  expect(order).toEqual([...order].sort((a, b) => a - b));
   await expect(page.locator('.eden-faq details')).toHaveCount(6);
   await expect(page.locator('#design-journey')).toContainText('Adam & Sandra’s Family Oasis');
   await expect(page.locator('#selected-work .eden-project-story')).toHaveCount(4);
   await expect(page.locator('#selected-work .eden-project-story').first()).toContainText('Moinhos');
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
-  await expect(page.locator('#village-invitation')).toContainText('future vision, not a built place');
-  await expect(page.getByRole('link', { name: 'Message us about the village' })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   await expect(page.locator('#services .vnext-offer')).toHaveCount(5);
   await expect(page.locator('#services')).toContainText('75-minute video call');
   await expect(page.locator('#services')).toContainText('€111');
