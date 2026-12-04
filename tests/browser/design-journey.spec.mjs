@@ -12,8 +12,11 @@ test('design journeys load once, enlarge and lead to the existing enquiry', asyn
   await section.getByText('Follow the design story', {exact: true}).click();
   await expect(section.getByText('This is an initial concept.', {exact: false})).toBeVisible();
   const images = section.locator('img');
-  await expect(images).toHaveCount(4);
+  // Fiona (1) + Adam & Sandra real field story (1 + 2 + 1 + 3) + collage (1 + 2 + 3) + water-strategy details (2).
+  await expect(images).toHaveCount(16);
   for (const img of await images.all()) {
+    // Lazy images in the phone's sideways step row load as the visitor swipes to them.
+    await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   }
   const sources = await images.evaluateAll(nodes => nodes.map(node => node.src));

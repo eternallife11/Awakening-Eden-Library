@@ -14,10 +14,10 @@ test('former collective service URLs redirect to the single land-services destin
 
 test('homepage doors and navigation provide four distinct destinations', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', {name:'Choose your doorway',exact:true})).toHaveAttribute('href','#what-to-grow');
-  await expect(page.getByRole('link', {name:'Start here · Awakening Regeneration',exact:true})).toHaveAttribute('href','/start-here');
+  await expect(page.locator('.home-opening-paths')).toHaveCount(0);
+  await expect(page.getByRole('link', {name:'Start with our core guide'})).toHaveAttribute('href','/start-here');
   await expect(page.locator('.home-hero-doorways .door-card')).toHaveCount(4);
-  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/start-here', '/work-with-benjy', '/village-homes', '/sofia']);
+  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/living-library', '/start-here', '/work-with-benjy', '/sofia']);
   await expect(page.locator('.primary-nav a[href="/work-with-us"]')).toHaveCount(0);
   await expect(page.locator('.primary-nav a[href="/work-with-benjy"] > span')).toHaveText('Work with Benjy');
   const menu = page.locator('[data-menu-button]');
@@ -33,7 +33,7 @@ test('homepage doors and navigation provide four distinct destinations', async (
 test('gallery and budget deep links reveal their content without losing the enquiry', async ({ page }) => {
   await page.goto('/work-with-benjy#inspiration-gallery');
   await expect(page.locator('#inspiration-gallery')).toHaveAttribute('open', '');
-  await expect(page.locator('#inspiration-gallery img')).toHaveCount(11);
+  await expect(page.locator('#inspiration-gallery img')).toHaveCount(17);
   await page.evaluate(() => document.querySelectorAll('main img').forEach(img => { img.loading = 'eager'; }));
   await expect.poll(() => page.locator('main img').evaluateAll(images => images.filter(img => !img.complete || !img.naturalWidth).map(img => img.getAttribute('src'))), { timeout: 15000 }).toEqual([]);
   await expect(page.locator('form[data-land-enquiry-form]')).toHaveCount(1);

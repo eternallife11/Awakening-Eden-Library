@@ -129,3 +129,123 @@
   font-weight: 600;
   line-height: 1.3;
 }
+
+/* Sofia's route: restrained lilac and mist blue, matching her invitations elsewhere. */
+nav.welcome-links.home-opening-paths a.home-opening-paths__sofia {
+  background: #f1ecf6; border-color: #cfc3dc; border-left: 4px solid #a1c2d0;
+}
+nav.welcome-links.home-opening-paths a.home-opening-paths__sofia strong { color: #3d3a52; }
+
+/* Route cards: four clear, tappable cards instead of underlined text lists. */
+nav.welcome-links.home-opening-paths { width: min(100%, 62rem); margin-inline: auto; margin-top: 1.4rem; gap: .8rem; }
+nav.welcome-links.home-opening-paths a {
+  padding: 1rem 1.15rem 1.1rem; border: 1px solid rgb(105 112 82 / .3); border-radius: 1rem;
+  background: #fffdf7; box-shadow: 0 8px 20px rgb(35 49 38 / .06);
+  text-decoration: none; transition: transform 160ms ease, box-shadow 160ms ease;
+}
+nav.welcome-links.home-opening-paths a:hover, nav.welcome-links.home-opening-paths a:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 28px rgb(35 49 38 / .12); }
+nav.welcome-links.home-opening-paths a:focus-visible { outline: 3px solid #a7654f; outline-offset: 3px; }
+nav.welcome-links.home-opening-paths strong { color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; line-height: 1.15; text-decoration: none; }
+nav.welcome-links.home-opening-paths strong::after { content: " →"; color: #a7654f; font-family: "Source Sans 3", system-ui, sans-serif; font-size: .8em; }
+nav.welcome-links.home-opening-paths small { color: #4a5649; text-decoration: none; font-size: .95rem; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { nav.welcome-links.home-opening-paths a:hover { transform: none; } }
+nav.welcome-links.home-opening-paths { grid-template-columns: 1fr; }
+@media (min-width: 40rem) { nav.welcome-links.home-opening-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Homepage opening order · 4 December 2026
+   intro → core guide → route cards → land support → Benjy & Sofia welcome → vision.
+   Lemuria lives in the header button; its settings card stays small and quiet. */
+.home-opening .home-intro {
+  width: min(100%, 44rem);
+  margin: clamp(1.6rem, 4vw, 2.6rem) auto clamp(1.2rem, 3vw, 1.8rem);
+  text-align: center;
+}
+body.final-home-polish .home-opening__copy .home-intro .hero-promise { max-width: 30ch; margin: 0 auto .9rem; }
+body.final-home-polish .home-opening__copy .home-intro .hero-blueprint { margin: 0 auto; }
+
+/* A lighter, sunlit gold instead of the darker ochre. */
+.home-opening .button.home-core-guide {
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  border: 1px solid #d9b45f;
+  background: linear-gradient(135deg, #f8e3a6 0%, #efcd7c 55%, #e6bd69 100%);
+  color: #2f4a33;
+  font-size: 1.08rem;
+  box-shadow: 0 10px 26px rgb(184 148 75 / .28), inset 0 1px 0 rgb(255 255 255 / .6);
+}
+.home-opening .button.home-core-guide:hover { background: linear-gradient(135deg, #fbeab9 0%, #f2d38b 55%, #e9c475 100%); box-shadow: 0 14px 32px rgb(184 148 75 / .34), inset 0 1px 0 rgb(255 255 255 / .6); }
+.home-opening .button.home-core-guide:focus-visible { outline: 3px solid #a7654f; outline-offset: 4px; }
+.home-opening .home-core-guide__note {
+  max-width: 40rem;
+  margin: .9rem auto 0;
+  color: #4a5649;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.home-opening .home-core-guide__note strong { display: block; color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; font-weight: 600; }
+
+/* Welcome, beautiful soul: photo and a short, warm introduction. */
+.home-opening .home-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem 2.4rem;
+  align-items: center;
+  width: min(100%, 62rem);
+  margin: clamp(2rem, 5vw, 3.4rem) auto;
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+  border: 1px solid rgb(161 194 208 / .5);
+  border-radius: 1.6rem;
+  background: linear-gradient(135deg, #fffdf7 0%, #f4f0f7 100%);
+  box-shadow: 0 16px 38px rgb(35 49 38 / .08);
+  text-align: left;
+}
+.home-opening .home-welcome__photo { margin: 0; }
+.home-opening .home-welcome__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; }
+.home-opening .home-welcome__copy { padding: 0 clamp(.3rem, 1.6vw, 1rem) .4rem; }
+.home-opening .home-welcome__greeting { margin: 0 0 .2rem; color: #a7654f; font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+.home-opening .home-welcome h2 { margin: 0 0 .7rem; color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 600; line-height: 1.05; }
+.home-opening .home-welcome__copy > p:not(.home-welcome__greeting) { margin: 0 0 .8rem; color: #3f4f3a; font-size: 1.08rem; line-height: 1.65; }
+.home-opening .home-welcome__copy > p.home-welcome__closing { color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-style: italic; font-weight: 600; }
+.home-opening .home-welcome__link { color: #85442f; font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+@media (min-width: 52rem) {
+  .home-opening .home-welcome { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+
+/* Lemuria settings: a small, quiet strip below the vision. Play lives in the header. */
+body.final-home-polish .home-opening .home-opening__harmonics { max-width: 28rem; margin: 1.4rem auto 0; padding: .6rem .9rem; box-shadow: none; }
+body.final-home-polish .home-opening .home-opening__harmonics > summary { font-size: .9rem; }
+/* Longer promise reads as a gentle paragraph, then Sofia's words. */
+body.final-home-polish .home-opening__copy .home-intro .hero-promise { max-width: 40ch; text-wrap: balance; font-size: clamp(1.4rem, 2.3vw, 1.95rem); line-height: 1.22; }
+.home-opening .home-intro__quote { margin: 1.1rem auto 1.2rem; }
+.home-opening .home-intro__quote blockquote { margin: 0; padding: 0; border: 0; }
+.home-opening .home-intro__quote blockquote p { margin: 0; color: #85442f; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-style: italic; font-weight: 600; line-height: 1.2; }
+.home-opening .home-intro__quote figcaption { margin-top: .3rem; color: #6b6f57; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Painted doorways under the core guide · compact on laptop and phone.
+   Art is cropped to 4:5 (centred); Lotus overlay positions are recalculated
+   for that crop so the exact Lotus stays on the painted book and archway. */
+body.final-home-polish .home-opening .home-doorways { width: min(100%, 68rem); margin: clamp(1.8rem, 4vw, 2.8rem) auto 0; padding: 0; }
+body.final-home-polish .home-opening .home-doorways .grow-heading { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); }
+body.final-home-polish .home-opening .home-doorways .grow-heading .handwritten { display: block; width: auto; max-width: none; text-align: center; transform: none; margin: 0 auto .2rem; font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+body.final-home-polish .home-opening .home-doorways .grow-heading { text-align: center; }
+body.final-home-polish .home-opening .home-doorways .grow-heading h2 { max-width: 34ch; text-wrap: balance; margin: 0 auto; font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1.1rem); }
+body.final-home-polish .home-opening .home-doorways .door-card { padding: .55rem .55rem .9rem; }
+body.final-home-polish .home-opening .home-doorways .door-card__art { aspect-ratio: 4 / 5; margin: 0 0 .8rem; border-radius: 1rem 1rem 4rem 4rem; }
+body.final-home-polish .home-opening .home-doorways .door-card__art > img:first-child { height: 100%; object-fit: cover; object-position: center; }
+body.final-home-polish .home-opening .home-doorways .door-card__lotus--library { top: 80.9%; }
+body.final-home-polish .home-opening .home-doorways .door-card__lotus--begin { top: 15.8%; }
+body.final-home-polish .home-opening .home-doorways .door-card h3 { margin: 0 .3rem .4rem; font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.12; }
+body.final-home-polish .home-opening .home-doorways .door-card__lead { margin: 0 .3rem .8rem; font-size: clamp(.92rem, 1.2vw, 1.02rem); line-height: 1.45; }
+body.final-home-polish .home-opening .home-doorways .door-card__cta { margin: auto .3rem 0; padding: .35rem .9rem; min-width: 0; font-size: 1.05rem; }
+@media (max-width: 52rem) {
+  body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 30rem) {
+  body.final-home-polish .home-opening .home-doorways .door-card { padding: .4rem .4rem .7rem; border-radius: 1rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card__art { margin-bottom: .55rem; border-radius: .8rem .8rem 3rem 3rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card h3 { font-size: 1.12rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card__lead { font-size: .84rem; line-height: 1.4; }
+  body.final-home-polish .home-opening .home-doorways .door-card__cta { font-size: .9rem; padding: .3rem .6rem; }
+}

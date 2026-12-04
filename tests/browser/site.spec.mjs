@@ -128,40 +128,47 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.getByRole('heading', { level: 1, name: 'Awakening Eden' })).toBeVisible();
-  await expect(page.locator('.hero-promise')).toHaveText('Practical regeneration. Living wisdom. A more beautiful world, already taking root.');
-  await expect(page.locator('.home-opening .hero-library')).toContainText('A regenerative home & living library for the New Earth.');
+  await expect(page.locator('.home-together')).toHaveText('We love regenerating land, life & relationship.');
+  await expect(page.locator('.hero-promise')).toContainText('already taking root within thousands of beautiful hearts like yours.');
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-circle-header, .home-opening__content').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-doorways, .home-land-invite, .home-welcome, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
-  const threshold = page.locator('.threshold-section');
-  await expect(threshold.locator('.welcome-home-art')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
+  const welcome = page.locator('.home-welcome');
+  await expect(welcome.locator('img')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
+  await expect(welcome).toContainText('Welcome, beautiful soul.');
+  await expect(page.locator('img[src$="benjy-sofia-tree-planting-1280.webp"]')).toHaveCount(1);
   const openingActions = page.locator('.home-hero-doorways');
   await expect(openingActions.getByRole('heading', {name:'Choose the doorway that calls you.'})).toBeVisible();
-  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('Our free foundational guide');
-  await expect(openingActions.locator('a[href="/work-with-benjy"]')).toContainText('Online consulting, land visits, whole-property design');
+  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('Our free core guide');
+  await expect(openingActions.locator('a[href="/work-with-benjy"]')).toContainText('Online and on-land consulting');
   await expect(openingActions.locator('a.door-card')).toHaveCount(4);
 
-  await expect(page.getByRole('heading', { level: 2, name: /We’re Benjy & Sofia/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'We are Benjy & Sofia.' })).toBeVisible();
   await expect(page.locator('.hero-manifesto')).toContainText('A more beautiful future begins when inner care becomes visible');
   const openingOrder = await page.evaluate(() => {
-    const selectors = ['.home-opening', '.home-opening__harmonics', '.welcome-home-art', '.home-founders-intro', '.hero-manifesto', '.home-hero-doorways'];
+    const selectors = ['.home-opening', '.home-hero-doorways', '.home-opening__harmonics', '.home-founders-intro', '.hero-manifesto'];
     return selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY);
   });
   expect(openingOrder).toEqual([...openingOrder].sort((a, b) => a - b));
-  await expect(page.getByRole('link', {name:'Explore regenerative services with Benjy →'})).toHaveAttribute('href','/work-with-benjy');
+  // The land-support invitation near the top is the single place that invites people to work with Benjy.
+  await expect(page.locator('.home-land-invite').getByRole('link', {name:'Work with Benjy'})).toHaveAttribute('href','/work-with-benjy');
+  await expect(page.locator('#hero-land-invitation')).toHaveCount(0);
   await expect(page.locator('.founders-welcome__portrait')).toHaveCount(0);
 
   const circle = page.locator('.home-circle-header');
   await expect(circle.locator('.exact-lotus-art > picture > img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(circle.locator('.exact-lotus-art__lotus')).toHaveCount(0);
-  await expect(circle.getByText('A Circle of Belonging', { exact: true })).toBeVisible();
+  await expect(circle.getByText('Our Vision · a New Earth centre & village', { exact: true })).toBeVisible();
+  await expect(circle).toContainText('regenerative interbeing');
+  await expect(circle).toContainText('still dreaming, planting and walking toward the land');
 
   const fourDoors = page.locator('.grow-section--oct03 .door-card');
   await expect(fourDoors).toHaveCount(4);
-  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/start-here');
-  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/work-with-benjy');
+  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/living-library');
+  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/start-here');
+  await expect(fourDoors.nth(2)).toHaveAttribute('href', '/work-with-benjy');
   const lotusPositions = await page.locator('.door-card__lotus').evaluateAll(images => images.map(image => {
     const art = image.parentElement.getBoundingClientRect();
     const lotus = image.getBoundingClientRect();
@@ -170,10 +177,11 @@ test('homepage exposes the final opening journey and approved visual choices', a
   const beginLotus = lotusPositions.find(position => position.kind === 'begin');
   const libraryLotus = lotusPositions.find(position => position.kind === 'library');
   expect(beginLotus.x).toBeCloseTo(.5127,2);
-  expect(beginLotus.y).toBeCloseTo(.2672,2);
+  const visible = (632/1160)/(4/5), offset = (1-visible)/2;
+  expect(beginLotus.y).toBeCloseTo((.2672-offset)/visible,2);
   expect(libraryLotus.x).toBeCloseTo(.356,2);
-  expect(libraryLotus.y).toBeCloseTo(.7103,2);
-  expect(beginLotus.aspect).toBeCloseTo(632/1160,2);
+  expect(libraryLotus.y).toBeCloseTo((.7103-offset)/visible,2);
+  expect(beginLotus.aspect).toBeCloseTo(4/5,2);
   await expect(page.locator('.library-doorway .library-exact-lotus')).toHaveAttribute('src', /lotus-of-life-12-exact\.svg/);
 
   const fieldBanner = page.locator('.field-banner');
@@ -199,24 +207,28 @@ test('homepage exposes the final opening journey and approved visual choices', a
 test('Work with Benjy makes the practical offer and evidence clear', async ({ page }) => {
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Your land doesn’t need everything at once.' })).toBeVisible();
-  await expect(page.locator('.vnext-hero')).toContainText('When I walk a piece of land after rain');
+  await expect(page.getByRole('heading', { level: 1, name: 'From land overwhelm to a clear plan.' })).toBeVisible();
+  await expect(page.locator('.vnext-hero')).toContainText('I look where the water enters');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
-  // The offer chooser answers "is it for me / what do I take home" for all five offers, with the approved prices.
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-capability-grid article')).toHaveCount(5);
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section').locator('.eden-offer-take')).toHaveCount(5);
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€111');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('€150');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €450');
-  await expect(page.locator('#start-together-title').locator('xpath=ancestor::section')).toContainText('from €1,500');
+  // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
+  await expect(page.locator('#start-together-title')).toHaveCount(0);
+  await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
+  for (const price of ['€111', '€150', 'from €450', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  await expect(page.locator('.vnext-hero img')).toHaveCount(2);
+  await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
+  const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
+  await expect(portfolio).toHaveCount(3);
+  await expect(portfolio.nth(0)).toContainText('Moinhos Retreat, Algarve');
+  await expect(portfolio.nth(1)).toContainText('Design concept · Luísa & Sim');
+  await expect(portfolio.nth(2)).toContainText('Adam & Sandra’s Family Oasis');
+  const order = await page.evaluate(() => ['.vnext-hero', '#quick-project-portfolio', '#design-journey', '#services', '#land-vision', '#selected-work'].map(sel => document.querySelector(sel).getBoundingClientRect().top + scrollY));
+  expect(order).toEqual([...order].sort((a, b) => a - b));
   await expect(page.locator('.eden-faq details')).toHaveCount(6);
   await expect(page.locator('#design-journey')).toContainText('Adam & Sandra’s Family Oasis');
   await expect(page.locator('#selected-work .eden-project-story')).toHaveCount(4);
   await expect(page.locator('#selected-work .eden-project-story').first()).toContainText('Moinhos');
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
-  await expect(page.locator('#village-invitation')).toContainText('future vision, not a built place');
-  await expect(page.getByRole('link', { name: 'Message us about the village' })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   await expect(page.locator('#services .vnext-offer')).toHaveCount(5);
   await expect(page.locator('#services')).toContainText('75-minute video call');
   await expect(page.locator('#services')).toContainText('€111');
@@ -261,7 +273,7 @@ test('Old collaboration route leads to one clear service page', async ({ page })
   const response = await page.goto('/work-with-us', { waitUntil: 'domcontentloaded' });
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/work-with-benjy\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Your land doesn’t need everything at once.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'From land overwhelm to a clear plan.' })).toBeVisible();
   await page.goto('/village-homes', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toContainText('future village');
 });
@@ -282,8 +294,11 @@ test('Living Library search turns a large collection into a calm, useful doorway
   await expect(search).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Popular Living Library pathways' })).toBeVisible();
 
-  const total = await cards.count();
-  expect(total).toBeGreaterThan(50);
+  const cardCount = await cards.count();
+  expect(cardCount).toBeGreaterThan(50);
+  // The total also counts featured links without their own card, once each.
+  const total = Number((await status.textContent()).match(/Browse (\d+) curated/)[1]);
+  expect(total).toBeGreaterThanOrEqual(cardCount);
 
   await search.fill('Fukuoka');
   await expect(page.getByRole('heading', { level: 3, name: 'The One-Straw Revolution' })).toBeVisible();
@@ -304,7 +319,23 @@ test('Living Library search turns a large collection into a calm, useful doorway
   await search.press('Escape');
   await expect(search).toHaveValue('');
   await expect(status).toContainText(`Browse ${total} curated resources`);
-  expect(await renderedLibraryCards(page)).toBe(total);
+  expect(await renderedLibraryCards(page)).toBe(cardCount);
+
+  // Featured links in the networks list are searchable, and Hydropunk is found by name.
+  await search.fill('hydropunk');
+  await expect(page.locator('#hydropunk')).toBeVisible();
+  await expect(page.locator('#change-platforms .path-card:not([hidden])').first()).toContainText('Hydropunk');
+  await expect(page.locator('#change-platforms .path-card:not([hidden])')).toHaveCount(1);
+  await search.fill('Aluna');
+  await expect(page.locator('#change-platforms .path-card:not([hidden])')).toHaveCount(1);
+  await expect(status).toContainText('Showing');
+  await search.press('Escape');
+  await expect(page.locator('#change-platforms .path-card[hidden]')).toHaveCount(0);
+
+  // The topic bar sits directly under search and the four pathways, before the long lists.
+  const barTop = await page.locator('.quicknav').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  const networksTop = await page.locator('#change-platforms').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  expect(barTop).toBeLessThan(networksTop);
 });
 
 test('Living Library field-guide routes open their intended guide pages', async ({ page }) => {
@@ -499,9 +530,12 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.eden-field-proof')).toContainText('not matched before-and-after views');
   await expect(page.locator('.eden-orchard-comparison')).toContainText('not a survey or engineering drawing');
   await expect(page.locator('.eden-grow-with-us').getByRole('link', { name: /Explore Regenerative Land Support/ })).toHaveAttribute('href', '/work-with-benjy');
-  await expect(page.locator('.land-invite').getByRole('link', { name: /Explore Regenerative Land Support/ })).toHaveAttribute('href', '/work-with-benjy');
+  await expect(page.locator('.land-invite').getByRole('link', { name: /Work with Benjy/ })).toHaveAttribute('href', '/work-with-benjy');
+  await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#welcome');
+  await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
+  await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
-  for (const board of ['13-living-orchard-relationships-v2', '12-biomass-loop-v2', '10-living-soil-sponge-water-v2']) {
+  for (const board of ['13-living-orchard-relationships-v2', '12-biomass-loop-v2', '10-living-soil-sponge-water-v2', '09-regenerative-engine-v2']) {
     for (const variant of ['', '-portrait']) {
       const diagram = await request.get(`/assets/educational-boards/${board}${variant}.svg`);
       expect(diagram.status()).toBe(200);

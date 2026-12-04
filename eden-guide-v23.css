@@ -168,7 +168,7 @@ body.guide-one {
 .growth-path__desc { max-width: 12.5rem; color: var(--umber); font-size: 0.78rem; line-height: 1.45; }
 
 .guide-shell { position: relative; }
-.guide-edge { position: absolute; z-index: 1; top: 3rem; left: max(-8.5rem, calc((100vw - 93rem) / 2)); width: clamp(8rem, 13vw, 13rem); height: auto; opacity: 0.62; pointer-events: none; }
+.guide-edge { position: absolute; z-index: 1; top: 3rem; left: max(-8.5rem, calc((100vw - 93rem) / 2)); width: clamp(8rem, 13vw, 13rem); height: auto; opacity: 0.86; pointer-events: none; }
 .guide-edge--right { right: max(-8.5rem, calc((100vw - 93rem) / 2)); left: auto; transform: scaleX(-1); }
 .guide-content { position: relative; z-index: 2; }
 
@@ -579,3 +579,41 @@ body.guide-one {
 
 /* Founder invitations: comfortable tap targets, no awkward wrapping. */
 .guide-one .eden-grow-with-us__card .button { min-height: 3.1rem; padding-inline: 1.4rem; }
+
+/* 4 Dec 2026 · Clear start of the online guide, and the separation / interbeing contrast. */
+.guide-begins { display: flex; align-items: center; gap: 1.2rem; margin: 0 auto clamp(1.6rem, 4vw, 2.6rem); max-width: 46rem; text-align: center; }
+.guide-begins__line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #b8944b); }
+.guide-begins__line:last-child { background: linear-gradient(90deg, #b8944b, transparent); }
+.guide-begins p { margin: 0; color: #85442f; font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.guide-begins strong { display: block; margin-bottom: .15rem; color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.interbeing-contrast { margin: 1.8rem 0; }
+.interbeing-contrast h3 { margin: 0 0 1rem; color: #2f4a33; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 600; }
+.interbeing-contrast__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 44rem) { .interbeing-contrast__grid { grid-template-columns: 1fr 1fr; } }
+.interbeing-contrast__col { padding: 1.1rem 1.3rem 1.2rem; border-radius: 1.1rem; }
+.interbeing-contrast__col--separation { border: 1px solid #d6c3b3; background: #f4ece4; }
+.interbeing-contrast__col--interbeing { border: 1px solid #a9b88f; border-left: 5px solid #5f7445; background: #eef2e3; }
+.interbeing-contrast__label { margin: 0 0 .6rem !important; color: #85442f; font-size: .8rem !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.interbeing-contrast__col--interbeing .interbeing-contrast__label { color: #3f5a33; }
+.interbeing-contrast ul { margin: 0; padding-left: 1.1rem; }
+.interbeing-contrast li { margin: 0 0 .45rem; font-size: 1.02rem; line-height: 1.5; }
+.interbeing-contrast__col--separation li { color: #6a5a4e; }
+.interbeing-contrast__col--interbeing li { color: #2f4a33; }
+.interbeing-contrast__note { margin: 1rem 0 0 !important; font-size: 1rem !important; line-height: 1.6; color: #4a5649; }
+
+/* 4 Dec 2026 · Hero collage: the sprout on top, then real photos of Benjy & Sofia and the land. */
+.guide-hero-art--collage { min-height: 0; display: block; padding: 0 0 3rem; }
+.guide-hero-art--collage::before { display: none; }
+.guide-hero-art--collage .guide-hero-art__seedling { position: relative; z-index: 3; display: block; width: min(11rem, 40%); margin: 0 auto -2.2rem; filter: drop-shadow(0 8px 14px rgb(47 74 51 / .18)); }
+.guide-collage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.guide-collage img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.1rem; border: 4px solid #fffdf7; box-shadow: 0 12px 28px rgb(35 49 38 / .14); }
+.guide-collage__main { grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: 9rem 9rem 1.2rem 1.2rem !important; }
+.guide-collage__side { aspect-ratio: 1 / 1; }
+.guide-hero-art--collage figcaption { position: static; margin-top: .9rem; text-align: center; }
+@media (max-width: 40rem) { .guide-hero-art--collage figcaption { position: static; transform: none; width: auto; } }
+/* Sprout beside the title; soft roots on the page edges. */
+.guide-title-row { display: flex; align-items: flex-end; gap: clamp(.4rem, 1.5vw, 1.2rem); margin-bottom: clamp(1.1rem, 2.4vw, 1.8rem); }
+.guide-title-row h1 { margin-bottom: 0; }
+.guide-title-sprout { flex: none; width: clamp(5.5rem, 11vw, 10rem); height: auto; margin-bottom: .4rem; filter: drop-shadow(0 8px 14px rgb(47 74 51 / .16)); }
+.guide-hero-art--collage .guide-collage { margin-top: 0; }
+img.guide-edge[src*="soft-roots-edge"] { opacity: .78; width: clamp(7rem, 11vw, 11rem); }

@@ -78,29 +78,31 @@
   // entries, `len` the excerpt length, `level` a relative loudness.
   const MOODS = {
     rainforest: { layers: [
-      { s: 'koshi', every: [40, 70], len: [16, 24], level: 0.8, first: 6 },
-      { s: 'handpan', every: [60, 95], len: [14, 20], level: 0.7, first: 22 }
+      // Koshi chimes greet the listener within seconds; the handpan then flows
+      // as an almost continuous, softly filtered background.
+      { s: 'koshi', every: [30, 50], len: [16, 24], level: 1.15, first: 1.2 },
+      { s: 'handpan', every: [17, 23], len: [22, 28], level: 0.5, first: 3.5 }
     ] },
     sunrise: { layers: [
-      { s: 'handpan', every: [28, 45], len: [16, 24], level: 0.8, first: 4 },
+      { s: 'handpan', every: [28, 45], len: [18, 26], level: 0.6, first: 4 },
       { s: 'violin', every: [9, 16], level: 0.7, melody: [560, 1000], first: 10 },
       { s: 'chimes', every: [45, 75], len: [10, 16], level: 0.7, first: 30 },
       { s: 'flute', every: [55, 85], level: 0.6, first: 46 }
     ] },
     heart: { layers: [
       { s: 'bowlSung', every: [36, 52], level: 1, first: 2 },
-      { s: 'handpan', every: [24, 38], len: [16, 24], level: 0.85, first: 14 },
+      { s: 'handpan', every: [24, 38], len: [18, 26], level: 0.62, first: 10 },
       { s: 'violin', every: [12, 20], level: 0.75, melody: [430, 800], first: 8 }
     ] },
     newearth: { bed: { s: 'crystal', level: 0.75 }, layers: [
       { s: 'koshi', every: [34, 58], len: [16, 24], level: 0.7, first: 12 },
-      { s: 'akebono', every: [42, 66], level: 0.75, first: 26 },
+      { s: 'akebono', every: [42, 66], level: 0.58, first: 26 },
       { s: 'violin', every: [16, 26], level: 0.55, melody: [560, 1000], first: 18 },
       { s: 'flute', every: [60, 95], level: 0.55, first: 40 }
     ] },
     flute: { layers: [
       { s: 'flute', every: [30, 46], level: 0.8, first: 3 },
-      { s: 'handpan', every: [34, 52], len: [14, 22], level: 0.7, first: 20 },
+      { s: 'handpan', every: [30, 46], len: [18, 26], level: 0.55, first: 14 },
       { s: 'bansuri', every: [38, 60], level: 0.75, first: 34 },
       { s: 'fluteLow', every: [55, 85], len: [16, 26], level: 0.7, first: 56 }
     ] },
@@ -168,11 +170,15 @@
     envelope.gain.linearRampToValueAtTime(level, start + Math.min(fadeIn, length / 3));
     envelope.gain.setValueAtTime(level, start + Math.max(length - fadeOut, length / 2));
     envelope.gain.linearRampToValueAtTime(0, start + length);
-    source.connect(envelope).connect(panner).connect(destination);
+    // Handpan sits softly in the background: a gentle low-pass takes the edge off each strike.
+    const soften = /^(handpan|akebono)$/.test(key) ? context.createBiquadFilter() : null;
+    if (soften) { soften.type = 'lowpass'; soften.frequency.value = 1900; soften.Q.value = 0.5; source.connect(soften).connect(envelope); }
+    else source.connect(envelope);
+    envelope.connect(panner).connect(destination);
     if (tuned) tunedSources.add(source);
     transientVoices.add(source);
     fieldSources.add(source);
-    source.onended = () => { transientVoices.delete(source); fieldSources.delete(source); tunedSources.delete(source); source.disconnect(); envelope.disconnect(); panner.disconnect(); };
+    source.onended = () => { transientVoices.delete(source); fieldSources.delete(source); tunedSources.delete(source); source.disconnect(); if (soften) soften.disconnect(); envelope.disconnect(); panner.disconnect(); };
     source.start(start, offset, length * rate);
     return length;
   }
@@ -365,13 +371,18 @@
   function schedule() {
     if (!wanted || context?.state !== 'running') return;
     const now = context.currentTime;
+    const pureTones = currentMood() === 'pure';
     if (instrumentsOn() && nextBowl < now + 1.2) {
       const start = Math.max(now + 0.08, nextBowl);
-      // Bowl-like strike with integer partials and individual decays.
-      [1, 2, 3, 4].forEach((partial, i) => voice(root() * partial, start, 10 - i * 1.8, 0.065 / (i + 1) ** 2, instrumentBus, -0.12));
-      nextBowl = start + 24 + Math.random() * 14;
+      // Bowl-like strike with integer partials and individual decays. Under the
+      // recorded instruments it is only a warm, rare fundamental + octave, so no
+      // bright electronic overtones sit on top of the real handpan and chimes.
+      if (pureTones) [1, 2, 3, 4].forEach((partial, i) => voice(root() * partial, start, 10 - i * 1.8, 0.065 / (i + 1) ** 2, instrumentBus, -0.12));
+      else [1, 2].forEach((partial, i) => voice(root() * partial, start, 9 - i * 3, 0.03 / (i + 1) ** 2, instrumentBus, -0.12));
+      nextBowl = start + (pureTones ? 24 + Math.random() * 14 : 70 + Math.random() * 30);
     }
-    if (instrumentsOn() && nextChime < now + 1.2) {
+    // Synthesized sine "chimes" only in Pure tones; the other soundscapes use real chimes.
+    if (pureTones && instrumentsOn() && nextChime < now + 1.2) {
       const start = Math.max(now + 0.08, nextChime);
       const ratio = [1, 1.125, 1.25, 1.5, 5 / 3, 2][Math.floor(Math.random() * 6)];
       const pitch = root() / 2 * ratio;

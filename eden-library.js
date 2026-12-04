@@ -4,6 +4,14 @@
   const status = document.querySelector('.library-search__status');
   const cards = Array.from(document.querySelectorAll('.resource-card'));
   const sections = Array.from(document.querySelectorAll('.library-section'));
+  // The featured links in "Living wisdom, films & movements" are searchable too.
+  // A link that already has its own resource card (for example Hydropunk) is
+  // filtered together with it but counted once.
+  const networks = document.getElementById('change-platforms');
+  const linkCards = Array.from(document.querySelectorAll('#change-platforms .path-card'));
+  const cardLinks = new Set(cards.flatMap((card) => Array.from(card.querySelectorAll('a[href^="http"]'), (a) => a.href)));
+  const countedLinks = linkCards.filter((link) => !cardLinks.has(link.href));
+  const total = cards.length + countedLinks.length;
 
   if (!input || !cards.length) return;
 
@@ -22,6 +30,21 @@
       card.hidden = !matches;
       if (matches) visible += 1;
     });
+    linkCards.forEach((link) => {
+      const matches = !query || normalize(link.textContent).includes(query);
+      link.hidden = !matches;
+      if (matches && countedLinks.includes(link)) visible += 1;
+    });
+    if (networks) {
+      const anyLink = linkCards.some((link) => !link.hidden);
+      networks.hidden = Boolean(query) && !anyLink;
+      networks.querySelectorAll('.path-grid').forEach((grid) => {
+        const empty = Boolean(query) && !grid.querySelector('.path-card:not([hidden])');
+        grid.hidden = empty;
+        const heading = grid.previousElementSibling;
+        if (heading && heading.tagName === 'H3') heading.hidden = empty;
+      });
+    }
 
     sections.forEach((section) => {
       const sectionCards = Array.from(section.querySelectorAll('.resource-card'));
@@ -31,8 +54,8 @@
 
     clear.hidden = !query;
     status.textContent = query
-      ? (visible ? `Showing ${visible} of ${cards.length} curated resources.` : 'No direct match yet. Try a broader word such as water, soil, film, breath or community.')
-      : `Browse ${cards.length} curated resources, or search for one useful thread.`;
+      ? (visible ? `Showing ${visible} of ${total} curated resources.` : 'No direct match yet. Try a broader word such as water, soil, film, breath or community.')
+      : `Browse ${total} curated resources, or search for one useful thread.`;
   };
 
   input.addEventListener('input', apply);
