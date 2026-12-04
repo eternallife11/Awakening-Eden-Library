@@ -611,3 +611,9 @@ body.guide-one {
 .guide-collage__side { aspect-ratio: 1 / 1; }
 .guide-hero-art--collage figcaption { position: static; margin-top: .9rem; text-align: center; }
 @media (max-width: 40rem) { .guide-hero-art--collage figcaption { position: static; transform: none; width: auto; } }
+/* Sprout beside the title; soft roots on the page edges. */
+.guide-title-row { display: flex; align-items: flex-end; gap: clamp(.4rem, 1.5vw, 1.2rem); margin-bottom: clamp(1.1rem, 2.4vw, 1.8rem); }
+.guide-title-row h1 { margin-bottom: 0; }
+.guide-title-sprout { flex: none; width: clamp(5.5rem, 11vw, 10rem); height: auto; margin-bottom: .4rem; filter: drop-shadow(0 8px 14px rgb(47 74 51 / .16)); }
+.guide-hero-art--collage .guide-collage { margin-top: 0; }
+img.guide-edge[src*="soft-roots-edge"] { opacity: .78; width: clamp(7rem, 11vw, 11rem); }
