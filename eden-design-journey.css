@@ -48,3 +48,14 @@
   .adam-collage__steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding-bottom: .5rem; }
   .adam-collage__steps figure { flex: 0 0 78%; scroll-snap-align: start; }
 }
+.adam-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0 1.5rem 1.5rem; }
+.adam-story__col { padding: 1.1rem 1.2rem; border-radius: 1rem; background: #f1ecdd; }
+.adam-story__col + .adam-story__col { background: #e8eedf; }
+.adam-story h4 { margin: 0 0 .7rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: #2f4a33; }
+.adam-story__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+.adam-story__list li { position: relative; padding-left: .1rem; line-height: 1.55; font-size: 1rem; color: #33402f; }
+.adam-story__list strong { color: #263f2e; }
+.adam-story__tag { display: inline-block; margin-right: .45rem; padding: .05rem .55rem; border-radius: 999px; background: #fffaf0; border: 1px solid #c9b38a; color: #6a4a2a; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: .1em; }
+.adam-story__tag--next { background: #2f4a33; border-color: #2f4a33; color: #fffaf0; }
+.adam-story__list--vision .adam-story__tag { border-color: #9db08a; color: #35552f; }
+@media (max-width: 48rem) { .adam-story { grid-template-columns: 1fr; padding: 0 1rem 1.2rem; } }
