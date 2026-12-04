@@ -207,8 +207,8 @@ test('homepage exposes the final opening journey and approved visual choices', a
 test('Work with Benjy makes the practical offer and evidence clear', async ({ page }) => {
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Your land doesn’t need everything at once.' })).toBeVisible();
-  await expect(page.locator('.vnext-hero')).toContainText('When I walk a piece of land after rain');
+  await expect(page.getByRole('heading', { level: 1, name: 'From land overwhelm to a clear plan.' })).toBeVisible();
+  await expect(page.locator('.vnext-hero')).toContainText('I look where the water enters');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
@@ -273,7 +273,7 @@ test('Old collaboration route leads to one clear service page', async ({ page })
   const response = await page.goto('/work-with-us', { waitUntil: 'domcontentloaded' });
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/work-with-benjy\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Your land doesn’t need everything at once.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'From land overwhelm to a clear plan.' })).toBeVisible();
   await page.goto('/village-homes', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toContainText('future village');
 });
