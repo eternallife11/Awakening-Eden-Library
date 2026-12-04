@@ -221,3 +221,31 @@ body.final-home-polish .home-opening__copy .home-intro .hero-promise { max-width
 .home-opening .home-intro__quote blockquote { margin: 0; padding: 0; border: 0; }
 .home-opening .home-intro__quote blockquote p { margin: 0; color: #85442f; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-style: italic; font-weight: 600; line-height: 1.2; }
 .home-opening .home-intro__quote figcaption { margin-top: .3rem; color: #6b6f57; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Painted doorways under the core guide · compact on laptop and phone.
+   Art is cropped to 4:5 (centred); Lotus overlay positions are recalculated
+   for that crop so the exact Lotus stays on the painted book and archway. */
+body.final-home-polish .home-opening .home-doorways { width: min(100%, 68rem); margin: clamp(1.8rem, 4vw, 2.8rem) auto 0; padding: 0; }
+body.final-home-polish .home-opening .home-doorways .grow-heading { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); }
+body.final-home-polish .home-opening .home-doorways .grow-heading .handwritten { display: block; width: auto; max-width: none; text-align: center; transform: none; margin: 0 auto .2rem; font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+body.final-home-polish .home-opening .home-doorways .grow-heading { text-align: center; }
+body.final-home-polish .home-opening .home-doorways .grow-heading h2 { max-width: 34ch; text-wrap: balance; margin: 0 auto; font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1.1rem); }
+body.final-home-polish .home-opening .home-doorways .door-card { padding: .55rem .55rem .9rem; }
+body.final-home-polish .home-opening .home-doorways .door-card__art { aspect-ratio: 4 / 5; margin: 0 0 .8rem; border-radius: 1rem 1rem 4rem 4rem; }
+body.final-home-polish .home-opening .home-doorways .door-card__art > img:first-child { height: 100%; object-fit: cover; object-position: center; }
+body.final-home-polish .home-opening .home-doorways .door-card__lotus--library { top: 80.9%; }
+body.final-home-polish .home-opening .home-doorways .door-card__lotus--begin { top: 15.8%; }
+body.final-home-polish .home-opening .home-doorways .door-card h3 { margin: 0 .3rem .4rem; font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.12; }
+body.final-home-polish .home-opening .home-doorways .door-card__lead { margin: 0 .3rem .8rem; font-size: clamp(.92rem, 1.2vw, 1.02rem); line-height: 1.45; }
+body.final-home-polish .home-opening .home-doorways .door-card__cta { margin: auto .3rem 0; padding: .35rem .9rem; min-width: 0; font-size: 1.05rem; }
+@media (max-width: 52rem) {
+  body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 30rem) {
+  body.final-home-polish .home-opening .home-doorways .door-card { padding: .4rem .4rem .7rem; border-radius: 1rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card__art { margin-bottom: .55rem; border-radius: .8rem .8rem 3rem 3rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card h3 { font-size: 1.12rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card__lead { font-size: .84rem; line-height: 1.4; }
+  body.final-home-polish .home-opening .home-doorways .door-card__cta { font-size: .9rem; padding: .3rem .6rem; }
+}

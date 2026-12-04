@@ -78,8 +78,10 @@
   // entries, `len` the excerpt length, `level` a relative loudness.
   const MOODS = {
     rainforest: { layers: [
-      { s: 'koshi', every: [40, 70], len: [16, 24], level: 0.8, first: 6 },
-      { s: 'handpan', every: [30, 46], len: [18, 26], level: 0.5, first: 7 }
+      // Koshi chimes greet the listener within seconds; the handpan then flows
+      // as an almost continuous, softly filtered background.
+      { s: 'koshi', every: [30, 50], len: [16, 24], level: 1.15, first: 1.2 },
+      { s: 'handpan', every: [17, 23], len: [22, 28], level: 0.5, first: 3.5 }
     ] },
     sunrise: { layers: [
       { s: 'handpan', every: [28, 45], len: [18, 26], level: 0.6, first: 4 },
@@ -170,7 +172,7 @@
     envelope.gain.linearRampToValueAtTime(0, start + length);
     // Handpan sits softly in the background: a gentle low-pass takes the edge off each strike.
     const soften = /^(handpan|akebono)$/.test(key) ? context.createBiquadFilter() : null;
-    if (soften) { soften.type = 'lowpass'; soften.frequency.value = 2200; soften.Q.value = 0.5; source.connect(soften).connect(envelope); }
+    if (soften) { soften.type = 'lowpass'; soften.frequency.value = 1900; soften.Q.value = 0.5; source.connect(soften).connect(envelope); }
     else source.connect(envelope);
     envelope.connect(panner).connect(destination);
     if (tuned) tunedSources.add(source);
@@ -369,13 +371,18 @@
   function schedule() {
     if (!wanted || context?.state !== 'running') return;
     const now = context.currentTime;
+    const pureTones = currentMood() === 'pure';
     if (instrumentsOn() && nextBowl < now + 1.2) {
       const start = Math.max(now + 0.08, nextBowl);
-      // Bowl-like strike with integer partials and individual decays.
-      [1, 2, 3, 4].forEach((partial, i) => voice(root() * partial, start, 10 - i * 1.8, 0.065 / (i + 1) ** 2, instrumentBus, -0.12));
-      nextBowl = start + 24 + Math.random() * 14;
+      // Bowl-like strike with integer partials and individual decays. Under the
+      // recorded instruments it is only a warm, rare fundamental + octave, so no
+      // bright electronic overtones sit on top of the real handpan and chimes.
+      if (pureTones) [1, 2, 3, 4].forEach((partial, i) => voice(root() * partial, start, 10 - i * 1.8, 0.065 / (i + 1) ** 2, instrumentBus, -0.12));
+      else [1, 2].forEach((partial, i) => voice(root() * partial, start, 9 - i * 3, 0.03 / (i + 1) ** 2, instrumentBus, -0.12));
+      nextBowl = start + (pureTones ? 24 + Math.random() * 14 : 70 + Math.random() * 30);
     }
-    if (instrumentsOn() && nextChime < now + 1.2) {
+    // Synthesized sine "chimes" only in Pure tones; the other soundscapes use real chimes.
+    if (pureTones && instrumentsOn() && nextChime < now + 1.2) {
       const start = Math.max(now + 0.08, nextChime);
       const ratio = [1, 1.125, 1.25, 1.5, 5 / 3, 2][Math.floor(Math.random() * 6)];
       const pitch = root() / 2 * ratio;

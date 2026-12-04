@@ -14,10 +14,10 @@ test('former collective service URLs redirect to the single land-services destin
 
 test('homepage doors and navigation provide four distinct destinations', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('.home-opening-paths a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/living-library', '/work-with-benjy', '/sofia', '/journey']);
+  await expect(page.locator('.home-opening-paths')).toHaveCount(0);
   await expect(page.getByRole('link', {name:'Start with our core guide'})).toHaveAttribute('href','/start-here');
   await expect(page.locator('.home-hero-doorways .door-card')).toHaveCount(4);
-  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/start-here', '/work-with-benjy', '/village-homes', '/sofia']);
+  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/living-library', '/start-here', '/work-with-benjy', '/sofia']);
   await expect(page.locator('.primary-nav a[href="/work-with-us"]')).toHaveCount(0);
   await expect(page.locator('.primary-nav a[href="/work-with-benjy"] > span')).toHaveText('Work with Benjy');
   const menu = page.locator('[data-menu-button]');
