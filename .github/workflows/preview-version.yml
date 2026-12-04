@@ -1,0 +1,78 @@
+name: Private preview link
+
+# Uploads the pull request as a NEW, NON-DEPLOYED version of the existing
+# `awakening-eden` Worker and gives it a stable preview address on workers.dev
+# (e.g. https://pr-58-awakening-eden.<account>.workers.dev). awakeningeden.org
+# keeps serving the deployed version: `wrangler versions upload` never moves
+# production traffic. Publishing stays the separate, manual "Deploy production"
+# workflow. Free plan feature; no new services or spending.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Only branches of this repository (forks never receive the Cloudflare secret).
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Guards
+        run: |
+          node scripts/check-zero-cost.mjs
+          node scripts/check-visual-lock.mjs
+
+      - name: Build (canonical links point at awakeningeden.org)
+        env:
+          AWAKENING_EDEN_PUBLIC_ORIGIN: https://awakeningeden.org
+        run: node scripts/build-cloudflare.mjs
+
+      - name: Upload preview version (does not deploy)
+        id: upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ALIAS: ${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'draft' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.122.0 versions upload --config wrangler.production.jsonc \
+            --preview-alias "$ALIAS" --message "Preview ${GITHUB_SHA::7}" | tee upload.log
+          alias_url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' upload.log | grep "^https://${ALIAS}-" | head -1 || true)
+          version_url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' upload.log | grep -v "^https://${ALIAS}-" | head -1 || true)
+          echo "alias_url=$alias_url" >> "$GITHUB_OUTPUT"
+          echo "version_url=$version_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Private preview (not live)"
+            echo "- Stable link for this pull request: ${alias_url:-see log}"
+            echo "- This exact commit: ${version_url:-see log}"
+            echo "awakeningeden.org is unchanged."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the link on the pull request
+        if: github.event_name == 'pull_request' && steps.upload.outputs.alias_url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.upload.outputs.alias_url }}
+          PR: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          body="Preview of this pull request (not live): ${URL}
+          Updated for ${GITHUB_SHA::7}. awakeningeden.org is unchanged until the manual publish."
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate --jq '.[] | select(.body | startswith("Preview of this pull request")) | .id' \
+            | while read -r id; do gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" >/dev/null; done
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -f body="$body" >/dev/null
