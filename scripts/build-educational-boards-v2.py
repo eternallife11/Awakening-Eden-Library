@@ -202,7 +202,60 @@ def orchard_port():
     s.append(text(450,y+180,['Illustrative concept · not a surveyed','drainage or earthworks plan'],24,700,'#6b6650',lh=1.4))
     return svg(W,H,O_TITLE,O_DESC,''.join(s))
 
+# ------------------------------------------------------------------ REGENERATIVE ENGINE
+E_TITLE='The regenerative engine'
+E_DESC='Six patterns in one loop, each feeding the next: maximise photosynthesis, keep living roots, keep soil covered, cycle biomass, slow spread and sink water, and grow diversity through succession. At the centre: the heart of the system is relationship. Principles, not a recipe.'
+E_CARDS=[
+ ('1 · MAXIMISE PHOTOSYNTHESIS',['More living leaves catching light,','through space and the seasons.']),
+ ('2 · KEEP LIVING ROOTS',['Roots share sugars with soil life','and hold the soil all year.']),
+ ('3 · KEEP SOIL COVERED',['Mulch and plants shade, shelter','and feed. Bare soil is temporary.']),
+ ('4 · CYCLE BIOMASS',['Prune, mow, chop and drop, compost.','Return carbon and nutrients locally.']),
+ ('5 · SLOW · SPREAD · SINK',['Give rain time to meet the soil,','with safe places to overflow.']),
+ ('6 · DIVERSITY + SUCCESSION',['Many species, layers and stages.','Design for what the system becomes.']),
+]
+E_NOTE='Principles, not a recipe · adapt to soil, slope, rainfall, season and wildfire risk.'
+def heart_seed(x,y,s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke-linecap="round">'
+            f'<path d="M-120 92 C-60 70 60 70 120 92" fill="none" stroke="{SOIL}" stroke-width="9" filter="url(#rough)"/>'
+            f'<path d="M-90 112 C-40 98 40 98 90 112" fill="none" stroke="{WATER}" stroke-width="6" opacity=".8"/>'
+            f'<path d="M0 30 C-55 -10 -70 -60 -38 -80 C-18 -92 -2 -78 0 -62 C2 -78 18 -92 38 -80 C70 -60 55 -10 0 30Z" fill="#e7b9a8" stroke="{TERRA}" stroke-width="4" filter="url(#rough)"/>'
+            f'<path d="M0 88 V-112" fill="none" stroke="#6d5238" stroke-width="8"/>'
+            '<path d="M0 -96 C-22 -128 -70 -132 -88 -112 C-64 -92 -24 -88 0 -96Z" fill="#7f8f5d" stroke="#56653d" stroke-width="3"/>'
+            '<path d="M0 -110 C24 -146 70 -146 86 -124 C60 -104 26 -102 0 -110Z" fill="#7f8f5d" stroke="#56653d" stroke-width="3"/>'
+            f'<path d="M0 88 C-20 110 -44 118 -62 132 M0 88 C18 112 40 120 60 134 M0 88 V140" fill="none" stroke="#6d5238" stroke-width="4" opacity=".8"/></g>')
+def engine_land():
+    W,H=1600,1040; s=[]
+    s.append(text(800,82,['THE REGENERATIVE ENGINE'],54,700,INK,font=SERIF,ls=1.5))
+    s.append(text(800,132,['Six patterns, one living loop: each one feeds the next'],28,400,UMBER))
+    cw,ch=480,170
+    pos=[(250,180),(870,180),(1070,455),(870,730),(250,730),(50,455)]
+    arrows=['M736 265 C780 265 820 265 862 265','M1200 356 C1230 385 1260 415 1282 447','M1282 631 C1262 668 1232 700 1200 724',
+            'M862 815 C820 815 780 815 736 815','M400 724 C370 700 340 668 318 631','M318 447 C340 415 370 385 400 356']
+    for d in arrows: s.append(f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>')
+    for (x,y),(t,body) in zip(pos,E_CARDS):
+        s.append(box(x,y,cw,ch)); s.append(text(x+cw/2,y+52,[t],25,700,INK,ls=.6)); s.append(text(x+cw/2,y+98,body,22,400,UMBER,lh=1.45))
+    s.append(heart_seed(800,500,.95))
+    s.append(text(800,668,['The heart of the system'],27,400,INK,font=SERIF,style=' font-style="italic"'))
+    s.append(text(800,702,['is relationship.'],27,400,INK,font=SERIF,style=' font-style="italic"'))
+    s.append(text(800,990,[E_NOTE],23,400,UMBER))
+    return svg(W,H,E_TITLE,E_DESC,''.join(s))
+def engine_port():
+    W,H=900,2240; s=[]
+    s.append(text(450,92,['THE REGENERATIVE'],48,700,INK,font=SERIF,ls=1)); s.append(text(450,150,['ENGINE'],48,700,INK,font=SERIF,ls=1))
+    s.append(text(450,205,['Six patterns, one living loop'],30,400,UMBER))
+    s.append(heart_seed(450,370,.8))
+    s.append(text(450,520,['The heart of the system is relationship.'],29,400,INK,font=SERIF,style=' font-style="italic"'))
+    y=570
+    for i,(t,body) in enumerate(E_CARDS):
+        s.append(box(60,y,780,200)); s.append(text(450,y+60,[t],32,700,INK,ls=.3)); s.append(text(450,y+112,body,29,400,UMBER,lh=1.4))
+        if i<5: s.append(f'<path d="M450 {y+204} V{y+232}" stroke="{GOLD}" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>')
+        y+=245
+    s.append(text(450,y+20,['…and the loop turns again.'],30,400,INK,font=SERIF,style=' font-style="italic"'))
+    s.append(text(450,y+85,['Principles, not a recipe · adapt to soil,','slope, rainfall, season and wildfire risk.'],26,400,UMBER,lh=1.4))
+    return svg(W,H,E_TITLE,E_DESC,''.join(s))
+
 save('12-biomass-loop-v2.svg',biomass_land()); save('12-biomass-loop-v2-portrait.svg',biomass_port())
 save('10-living-soil-sponge-water-v2.svg',soil_land()); save('10-living-soil-sponge-water-v2-portrait.svg',soil_port())
 save('13-living-orchard-relationships-v2.svg',orchard_land()); save('13-living-orchard-relationships-v2-portrait.svg',orchard_port())
+save('09-regenerative-engine-v2.svg',engine_land()); save('09-regenerative-engine-v2-portrait.svg',engine_port())
 print('ok')
