@@ -215,3 +215,9 @@ body.final-home-polish .home-opening__copy .home-intro .hero-blueprint { margin:
 /* Lemuria settings: a small, quiet strip below the vision. Play lives in the header. */
 body.final-home-polish .home-opening .home-opening__harmonics { max-width: 28rem; margin: 1.4rem auto 0; padding: .6rem .9rem; box-shadow: none; }
 body.final-home-polish .home-opening .home-opening__harmonics > summary { font-size: .9rem; }
+/* Longer promise reads as a gentle paragraph, then Sofia's words. */
+body.final-home-polish .home-opening__copy .home-intro .hero-promise { max-width: 40ch; text-wrap: balance; font-size: clamp(1.4rem, 2.3vw, 1.95rem); line-height: 1.22; }
+.home-opening .home-intro__quote { margin: 1.1rem auto 1.2rem; }
+.home-opening .home-intro__quote blockquote { margin: 0; padding: 0; border: 0; }
+.home-opening .home-intro__quote blockquote p { margin: 0; color: #85442f; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-style: italic; font-weight: 600; line-height: 1.2; }
+.home-opening .home-intro__quote figcaption { margin-top: .3rem; color: #6b6f57; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }

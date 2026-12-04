@@ -129,7 +129,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
 
   await expect(page.getByRole('heading', { level: 1, name: 'Awakening Eden' })).toBeVisible();
   await expect(page.locator('.home-together')).toHaveText('We love regenerating land, life & relationship.');
-  await expect(page.locator('.hero-promise')).toContainText('the New Earth, already taking root.');
+  await expect(page.locator('.hero-promise')).toContainText('already taking root within thousands of beautiful hearts like yours.');
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
   const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-land-invite, .home-welcome, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
