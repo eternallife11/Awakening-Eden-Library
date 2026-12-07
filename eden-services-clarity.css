@@ -204,3 +204,117 @@
   .vnext-hero__offer { grid-area: offer; margin-top: .6rem; }
   .vnext-hero__quote { grid-area: quote; align-self: center; margin: .6rem 0 0; }
 }
+
+
+/* 7 Dec 2026 · first-scan four-price overview · preserves painted offers below */
+.work-vnext .eden-price-overview {
+  padding: clamp(2rem, 4vw, 3.35rem) 0;
+  background: linear-gradient(145deg, #f6f5eb 0%, #eff2e7 56%, #f9f6ec 100%);
+}
+.work-vnext .eden-price-overview .container { max-width: 76rem; }
+.work-vnext .eden-price-overview .eyebrow {
+  margin-bottom: .35rem;
+  color: #806b48;
+  text-align: center;
+  font-weight: 750;
+  letter-spacing: .085em;
+}
+.work-vnext .eden-price-overview h2 {
+  max-width: 48rem;
+  margin: 0 auto .55rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 650;
+  color: #183f31;
+  font-size: clamp(2.05rem, 4.1vw, 3.3rem);
+  line-height: 1.12;
+  text-align: center;
+}
+.work-vnext .eden-price-overview__intro {
+  max-width: 50rem;
+  margin: 0 auto clamp(1.1rem, 2.8vw, 2.2rem);
+  color: #465744;
+  line-height: 1.65;
+  text-align: center;
+}
+.work-vnext .eden-price-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.5vw, 1.1rem);
+}
+.work-vnext .eden-price-overview__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  min-height: 13.25rem;
+  padding: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: #254333;
+  text-decoration: none;
+  border: 1px solid #d5dacd;
+  border-radius: 1.1rem;
+  background: #fffdf6;
+  box-shadow: 0 7px 23px rgb(34 65 45 / .07);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.work-vnext .eden-price-overview__card:hover,
+.work-vnext .eden-price-overview__card:focus-visible {
+  border-color: #9c976a;
+  box-shadow: 0 10px 24px rgb(34 65 45 / .14);
+}
+.work-vnext .eden-price-overview__card:focus-visible {
+  outline: 3px solid #6b8558;
+  outline-offset: 3px;
+}
+.work-vnext .eden-price-overview__kicker {
+  color: #7c6a48;
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.work-vnext .eden-price-overview__card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  line-height: 1.12;
+}
+.work-vnext .eden-price-overview__price {
+  color: #1b4e34;
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.work-vnext .eden-price-overview__detail {
+  color: #556253;
+  font-size: .9rem;
+  line-height: 1.52;
+}
+.work-vnext .eden-price-overview__action {
+  margin: 1.4rem auto 0;
+  text-align: center;
+}
+.work-vnext .eden-price-overview__action p {
+  margin: 0 auto .9rem;
+  max-width: 55rem;
+  color: #516451;
+  font-size: .91rem;
+}
+.work-vnext .eden-price-overview__action .button-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+@media (max-width: 66rem) {
+  .work-vnext .eden-price-overview__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-vnext .eden-price-overview__card { min-height: 11.6rem; }
+}
+@media (max-width: 37rem) {
+  .work-vnext .eden-price-overview__grid { grid-template-columns: 1fr; }
+  .work-vnext .eden-price-overview__card { min-height: 0; gap: .3rem; padding: 1rem 1.15rem; }
+  .work-vnext .eden-price-overview__card strong { font-size: 1.48rem; }
+  .work-vnext .eden-price-overview__action .button-row .button { width: 100%; }
+  .work-vnext .eden-price-overview { padding: 2rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-vnext .eden-price-overview__card { transition: none; }
+}
