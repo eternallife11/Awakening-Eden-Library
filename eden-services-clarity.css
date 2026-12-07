@@ -170,3 +170,37 @@
   .vnext-hero__photo { align-self: start; margin-top: 1.4rem; }
   .vnext-hero h1 { font-size: clamp(3rem, 5vw, 4.6rem); line-height: 1; margin-bottom: .8rem; }
 }
+
+/* 7 Dec 2026 · hero: teaching photo + real drone inset, Regenerating Portugal landscape band */
+.vnext-hero__grid { grid-template-areas: "copy photo" "cta photo" "land land"; }
+.vnext-hero__landscape { grid-area: land; margin: 1.6rem 0 0; padding: .55rem; border-radius: 1.5rem; background: var(--paper-light, #fffdf7); border: 1px solid rgb(105 112 82 / .28); box-shadow: var(--shadow, 0 14px 32px rgb(40 50 30 / .12)); }
+.vnext-hero__landscape a { display: block; }
+.vnext-hero__landscape img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+.vnext-hero__landscape figcaption { padding: .7rem .6rem .25rem; color: var(--umber, #6a5a45); font-size: .88rem; line-height: 1.5; text-align: center; }
+.vnext-hero__landscape figcaption span { display: inline-block; margin-right: .4rem; color: #1f3527; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+.vnext-hero__landscape figcaption a { display: inline; color: #1e5138; font-weight: 700; }
+.vnext-hero__photo--pair .vnext-hero__inset { object-fit: cover; }
+@media (max-width: 60rem) {
+  .vnext-hero__grid { grid-template-areas: "copy" "photo" "cta" "land"; }
+}
+@media (max-width: 42rem) {
+  .vnext-hero__micro { order: 6; }
+  .vnext-hero .vnext-hero__lead { order: 7; }
+  .vnext-hero__landscape { order: 8; margin-top: .4rem; padding: .35rem; border-radius: 1rem; }
+  .vnext-hero__landscape img { border-radius: .75rem; }
+  .vnext-hero__landscape figcaption { font-size: .8rem; }
+  .vnext-hero__offer { order: 9; }
+  .vnext-hero__quote { order: 10; }
+}
+.eden-who-we-love__photo { max-width: 30rem; margin: 1.6rem auto 0; }
+.eden-who-we-love__photo img { display: block; width: 100%; height: auto; border-radius: 1.2rem; box-shadow: 0 10px 26px rgb(40 50 30 / .14); }
+.eden-who-we-love__photo figcaption { padding-top: .6rem; color: #4f5a48; font-size: .9rem; }
+@media (min-width: 60.01rem) {
+  .vnext-hero__grid { grid-template-areas: "copy photo" "acts photo" "micro photo" "land land" "offer quote"; row-gap: .9rem; align-items: start; }
+  .vnext-hero__cta { display: contents; }
+  .vnext-hero__actions { grid-area: acts; }
+  .vnext-hero__micro { grid-area: micro; margin: 0; max-width: 40rem; }
+  .vnext-hero__landscape { margin-top: 1.2rem; }
+  .vnext-hero__offer { grid-area: offer; margin-top: .6rem; }
+  .vnext-hero__quote { grid-area: quote; align-self: center; margin: .6rem 0 0; }
+}

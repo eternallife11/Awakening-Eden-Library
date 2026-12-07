@@ -215,7 +215,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#start-together-title')).toHaveCount(0);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€111', '€150', 'from €450', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
-  await expect(page.locator('.vnext-hero img')).toHaveCount(2);
+  await expect(page.locator('.vnext-hero img')).toHaveCount(3);
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);

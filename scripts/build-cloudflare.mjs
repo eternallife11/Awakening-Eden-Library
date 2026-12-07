@@ -245,7 +245,7 @@ async function writeCloudflareHeaders() {
   // Keep the future form origin permitted so activation remains a deliberate
   // content change. A CSP allowance does not load Turnstile by itself.
   const deploymentHeaders = sourceHeaders
-    .replace("script-src 'self';", "script-src 'self' https://challenges.cloudflare.com;")
+    .replace("script-src 'self' ", "script-src 'self' https://challenges.cloudflare.com ")
     .replace("frame-src https://open.spotify.com;", "frame-src https://open.spotify.com https://challenges.cloudflare.com;");
 
   const additions = [
