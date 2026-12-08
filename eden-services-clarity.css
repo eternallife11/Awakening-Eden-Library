@@ -192,9 +192,6 @@
   .vnext-hero__offer { order: 9; }
   .vnext-hero__quote { order: 10; }
 }
-.eden-who-we-love__photo { max-width: 30rem; margin: 1.6rem auto 0; }
-.eden-who-we-love__photo img { display: block; width: 100%; height: auto; border-radius: 1.2rem; box-shadow: 0 10px 26px rgb(40 50 30 / .14); }
-.eden-who-we-love__photo figcaption { padding-top: .6rem; color: #4f5a48; font-size: .9rem; }
 @media (min-width: 60.01rem) {
   .vnext-hero__grid { grid-template-areas: "copy photo" "acts photo" "micro photo" "prices prices" "land land" "offer quote"; row-gap: .9rem; align-items: start; }
   .vnext-hero__cta { display: contents; }
@@ -234,3 +231,29 @@
 .eden-budget-invitation h3 { margin: 0; color: #234533; font: 650 1.65rem/1.2 "Cormorant Garamond", Georgia, serif; }
 .eden-budget-invitation p { max-width: 65ch; margin: .65rem 0; }
 .eden-budget-invitation a { display: inline-block; padding-block: .5rem; font-weight: 650; }
+
+/* Who we love working with · photo card + small gallery, right after the prices */
+.work-vnext .eden-who-we-love__inner { max-width: 72rem; text-align: left; display: grid; gap: 1.6rem; }
+.eden-who-we-love__photo { margin: 0; }
+.eden-who-we-love__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; box-shadow: 0 10px 26px rgb(40 50 30 / .14); }
+.work-vnext .eden-who-we-love__words h2 { margin-inline: 0; }
+.eden-who-we-love__words .eyebrow { margin-bottom: .3rem; }
+.work-vnext .eden-who-we-love__inner p.eden-who-we-love__hand { font-family: var(--hand, "Caveat", cursive); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.35; color: #7a4a2e; margin: 1rem 0 1.3rem; }
+.eden-who-we-love__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.eden-who-we-love__gallery figure { margin: 0; }
+.eden-who-we-love__gallery img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .9rem; }
+@media (min-width: 60rem) {
+  .work-vnext .eden-who-we-love__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 1.6rem 3rem; }
+  .eden-who-we-love__gallery { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .eden-who-we-love__gallery img { aspect-ratio: 1 / 1; }
+}
+
+/* 8 Dec 2026 · Benjy's quote sits right under the header photo (laptop) and under the buttons (phone) */
+@media (min-width: 60.01rem) {
+  .vnext-hero__grid { grid-template-areas: "copy photo" "copy quote" "acts quote" "micro ." "prices prices" "land land" "offer offer"; }
+  .vnext-hero__quote { align-self: start; justify-self: center; max-width: 34rem; margin: .2rem 0 0; }
+}
+@media (max-width: 42rem) {
+  .vnext-hero__quote { order: 5; margin: .5rem 0 .3rem; }
+}
+.vnext-hero__quote p { font-size: clamp(1.3rem, 2.1vw, 1.65rem); }
