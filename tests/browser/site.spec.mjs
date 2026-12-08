@@ -216,11 +216,12 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#start-here .eden-price-overview__card')).toHaveCount(3);
   const journey = page.locator('#start-here');
   await expect(journey.getByRole('heading', {name: 'Choose your journey'})).toBeVisible();
+  for (const outcome of await journey.locator('.eden-price-overview__outcome').all()) await expect(outcome).toBeVisible();
   await journey.locator('summary').first().click();
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
-  for (const price of ['€111', '€150', 'From €450', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
+  for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', 'from €450', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  for (const price of ['€111', '€150', '€450–€650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
   await expect(page.locator('.vnext-hero img')).toHaveCount(3);
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
@@ -403,7 +404,7 @@ test('partnership page exposes the referral pathway and current service ladder',
   await expect(services.getByRole('heading', { level: 3, name: 'Land Clarity & Action Session' })).toBeVisible();
   await expect(services.locator('.vnext-offer__price')).toContainText('€111');
   await expect(services.getByRole('heading', { level: 3, name: 'Focused Roadmap' })).toBeVisible();
-  await expect(services.getByText('From €450', { exact: false })).toBeVisible();
+  await expect(services.getByText('€450–€650', { exact: false })).toBeVisible();
   await expect(services.getByRole('heading', { level: 3, name: 'Holistic Regenerative Concept Masterplan' })).toBeVisible();
   await expect(services.getByText('From €1,500', { exact: false })).toBeVisible();
 

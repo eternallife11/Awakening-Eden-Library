@@ -214,6 +214,7 @@
 .eden-price-overview__kicker { color: #675936; font-size: .85rem; }
 .eden-price-overview__card h3 { margin: .3rem 0; color: #234533; font: 650 clamp(1.45rem, 2vw, 1.8rem)/1.15 "Cormorant Garamond", Georgia, serif; }
 .eden-price-overview__price { color: #214b34; font-size: 1.6rem; font-weight: 750; }
+.eden-price-overview__outcome { grid-column: 1 / -1; margin: .45rem 0 0; }
 .eden-price-overview__card details { margin-top: .6rem; border-top: 1px solid #ddd2b9; }
 .eden-price-overview__card summary { padding-block: .65rem; cursor: pointer; font-weight: 650; }
 .eden-price-overview__card details p { margin: 0 0 .65rem; }
