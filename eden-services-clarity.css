@@ -247,3 +247,13 @@
   .eden-who-we-love__gallery { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .eden-who-we-love__gallery img { aspect-ratio: 1 / 1; }
 }
+
+/* 8 Dec 2026 · Benjy's quote sits right under the header photo (laptop) and under the buttons (phone) */
+@media (min-width: 60.01rem) {
+  .vnext-hero__grid { grid-template-areas: "copy photo" "copy quote" "acts quote" "micro ." "prices prices" "land land" "offer offer"; }
+  .vnext-hero__quote { align-self: start; justify-self: center; max-width: 34rem; margin: .2rem 0 0; }
+}
+@media (max-width: 42rem) {
+  .vnext-hero__quote { order: 5; margin: .5rem 0 .3rem; }
+}
+.vnext-hero__quote p { font-size: clamp(1.3rem, 2.1vw, 1.65rem); }
