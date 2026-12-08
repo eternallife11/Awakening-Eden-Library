@@ -181,7 +181,7 @@
 .vnext-hero__landscape figcaption a { display: inline; color: #1e5138; font-weight: 700; }
 .vnext-hero__photo--pair .vnext-hero__inset { object-fit: cover; }
 @media (max-width: 60rem) {
-  .vnext-hero__grid { grid-template-areas: "copy" "photo" "cta" "land"; }
+  .vnext-hero__grid { grid-template-areas: "copy" "photo" "prices" "cta" "land"; }
 }
 @media (max-width: 42rem) {
   .vnext-hero__micro { order: 6; }
@@ -196,7 +196,7 @@
 .eden-who-we-love__photo img { display: block; width: 100%; height: auto; border-radius: 1.2rem; box-shadow: 0 10px 26px rgb(40 50 30 / .14); }
 .eden-who-we-love__photo figcaption { padding-top: .6rem; color: #4f5a48; font-size: .9rem; }
 @media (min-width: 60.01rem) {
-  .vnext-hero__grid { grid-template-areas: "copy photo" "acts photo" "micro photo" "land land" "offer quote"; row-gap: .9rem; align-items: start; }
+  .vnext-hero__grid { grid-template-areas: "copy photo" "acts photo" "micro photo" "prices prices" "land land" "offer quote"; row-gap: .9rem; align-items: start; }
   .vnext-hero__cta { display: contents; }
   .vnext-hero__actions { grid-area: acts; }
   .vnext-hero__micro { grid-area: micro; margin: 0; max-width: 40rem; }
@@ -206,115 +206,24 @@
 }
 
 
-/* 7 Dec 2026 · first-scan four-price overview · preserves painted offers below */
-.work-vnext .eden-price-overview {
-  padding: clamp(2rem, 4vw, 3.35rem) 0;
-  background: linear-gradient(145deg, #f6f5eb 0%, #eff2e7 56%, #f9f6ec 100%);
-}
-.work-vnext .eden-price-overview .container { max-width: 76rem; }
-.work-vnext .eden-price-overview .eyebrow {
-  margin-bottom: .35rem;
-  color: #806b48;
-  text-align: center;
-  font-weight: 750;
-  letter-spacing: .085em;
-}
-.work-vnext .eden-price-overview h2 {
-  max-width: 48rem;
-  margin: 0 auto .55rem;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 650;
-  color: #183f31;
-  font-size: clamp(2.05rem, 4.1vw, 3.3rem);
-  line-height: 1.12;
-  text-align: center;
-}
-.work-vnext .eden-price-overview__intro {
-  max-width: 50rem;
-  margin: 0 auto clamp(1.1rem, 2.8vw, 2.2rem);
-  color: #465744;
-  line-height: 1.65;
-  text-align: center;
-}
-.work-vnext .eden-price-overview__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.65rem, 1.5vw, 1.1rem);
-}
-.work-vnext .eden-price-overview__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .45rem;
-  min-height: 13.25rem;
-  padding: clamp(1.05rem, 1.8vw, 1.35rem);
-  color: #254333;
-  text-decoration: none;
-  border: 1px solid #d5dacd;
-  border-radius: 1.1rem;
-  background: #fffdf6;
-  box-shadow: 0 7px 23px rgb(34 65 45 / .07);
-  transition: box-shadow .18s ease, border-color .18s ease;
-}
-.work-vnext .eden-price-overview__card:hover,
-.work-vnext .eden-price-overview__card:focus-visible {
-  border-color: #9c976a;
-  box-shadow: 0 10px 24px rgb(34 65 45 / .14);
-}
-.work-vnext .eden-price-overview__card:focus-visible {
-  outline: 3px solid #6b8558;
-  outline-offset: 3px;
-}
-.work-vnext .eden-price-overview__kicker {
-  color: #7c6a48;
-  font-size: .73rem;
-  font-weight: 750;
-  letter-spacing: .065em;
-  text-transform: uppercase;
-}
-.work-vnext .eden-price-overview__card strong {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
-  line-height: 1.12;
-}
-.work-vnext .eden-price-overview__price {
-  color: #1b4e34;
-  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
-  font-weight: 750;
-  letter-spacing: -.025em;
-}
-.work-vnext .eden-price-overview__detail {
-  color: #556253;
-  font-size: .9rem;
-  line-height: 1.52;
-}
-.work-vnext .eden-price-overview__action {
-  margin: 1.4rem auto 0;
-  text-align: center;
-}
-.work-vnext .eden-price-overview__action p {
-  margin: 0 auto .9rem;
-  max-width: 55rem;
-  color: #516451;
-  font-size: .91rem;
-}
-.work-vnext .eden-price-overview__action .button-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: .6rem;
-}
-@media (max-width: 66rem) {
-  .work-vnext .eden-price-overview__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-vnext .eden-price-overview__card { min-height: 11.6rem; }
-}
-@media (max-width: 37rem) {
-  .work-vnext .eden-price-overview__grid { grid-template-columns: 1fr; }
-  .work-vnext .eden-price-overview__card { min-height: 0; gap: .3rem; padding: 1rem 1.15rem; }
-  .work-vnext .eden-price-overview__card strong { font-size: 1.48rem; }
-  .work-vnext .eden-price-overview__action .button-row .button { width: 100%; }
-  .work-vnext .eden-price-overview { padding: 2rem 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .work-vnext .eden-price-overview__card { transition: none; }
+/* Prices stay visible while visitors choose how much detail to read. */
+.work-vnext .eden-price-overview { grid-area: prices; width: 100%; padding-block: 1rem; }
+.eden-price-overview h2 { margin: 0 0 1rem; color: #183f31; font: 650 clamp(2rem, 4vw, 3rem)/1.1 "Cormorant Garamond", Georgia, serif; }
+.eden-price-overview__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; }
+.eden-price-overview__card { padding: 1.2rem; border: 1px solid #c9ba98; border-radius: 1rem; background: #fffaf0; box-shadow: 0 5px 16px rgb(34 65 45 / .07); }
+.eden-price-overview__kicker { color: #675936; font-size: .85rem; }
+.eden-price-overview__card h3 { margin: .3rem 0; color: #234533; font: 650 clamp(1.45rem, 2vw, 1.8rem)/1.15 "Cormorant Garamond", Georgia, serif; }
+.eden-price-overview__price { color: #214b34; font-size: 1.6rem; font-weight: 750; }
+.eden-price-overview__card details { margin-top: .6rem; border-top: 1px solid #ddd2b9; }
+.eden-price-overview__card summary { padding-block: .65rem; cursor: pointer; font-weight: 650; }
+.eden-price-overview__card details p { margin: 0 0 .65rem; }
+.eden-price-overview a { color: #26583f; text-decoration: underline; }
+.eden-price-overview__more { margin: .8rem 0 0; }
+@media (max-width: 42rem) {
+  .work-vnext .eden-price-overview { order: 5; }
+  .vnext-hero .vnext-hero__lead { order: 4; }
+  .eden-price-overview__grid { grid-template-columns: 1fr; }
+  .eden-price-overview__card { display: grid; grid-template-columns: 1fr auto; padding: .85rem 1rem; }
+  .eden-price-overview__kicker, .eden-price-overview__card details { grid-column: 1 / -1; }
+  .eden-price-overview__price { align-self: center; }
 }
