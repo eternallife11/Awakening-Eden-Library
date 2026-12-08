@@ -1,5 +1,15 @@
 # Awakening Eden — current handoff
 
+## 8 December 2026 · Budget invitation in draft PR #59
+
+- Based on PR head 2047014324dbd15b514b8a232c72b7fe34c7be3d, branch claude/adoring-turing-ci16vn.
+- Approved budget invitation is visible inside #start-here immediately after the masterplan link. WhatsApp links to https://wa.me/351920067347.
+- Removed duplicate invitation from Land Walk details. Budget FAQ links to #budget-invitation. €250 appears only in the invitation.
+- Public build, visual-lock and zero-cost checks pass. Chromium checks at 390 and 1440 px pass for anchor clearance, visible prices/outcomes, keyboard disclosures, WhatsApp destination, FAQ link and horizontal overflow, with no page errors.
+- Phone and desktop screenshots captured. Review using the PR preview at https://pr-59-awakening-eden.holisticmission8.workers.dev/work-with-benjy#start-here once its upload completes.
+- Next steps are to verify the uploaded preview, collect Benjy’s review and publish only after approval. PR remains draft. Production publication is pending.
+
+
 ## 2 December 2026 · Work with Benjy clarity, five homepage routes, Library navigation (Claude Code)
 
 - `main` is at the merge of #56 (`1e00f8b`), which includes Codex #57 (offer chooser, Hydropunk). **Not published**: production still serves the 29 November release (`2de8631`, Cloudflare version `668dcdf4`). Publish with Actions → *Deploy production to awakeningeden.org* → Run workflow (`main`, type `publish`).
