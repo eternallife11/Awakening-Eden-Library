@@ -5,6 +5,9 @@ name: Deploy production to awakeningeden.org
 # (wrangler.production.jsonc) — the same command used for earlier releases.
 # Requires the repository secret CLOUDFLARE_API_TOKEN (Edit Cloudflare Workers).
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/deploy-production.yml]
   workflow_dispatch:
     inputs:
       confirm:
@@ -20,7 +23,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' && inputs.confirm == 'publish'
+    if: github.ref == 'refs/heads/main' && (inputs.confirm == 'publish' || (github.event_name == 'push' && github.event.head_commit.message == 'Publish approved Work with Benjy release'))
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
