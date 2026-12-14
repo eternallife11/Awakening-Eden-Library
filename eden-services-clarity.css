@@ -257,3 +257,8 @@
   .vnext-hero__quote { order: 5; margin: .5rem 0 .3rem; }
 }
 .vnext-hero__quote p { font-size: clamp(1.3rem, 2.1vw, 1.65rem); }
+
+/* Three-photo preview above the full project gallery (Dec 2026). */
+.eden-gallery-preview { margin-top:2.5rem; }
+.eden-gallery-preview h3 { margin:.2rem 0 1.2rem; }
+.eden-gallery-preview + .eden-project-gallery { margin-top:1.2rem; }
