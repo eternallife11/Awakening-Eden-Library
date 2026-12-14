@@ -2,7 +2,7 @@
 Version: 2026-11-16. Applies to Work with Benjy, Eden Sound Sanctuary, Living Library, regenerative education, field stories, workshop invitations and project updates.
 
 ## 1. First truth, then emotion
-A video should help people understand, feel and act. Use honest openings; show actual land and human work; natural pacing and an optional invitation. No fabricated first-person field footage, invented before/after regeneration, false effects, faked wildlife sounds or undocumented locations. Keep people recognizable: use source footage unchanged or ordinary colour edits and original-person compositing; don't regenerate faces.
+A video should help people understand, feel and act. Use honest openings; show actual land and human work; natural pacing and an optional invitation. No fabricated first-person field footage, invented before/after regeneration presented as a real result (clearly labelled visions are welcome, see the awakening-eden-video-studio skill), false effects, faked wildlife sounds or undocumented locations. Keep people recognizable: use source footage unchanged or ordinary colour edits and original-person compositing; don't regenerate faces.
 
 ## 2. User chooses the format
 - Real & Natural: first-person field snippets, genuine sound, gentle editorial edits.

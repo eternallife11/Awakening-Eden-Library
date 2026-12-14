@@ -4,7 +4,9 @@
 **This file is INTERNAL. No change to the live public website is authorized by this note.**
 
 ## Priority & truth
-> **LATEST DRAFT DIRECTION (15 November 2026, supersedes older tiers):** Use [Work with Benjy draft PR #51](https://github.com/eternallife11/Awakening-Eden-Library/pull/51) as the current site implementation reference. Four main doors: €111 online; “Begin on the Land” as one card with €150 brief visit and €295 deeper assessment; from €450/€650 focused roadmap; from €1,500 whole-property design. **Do not add or advertise a separate €1,100 whole-property tier.** Keep €111 concept sketches conditional and €150 sketches simple. No poster publishing before page, prices and art match.
+> **UPDATE 16 November 2026 (owner decision, overrides this file):** €295 is no longer an active offer. PR #51 is merged, so the live Work with Benjy page is the offer reference: €111 online, €150 on the land, €150–€250 flexible help, from €450/€650 focused roadmap, from €1,500 whole-property design, implementation individually scoped. The €295 sections below are kept only as history.
+>
+> **LATEST DRAFT DIRECTION (15 November 2026, supersedes older tiers):** Use [Work with Benjy PR #51, now merged,](https://github.com/eternallife11/Awakening-Eden-Library/pull/51) as the current site implementation reference. Four main doors: €111 online; “Begin on the Land” as €150 land walk (the €295 deeper assessment in this draft was retired on 16 Nov); from €450/€650 focused roadmap; from €1,500 whole-property design. **Do not add or advertise a separate €1,100 whole-property tier.** Keep €111 concept sketches conditional and €150 sketches simple. No poster publishing before page, prices and art match.
 
 These are Benjy and Sofia's newest directions. Respect latest direct decisions over older studio drafts. Check the *actual live website offer language* before publishing, especially the existing €1,500 whole-property design. A separate €1,100 preliminary whole-property concept has been dropped from the public tier list to keep the offer clear. Prices below are proposed/approved in conversation for promotional preparation, not evidence of a published checkout.
 
@@ -42,14 +44,14 @@ We bring curiosity, optimism, an open mind, practical care and a holistic worldv
 **Not included:** site visit, designed masterplan, detailed mapping, engineering, measured planting schedule.
 **Outcome:** know what matters first and what information to gather next.
 
-### €150 | Initial On-Land Visit (grouped with €295 on public page)
+### €150 | Initial On-Land Visit
 **For:** a first personal reading of a defined small property or problem area.
 **Includes:** on-site walkthrough and key observations; short written recommendations; a simple orientation sketch, optionally digitised as a *preliminary concept sketch* using Eden Designer when workable.
 **Not included:** whole-property conceptual masterplan; comprehensive report; measured/surveyed drawings; detailed water works design; plant-by-plant plan.
 **Boundary:** a simple Eden Designer sketch is not an engineered, measured or detailed concept design; it should not be presented that way. For a site visit without client attendance, agree communication method, access permissions and deliverables beforehand.
 **Outcome:** useful first observations and a short next-step direction.
 
-### €295 | On-Site Regenerative Land Assessment & Clarity Plan (grouped with €150 on public page)
+### €295 | On-Site Regenerative Land Assessment & Clarity Plan (RETIRED 16 Nov 2026, history only)
 **For:** people who want more than an initial walk but do not yet require a full roadmap.
 **Includes:** review of client's vision and available site material; focused visit; more substantial observations of water movement, erosion, soil cover, trees, vegetation, access and opportunities; an annotated preliminary overview/concept map; written priority strategy and concise report; one follow-up call to explain the first actions.
 **Difference from €150:** more synthesis, clearer strategy, stronger map and report, follow-up discussion.
@@ -72,7 +74,6 @@ Project management · implementation days · food-forest installation · trainin
 ## Transparent boundaries and fair working
 - Starting prices apply to scoped projects. Confirm site area, availability, travel, taxes/VAT treatment (as legally applicable), optional materials, revisions and additional professional fees in writing.
 - A €150 land walk is **not** a €1,500 masterplan.
-- A €295 assessment is **not** a detailed design and does not need to promise one.
 - Never imply Eden Designer concept sketches are accurate surveys, hydrological engineering, detailed planting specifications, fire clearance compliance or proof of future outcomes.
 - For real client land use permission and anonymisation as needed. No claims of completed transformations if only conceptual.
 - Positive energy and holistic worldview describe team ethos; science claims and landscape safety still require evidence and site-specific verification.
@@ -81,7 +82,7 @@ Project management · implementation days · food-forest installation · trainin
 ## Campaign positioning and creative direction
 **Primary campaign headline:** From Land Overwhelm to Grounded Action.
 **Secondary line:** Your land. Your vision. A clear way forward.
-**First ad offers only:** €111 online clarity · €295 on-site land assessment. Mention €150 as the shorter first visit and do not imply a full design for either entry offer.
+**First ad offers only:** €111 online clarity · €150 on-site land walk. Do not imply a full design for either entry offer.
 **CTA:** Tell us about your land. Send photos, a map pin (privately), your hopes and your most important question. Website: https://awakeningeden.org/work-with-benjy
 **Other CTA:** Request a tailored quote for implementation, team training or a complete design.
 
@@ -94,7 +95,7 @@ Project management · implementation days · food-forest installation · trainin
 - Render editable text outside image backgrounds where possible; create 1080x1350 carousels and 1080x1920 video derivatives after human review.
 - Favour: welcome → observe → prioritise → offer levels → trust/team → invitation.
 - Match script timing, lower thirds, subtitles, thumbnail styles and posts to the same visual system; credit licensed assets.
-- Keep internal studio work on draft PR #50; no merging or live site changes without Benjy/Sofia approval.
+- Keep internal studio work on draft branches; no merging or live site changes without Benjy/Sofia approval.
 
 ## Proposed carousel sequence
 1. From Overwhelm to Grounded Action — real/original landscape + hand-painted field notebook.
@@ -102,9 +103,8 @@ Project management · implementation days · food-forest installation · trainin
 3. Observe the land — soil, water, trees, seasons, constraints; no fake mapped claims.
 4. €111 Online Clarity — materials reviewed, 75-minute session, written priorities.
 5. €150 Initial On-Land Visit — observations, short recommendations, simple orientation/digitised sketch.
-6. €295 Regenerative Assessment — focused visit, annotated preliminary map, priority strategy, concise report, follow-up.
-7. Go deeper when ready — €450/€650 focused roadmap, from €1,500 whole-property design.
-8. Tailored support — project management, implementation, workshops, team learning. Closing invitation to connect.
+6. Go deeper when ready — €450/€650 focused roadmap, from €1,500 whole-property design.
+7. Tailored support — project management, implementation, workshops, team learning. Closing invitation to connect.
 
 ## Claude Code handoff
 Read this brief before creating any new service advert or video. Treat it as the current offer/copy proposal, **not** authorisation to publish. Check the live page and current latest decisions first. Reuse previously approved concept imagery as creative references but keep final ad copy editable and proofread it. Do not edit the root CLAUDE.md, branch main, or the live website as part of this content-only step. Record every public claim and image rights. Request human approval for offer-pricing publication, maps, visual identity and client proof.

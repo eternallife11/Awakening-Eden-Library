@@ -2,7 +2,7 @@
 
 ## First-party Awakening Eden (user-owned assets)
 
-Consult the actual files in the project, in this order where relevant: current client decisions, original raw maps and field photos; Project Instructions v3; Canonical Knowledge Map v4.1; Superbrain v2; Regenerative Source of Truth; Design Bible (file name v3.1, document identifies itself as v3.2); Illustration Bible (file name v1.2, document identifies itself as v1.3); Content & Image Studio v1; the Adam/Sandra 13-page `claude Adam_Sandra_Water_First_Initial_Concept.pdf` and Claude production pack.
+Consult the actual files in the project, in this order where relevant: current client decisions, original raw maps and field photos; Project Instructions v3; Canonical Knowledge Map v4.1; Superbrain v2; Regenerative Source of Truth; Design Bible (file name v3.1, document identifies itself as v3.2); Illustration Bible (file name v1.2, document identifies itself as v1.3); Content & Image Studio v1; the first €150 client's 13-page initial concept PDF and Claude production pack (kept privately, outside this repository).
 
 Do not treat a generated assistant summary as a replacement for original file inspection. Newer explicit decisions from Benjy and Sofia override old styling decisions.
 
@@ -27,4 +27,4 @@ Practitioners such as Yeomans, Lancaster, Millison, Lawton and Zeedyk inform the
 
 - Claude Code Club private lessons, chats, membership recordings or full paywalled prompt vault.
 - Any client's unpublished legal documents beyond the supplied images.
-- Live official site permissions for Adam and Sandra's particular works. These depend on site-specific status and regulators.
+- Live official site permissions for the first client's particular works. These depend on site-specific status and regulators.

@@ -1,6 +1,6 @@
 # Client delivery guide (owner decision 17 Nov 2026)
 
-How finished consulting deliverables reach Benjy and then the client. Proven on Adam & Sandra's €150 report.
+How finished consulting deliverables reach Benjy and then the client. Proven on the first €150 client report.
 
 ## Where files live
 - **Client photos, maps and reports never go into Git or the public site.** Work in the session scratchpad.

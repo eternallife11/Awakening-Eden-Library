@@ -305,7 +305,7 @@ For maps and client-owned hand sketches, SVG overlays should be authored or trac
 
 ---
 
-## 9 | Lessons from the Adam & Sandra proof (our regression test)
+## 9 | Lessons from the first €150 client proof (our regression test)
 
 The current 13-page draft demonstrates both the strengths of the system and what we must prevent:
 
@@ -342,7 +342,7 @@ A beautiful PDF can still be wrong. Use the companion `QA_RELEASE_CHECKLIST.md` 
 
 ## 11 | Sources, and what they genuinely support
 
-**First-party project guidance:** Awakening Eden Design Bible (PDF filename v3.1, internal cover v3.2), Illustration Bible (filename v1.2, internal cover v1.3), Content & Image Studio v1, current project instructions, original Adam & Sandra field photo/survey pack, and the 13-page Claude report. These set identity and project context, not engineering correctness.
+**First-party project guidance:** Awakening Eden Design Bible (PDF filename v3.1, internal cover v3.2), Illustration Bible (filename v1.2, internal cover v1.3), Content & Image Studio v1, current project instructions, the original client field photo/survey pack (kept privately), and the 13-page Claude report. These set identity and project context, not engineering correctness.
 
 **Public software guidance (checked 16 November 2026):**
 

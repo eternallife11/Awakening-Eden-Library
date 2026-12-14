@@ -38,8 +38,8 @@ The live site shows older wording until PR #51 is approved and published.
 ## 4. How a land walk works
 We follow the water from high to low: where water arrives, where it runs and gathers, where soil is moving, how the soil feels, what is already thriving, and what people need (paths, buildings, tanks, drains, care capacity). Then we say what we saw, what still needs checking and the few steps that matter most. Field codes: E entry, F flow, P pooling, R erosion, S soil, A living assets, I infrastructure, O outlet.
 
-## 5. Current client: Adam & Sandra (agreed €150)
-Concise findings · three priorities · Map A observations · Map B their ideas vs Benjy's preliminary recommendations vs things to verify · short follow-up conversation. Both maps from one real, dated base map. Waiting on Benjy's real map, photos, notes and the clients' ideas. The "illustrative water map" is fictional and for label style only.
+## 5. Current clients
+Each client's agreed scope and notes are kept privately, outside this public repository. Ask Benjy for the current client file and keep exactly to what was agreed.
 
 ## 6. Creation studio (videos and courses)
 - **Lines:** Eden Sound Sanctuary; Benjy · Regenerative Land; Benjy · Body & Leadership (breath, movement, core and back, posture, mindset); Sofia's line.
@@ -64,7 +64,7 @@ Concise findings · three priorities · Map A observations · Map B their ideas 
 ## 9. Open decisions
 1. Where Sofia's videos live.
 2. Whether Benjy appears on camera for teaching videos (recommended).
-3. Publishing PR #51 (Work with Benjy) after a full laptop review.
+3. (Done) PR #51 (Work with Benjy) has been merged; the live page is now the offer reference.
 
 ## 10. Files to upload as Project knowledge
 From the repository `eternallife11/Awakening-Eden-Library`:
@@ -76,4 +76,4 @@ From the repository `eternallife11/Awakening-Eden-Library`:
 - `.claude/skills/eden-land-consulting/references/PERMANENT_CONSULTING_STANDARD.md`
 - `.claude/skills/eden-land-consulting/references/MAP_AND_VISUAL_STANDARD.md`
 - `.claude/skills/eden-land-consulting/references/STAGE_APPROVAL_PROTOCOL.md`
-- `.claude/skills/eden-video-production/references/PERMANENT_VIDEO_STANDARD.md`
+- `.claude/skills/eden-video-production/references/PERMANENT_VIDEO_STANDARD.md` (the main video rules live in the `awakening-eden-video-studio` skill)
