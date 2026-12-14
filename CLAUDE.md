@@ -73,6 +73,8 @@ itself is public, so anything committed under `docs/` or `.claude/` is readable 
 - Strict CSP: `script-src 'self'`. Never add inline `<script>`; put JS in an `eden-*.js` file.
 - `_headers` and `_redirects` carry headers and routes; the build copies them into `dist/`.
 - One footer, one footer logo, no duplicate community photographs, no repeated portal art on one page.
-- Published Work with Benjy prices are €111, €150, €450–€650 and from €1,500. Do not publish €95/€225 drafts or
+- Published Work with Benjy prices: online clarity session €111 (introductory until 31 March 2027, then €150), land
+  walk & vision talk €150, focused roadmap €450–€650, whole-property design from €1,500, design time €45 an hour,
+  project support by custom quote matched to the client's budget. Do not publish €95/€225 drafts or
   bring back €295 without the owners.
 - Business contact: regenerativeeden@gmail.com (not the personal address). WhatsApp +351 920 067 347.

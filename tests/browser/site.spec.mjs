@@ -207,7 +207,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
 test('Work with Benjy makes the practical offer and evidence clear', async ({ page }) => {
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Your land can come back to life. Let’s begin together.' })).toBeVisible();
   await expect(page.locator('.vnext-hero')).toContainText('We follow the water');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
@@ -221,7 +221,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
   for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', '€450–€650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  for (const price of ['€111', '€150', '€450–€650', '€1,500', '€45 an hour']) await expect(page.locator('#services')).toContainText(price);
   await expect(page.locator('.vnext-hero img')).toHaveCount(3);
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
@@ -240,8 +240,8 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services')).toContainText('75-minute video call');
   await expect(page.locator('#services')).toContainText('€111');
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
-  await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
-  await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
+  await page.locator('#services [data-enquiry-service="Whole-property design — from €1,500"]').click();
+  await expect(page.locator('#enquiry-service')).toHaveValue('Whole-property design — from €1,500');
   const photos = await page.locator('main figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
   await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
@@ -280,7 +280,7 @@ test('Old collaboration route leads to one clear service page', async ({ page })
   const response = await page.goto('/work-with-us', { waitUntil: 'domcontentloaded' });
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/work-with-benjy\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Your land can come back to life. Let’s begin together.' })).toBeVisible();
   await page.goto('/village-homes', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toContainText('future village');
 });
@@ -384,7 +384,8 @@ test('future pathways are honest, connected and lightly surfaced', async ({ page
 test('Work with Benjy exposes implementation guidance at its direct anchor', async ({ page }) => {
   await page.goto('/work-with-benjy#implementation', { waitUntil: 'domcontentloaded' });
   const implementation = page.locator('#implementation');
-  await expect(implementation.getByRole('heading', { name: 'Hands in the soil, together' })).toBeVisible();
+  await expect(implementation.getByRole('heading', { name: 'Project support & implementation' })).toBeVisible();
+  await expect(implementation).toContainText('€45 an hour');
   await implementation.locator('summary').click();
   await expect(implementation).toContainText('Project coordination, talking with contractors');
 });

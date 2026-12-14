@@ -1,5 +1,12 @@
 # Awakening Eden — current handoff
 
+## 14 December 2026 · Work with Benjy prices, names and intro in draft PR #63 (Claude Code)
+
+- Owner-confirmed prices (Benjy, 14 Dec): online clarity session €111 until 31 March 2027, then €150 · land walk & vision talk €150 · focused roadmap €450–€650 · whole-property design from €1,500 · design time €45 an hour · project support by custom quote matched to the client's budget.
+- One name per offer across cards, form options, enquiry Worker allowlist (old names still accepted) and JSON-LD. Removed the repeated price summary line and the roadmap price sentence in "How we work".
+- New hero: "Your land can come back to life. Let's begin together." The seven Eden Sanctuary Gardens ranges are unchanged pending owner decision.
+- Also rewrites CLAUDE.md for Cloudflare publishing. Guards pass; 34 focused Chromium checks pass on desktop and phone. Not published: review the PR preview, merge, then run Deploy production.
+
 ## 8 December 2026 · Budget invitation in draft PR #59
 
 - Based on PR head 2047014324dbd15b514b8a232c72b7fe34c7be3d, branch claude/adoring-turing-ci16vn.
