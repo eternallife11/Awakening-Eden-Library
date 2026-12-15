@@ -1,0 +1,53 @@
+/* Awakening Regeneration · Seven Living Principles edition, 15 December 2026.
+   Extends eden-guide-v23.css; loaded only by the free guide. */
+.guide-board--tree { width: min(100%, 34rem); }
+.guide-board--circles { width: min(calc(100% - 2 * var(--gutter)), 32rem); }
+.guide-chapter > .guide-board { width: min(calc(100% - 2 * var(--gutter)), 48rem); }
+.guide-chapter > .guide-board--circles { width: min(calc(100% - 2 * var(--gutter)), 32rem); }
+.guide-chapter > .guide-board--overview { width: min(calc(100% - 2 * var(--gutter)), 62rem); }
+.guide-board--seven-days { width: min(100%, 30rem); margin-block: 1.6rem; }
+.button small { font-weight: 600; font-size: .8em; }
+
+.guide-tag { display: inline-block; padding: 0 .5rem; border: 1px solid currentcolor; border-radius: 999px; background: #fffdf7; font-family: var(--body); font-size: .74rem; font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: .08em; color: #3f5a33; }
+.guide-tag--evidence { color: #2f5d6b; }
+.guide-tag--worldview, .guide-tag--tradition { color: #85442f; }
+.guide-tag--mediterranean { color: #6b5318; }
+.guide-ref { margin-left: .1em; font-size: .72em; line-height: 0; }
+.guide-ref a { padding: .5em .3em; color: #2f5d6b; font-weight: 700; }
+.chapter-copy p.guide-labels, .chapter-copy > p.guide-labels:first-of-type { margin-top: 1rem; padding: 1rem 1.2rem; border-left: 4px solid var(--sage); border-radius: 1rem; background: var(--guide-soft); font-family: var(--body); font-size: .95rem; line-height: 1.75; }
+
+.seven-principles__list { width: min(calc(100% - 2 * var(--gutter)), var(--guide-wide)); margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; padding: 0; list-style: none; }
+.seven-principle { display: grid; gap: 1.4rem; scroll-margin-top: 6rem; }
+.seven-principle + .seven-principle { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.seven-principle__copy h3 { margin: 0 0 .5rem; color: var(--forest); font-family: var(--display); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; }
+.seven-principle__number { color: #85442f; }
+.seven-principle__say { margin: 0 0 1rem; color: #85442f; font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-style: italic; line-height: 1.25; }
+.seven-principle__copy p { color: rgb(35 49 38 / .9); line-height: 1.65; }
+.seven-principle__copy p.seven-principle__say { color: #85442f; line-height: 1.25; }
+.seven-principle__try { margin-top: 1.1rem; padding: 1rem 1.2rem; border-left: 4px solid var(--terracotta); border-radius: 1rem; background: rgb(232 222 200 / .5); }
+.seven-principle__try h4 { margin: 0 0 .2rem; color: #85442f; font-family: var(--hand); font-size: 1.6rem; line-height: 1.1; }
+.seven-principle__try p { margin: 0; }
+@media (min-width: 62rem) {
+  .seven-principle { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+  .seven-principle:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .seven-principle:nth-child(even) .seven-principle__art { order: 2; }
+}
+.seven-principles__many { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.seven-principles__many h3, .guide-heart .chapter-copy > h3 { color: var(--forest); font-family: var(--display); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; }
+.guide-table { overflow-x: auto; }
+.guide-table table { width: 100%; border-collapse: collapse; }
+.guide-table th, .guide-table td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--guide-line); text-align: left; vertical-align: top; line-height: 1.45; }
+.guide-table th { color: var(--forest); }
+
+.six-patterns { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.six-patterns.board-details { width: min(calc(100% - 2 * var(--gutter)), 62rem); }
+.six-patterns .principle-grid { width: 100%; margin-top: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.six-patterns .principle { min-height: 0; box-shadow: none; }
+.six-patterns > figure { margin-top: 1.4rem; }
+.chapter-copy ul li strong { color: var(--forest); }
+
+.guide-sources ol { padding-left: 1.4rem; }
+.guide-sources li { margin-bottom: .6rem; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; scroll-margin-top: 7rem; }
+.guide-sources li:target { background: #f3e6c2; }
+.guide-sources a { color: #2f5d6b; }
+.chapter-copy .guide-sources__note p { font-size: .92rem; line-height: 1.55; }
