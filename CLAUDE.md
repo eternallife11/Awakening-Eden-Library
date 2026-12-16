@@ -16,11 +16,12 @@ or share link at the Netlify address (CI fails if you do).
    `preview-version.yml` uploads a private preview of the PR (`https://pr-<N>-awakening-eden.holisticmission8.workers.dev`).
    A preview never changes the live site.
 2. Benjy and Sofia review the preview on phone and desktop and approve.
-3. Merge into `main`. **Merging does not publish.**
-4. Publish: GitHub → Actions → **Deploy production to awakeningeden.org** → Run workflow on `main`, type `publish`.
-   It runs the zero-cost, visual-lock and launch-artwork guards, builds `dist/` with
+3. **Merging into `main` publishes.** Cloudflare Workers Builds (check "Workers Builds: awakening-eden") deploys
+   `main` to awakeningeden.org within minutes (confirmed 15 and 16 December 2026). Treat a merge as a release:
+   ask the owners before merging.
+4. The manual GitHub Action **Deploy production to awakeningeden.org** (type `publish`) is an extra route, not a
+   gate. It runs the zero-cost, visual-lock and launch-artwork guards, builds with
    `AWAKENING_EDEN_PUBLIC_ORIGIN=https://awakeningeden.org`, deploys with wrangler and smoke-tests the main routes.
-   Publishing is an owner-approved step; ask before running it.
 5. Verify the release by fetching a route or text that only exists in the new version, not by timestamp.
 
 Build locally with `node scripts/build-cloudflare.mjs` (or `pnpm run build:production`). It writes `dist/` and
