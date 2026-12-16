@@ -33,3 +33,7 @@
 @media (max-width: 42rem) {
   .principle-list { grid-template-columns: 1fr; }
 }
+
+/* Eden Designer beta invitation: breathing room between the three cards and the field guides. */
+#help-us-test .future-grid + .section-heading { margin-top: clamp(2.5rem, 5vw, 4rem); }
+#help-us-test .future-paths + .button-row { margin-top: 1.5rem; }
