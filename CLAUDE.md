@@ -79,6 +79,4 @@ itself is public, so anything committed under `docs/` or `.claude/` is readable 
   walk & vision talk €150, focused roadmap €450–€650, whole-property design from €1,500, design time €45 an hour,
   project support by custom quote matched to the client's budget. Do not publish €95/€225 drafts or
   bring back €295 without the owners.
-The Eden Designer public beta is a separate Worker at https://designer.awakeningeden.org, built and deployed
-from the eden-designer repository.
 - Business contact: regenerativeeden@gmail.com (not the personal address). WhatsApp +351 920 067 347.
