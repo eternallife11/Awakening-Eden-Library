@@ -119,7 +119,7 @@
             "url": "https://awakeningeden.org/work-with-benjy#online-consulting",
             "itemOffered": {
               "@type": "Service",
-              "name": "Land + Project Clarity Session",
+              "name": "Online clarity session",
               "description": "75-minute online consultation, concise written action plan within three working days, and one round of follow-up questions within seven days.",
               "provider": {
                 "@id": "https://awakeningeden.org/#organization"
@@ -132,11 +132,13 @@
           },
           {
             "@type": "Offer",
-            "url": "https://awakeningeden.org/work-with-benjy#property-concept",
+            "price": "150",
+            "priceCurrency": "EUR",
+            "url": "https://awakeningeden.org/work-with-benjy#begin-on-the-land",
             "itemOffered": {
               "@type": "Service",
-              "name": "Property Vision + Concept Plan",
-              "description": "A property overview, concept sketch and initial action plan; individually quoted.",
+              "name": "Land walk & vision talk",
+              "description": "A walk on your land in Central Portugal with a basic concept sketch and a short written plan of first steps.",
               "provider": {
                 "@id": "https://awakeningeden.org/#organization"
               }
@@ -144,10 +146,16 @@
           },
           {
             "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "450",
+              "maxPrice": "650",
+              "priceCurrency": "EUR"
+            },
             "url": "https://awakeningeden.org/work-with-benjy#focused-roadmap",
             "itemOffered": {
               "@type": "Service",
-              "name": "Focused Roadmap",
+              "name": "Focused roadmap",
               "provider": {
                 "@id": "https://awakeningeden.org/#organization"
               }
@@ -155,10 +163,15 @@
           },
           {
             "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "1500",
+              "priceCurrency": "EUR"
+            },
             "url": "https://awakeningeden.org/work-with-benjy#whole-property-masterplan",
             "itemOffered": {
               "@type": "Service",
-              "name": "Whole-Property Concept Masterplan",
+              "name": "Whole-property design",
               "provider": {
                 "@id": "https://awakeningeden.org/#organization"
               }
@@ -169,7 +182,7 @@
             "url": "https://awakeningeden.org/work-with-benjy#implementation",
             "itemOffered": {
               "@type": "Service",
-              "name": "Implementation and Project Coordination",
+              "name": "Project support & implementation",
               "provider": {
                 "@id": "https://awakeningeden.org/#organization"
               }
@@ -200,7 +213,7 @@
   <link rel="stylesheet" href="eden-work-v23.css?v=23.21">
   <link rel="stylesheet" href="eden-v33.css?v=33.5">
   <link rel="stylesheet" href="eden-work-vnext.css?v=2026-11-01.3">
-  <link rel="stylesheet" href="eden-services-clarity.css?v=2026-12-08.3">
+  <link rel="stylesheet" href="eden-services-clarity.css?v=2026-12-14.1">
   <link rel="stylesheet" href="eden-design-journey.css?v=2026-12-07.1">
 </head>
 <body class="work-page work-vnext">
@@ -223,10 +236,10 @@
 <section class="vnext-hero section" aria-labelledby="work-hero-title">
       <div class="container vnext-hero__grid">
         <div class="vnext-hero__copy reveal">
-          <p class="eyebrow">Work with Benjy · Regenerative Eden Landscapes</p>
-          <h1 id="work-hero-title">From overwhelm to a clear plan. From a plan to a thriving landscape.</h1>
-          <p class="vnext-hero__promise">Every piece of land has a story, and so does everyone who cares for it.</p>
-          <p class="vnext-hero__lead">We follow the water, look at what’s already growing and choose where to begin. Whether you’re planning a food forest or watching rain wash soil off a track, I’ll help you find a first step that fits your land and budget.</p>
+          <p class="eyebrow">Work with Benjy · Regenerative land design in Central Portugal and online</p>
+          <h1 id="work-hero-title">Your land can come back to life. Let’s begin together.</h1>
+          <p class="vnext-hero__promise">Dry slopes, tired orchards and water that runs straight off the land can all turn around.</p>
+          <p class="vnext-hero__lead">We follow the water, feed the soil with wood, compost and living roots, and plant diverse food forests instead of monocultures. We start by listening to you, then choose a first step that fits your land, your time and your budget.</p>
         </div>
         <figure class="vnext-hero__photo vnext-hero__photo--pair reveal reveal--late">
           <div class="vnext-hero__pair"><img src="assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp" srcset="assets/photos/living-story/benjy-teaching-hugelkultur-640.webp 640w, assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp 1280w" sizes="(min-width: 60rem) 30rem, 92vw" width="960" height="1280" alt="Benjy teaching beside a hugelkultur diagram, with a cat in his arms" fetchpriority="high" decoding="async">
@@ -238,8 +251,9 @@
           <div class="eden-price-overview__grid">
             <article class="eden-price-overview__card">
               <span class="eden-price-overview__kicker">Online · worldwide</span>
-              <h3>Online clarity plan</h3>
+              <h3>Online clarity session</h3>
               <span class="eden-price-overview__price">€111</span>
+              <span class="eden-price-overview__kicker">Until 31 March 2027, then €150</span>
               <p class="eden-price-overview__outcome">Bring your questions. You’ll leave with a roadmap you can follow yourself or use as the starting point for our work together.</p>
               <details>
                 <summary>How it works</summary>
@@ -270,10 +284,10 @@
               </details>
             </article>
           </div>
-          <p class="eden-price-overview__more">Planning the whole property? <a href="#whole-property-masterplan">Explore the complete masterplan from €1,500</a>.</p>
+          <p class="eden-price-overview__more">Planning the whole property? <a href="#whole-property-masterplan">Explore whole-property design from €1,500</a>.</p>
           <aside class="eden-budget-invitation" id="budget-invitation" aria-labelledby="budget-invitation-title">
             <h3 id="budget-invitation-title">We're here to help first.</h3>
-            <p>If your budget is €150 or €250, just tell us. If you need more than a land walk and a chat but €450–€650 isn't possible right now, reach out anyway. We'll find a way to help you take the next good step on your land.</p>
+            <p>If your budget is €150 or €250, just tell us. If you need more than a land walk and a chat but €450–€650 isn't possible right now, reach out anyway. Custom quotes always start from what is possible for you. We'll find a way to help you take the next good step on your land.</p>
             <a href="https://wa.me/351920067347">💬 WhatsApp +351 920 067 347</a>
           </aside>
         </section>
@@ -314,24 +328,6 @@
 <a class="eden-watch__card" href="https://youtube.com/shorts/M81szzjH8QI" target="_blank" rel="noopener noreferrer" style="position:relative;display:block;margin:1.25rem auto 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,59,44,.18)"><img src="assets/video/regenerating-portugal-video-1280.webp" srcset="assets/video/regenerating-portugal-video-640.webp 640w, assets/video/regenerating-portugal-video-1280.webp 1280w" sizes="(min-width: 56rem) 52rem, 94vw" width="1280" height="720" alt="Video cover: Benjy with arms open in a forest, beside a painted vision of bare land becoming a green, water-rich homestead" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,59,44,.88);color:#fff;border-radius:999px;padding:.8rem 1.4rem;font-weight:700">&#9654; Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></span></a>
 </div></section>
 <nav class="container eden-service-jump" aria-label="On this page"><a href="#quick-project-portfolio">Projects &amp; concepts</a><a href="#services">Prices &amp; ways to work together</a><a href="#land-vision">Intake form</a><a href="#selected-work">Project stories</a><a href="#workshops">Workshops</a><a href="#faq">FAQ</a></nav>
-<section class="section eden-who-we-love" id="who-we-love" aria-labelledby="who-we-love-title">
-  <div class="container eden-who-we-love__inner">
-    <figure class="eden-who-we-love__photo"><img src="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp" srcset="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-640.webp 640w, assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp 1200w" sizes="(min-width: 60rem) 32rem, 92vw" width="1200" height="900" alt="Benjy and Sofia smiling beside a newly planted young tree in a mulched woodland garden" loading="lazy" decoding="async"></figure>
-    <div class="eden-who-we-love__words">
-      <p class="eyebrow">Benjy &amp; Sofia</p>
-      <h2 id="who-we-love-title">Who we love working with</h2>
-      <p>Earth stewards, and people ready for positive impact and radical regeneration on every level: land, water, community and self. You might be new to all this or thirty years in. What matters is that you’re curious, willing to observe, and ready to do the great work together.</p>
-      <p class="eden-who-we-love__hand">From a monoculture mindset to abundance and diversity. Honouring life, the waters, the ecosystems and all beings. Growing abundant food and living systems: organic, lush and alive.</p>
-      <a class="button button--primary" href="#land-vision">Feel this is you? Tell us about your land</a>
-    </div>
-    <div class="eden-who-we-love__gallery">
-      <figure><img src="assets/photos/living-story/benjy-sofia-forest-640.webp" srcset="assets/photos/living-story/benjy-sofia-forest-640.webp 640w, assets/photos/living-story/benjy-sofia-forest-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="1138" alt="Benjy and Sofia smiling together on a woodland path" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/photos/living-story/benjy-sofia-cherry-picking-640.webp" srcset="assets/photos/living-story/benjy-sofia-cherry-picking-640.webp 640w, assets/photos/living-story/benjy-sofia-cherry-picking-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="1138" alt="Benjy laughing under a cherry tree heavy with fruit while Sofia picks cherries behind him" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/photos/living-story/young-orchard-establishment-640.webp" srcset="assets/photos/living-story/young-orchard-establishment-640.webp 640w, assets/photos/living-story/young-orchard-establishment-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="360" alt="A young orchard bed, freshly planted and mulched with stone edging" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp" srcset="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp 640w, assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-1280.webp 759w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="851" alt="Benjy working the soil beneath an orange tree full of fruit in a green, living orchard" loading="lazy" decoding="async"></figure>
-    </div>
-  </div>
-</section>
 <section class="section ae-project-portfolio" id="quick-project-portfolio" aria-labelledby="quick-project-portfolio-title">
   <div class="container">
     <p class="eyebrow">Work from the field · visual ideas</p>
@@ -385,7 +381,8 @@
       </div>
       <p class="adam-real__note">Real photos from our first visits. Fast water was carrying soil off the slopes and breaking the roads, so that is where the work began. <a href="#adam-field">See the first observations and the work so far ↓</a></p>
     </div>
-    <details class="eden-detail eden-project-gallery" id="inspiration-gallery"><summary>See more project examples · gardens, orchards &amp; food-forest beds</summary><p>Photographs of practice and work in progress. The Cairns research example is a tropical collaboration; local designs begin with the conditions of your own place.</p><div class="eden-photo-grid"><figure><a href="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: A thriving mulched kitchen garden"><img src="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" width="960" height="1280" alt="Benjy crouching in a thriving, deeply mulched kitchen garden with flowers and greens" loading="lazy" decoding="async"></a><figcaption><strong>A thriving mulched kitchen garden</strong><small>Living soil, cover and diversity close to the house.</small></figcaption></figure><figure><a href="assets/work-with-benjy/projects/05-moinhos-garden-establishment.webp" target="_blank" rel="noopener" aria-label="Open photograph: Garden beds between the citrus · Moinhos"><img src="assets/work-with-benjy/projects/05-moinhos-garden-establishment.webp" width="1339" height="1009" alt="Mulched vegetable beds establishing between citrus trees at Moinhos" loading="lazy" decoding="async"></a><figcaption><strong>Garden beds between the citrus · Moinhos</strong><small>New mulched beds growing inside the existing orchard.</small></figcaption></figure><figure><a href="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" target="_blank" rel="noopener" aria-label="Open photograph: Climbing beans and raised beds · Casa Oasis"><img src="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" width="1280" height="720" alt="Climbing beans on bamboo poles above round raised beds deep in straw mulch" loading="lazy" decoding="async"></a><figcaption><strong>Climbing beans and raised beds · Casa Oasis</strong><small>Abundance close to home, under deep straw mulch.</small></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-curved-raised-beds-climbing-arches-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Curved raised beds with climbing arches"><img src="assets/projects-benjy-created/benjy-curved-raised-beds-climbing-arches-480w.webp" width="480" height="853" alt="Curved metal raised beds with bamboo climbing arches on a hillside garden" loading="lazy" decoding="async"></a><figcaption><strong>Curved raised beds with climbing arches</strong><small>Vertical growing makes a small space generous.</small></figcaption></figure><figure><a href="assets/work-with-benjy/final-proof/water-living-soil-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: A new mulched planting mound"><img src="assets/work-with-benjy/final-proof/water-living-soil-1280.webp" width="1280" height="720" alt="A long planting mound covered in straw beside young trees and green grass" loading="lazy" decoding="async"></a><figcaption><strong>A new mulched planting mound</strong><small>Covered soil holds moisture and feeds the life below.</small></figcaption></figure><figure><a href="assets/photos/living-story/pool-garden-context-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: A pool garden taking shape"><img src="assets/photos/living-story/pool-garden-context-1280.webp" width="1280" height="720" alt="Newly mulched planting circles curving around a garden pond in front of a white house" loading="lazy" decoding="async"></a><figcaption><strong>A pool garden taking shape</strong><small>Mulched planting islands curving around the water.</small></figcaption></figure><figure><a href="assets/photos/living-story/benjy-olive-pruning-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: Working with established trees"><picture><source media="(max-width: 40rem)" srcset="assets/photos/living-story/benjy-olive-pruning-640.webp" type="image/webp"><img src="assets/photos/living-story/benjy-olive-pruning-1280.webp" width="960" height="1280" alt="Benjy tending an olive tree with a long-handled pruning tool" loading="lazy" decoding="async"></picture></a><figcaption><strong>Working with established trees</strong><small>Pruning, biomass and soil cover are considered in relationship with the tree, its season and the wider place.</small></figcaption></figure><figure><a href="assets/work-with-benjy/gallery/wood-in-garden-edge.jpeg" target="_blank" rel="noopener" aria-label="Open photograph: Biomass at the living edge"><img src="assets/work-with-benjy/gallery/wood-in-garden-edge.jpeg" width="1079" height="1910" alt="Logs and woody material placed in a trench beside a productive garden" loading="lazy" decoding="async"></a><figcaption><strong>Biomass at the living edge</strong><small>Logs, mulch and roots can protect soil and build future fertility.</small></figcaption></figure><figure><a href="assets/work-with-benjy/projects/03-acacia-finished-wide-context.webp" target="_blank" rel="noopener" aria-label="Open photograph: Structures that belong"><img src="assets/work-with-benjy/projects/03-acacia-finished-wide-context.webp" width="1536" height="864" alt="Terraced Portuguese landscape with natural acacia garden structures and established vegetation" loading="lazy" decoding="async"></a><figcaption><strong>Structures that belong</strong><small>Access, natural materials and planting can feel part of the same place.</small></figcaption></figure><figure><a href="assets/work-with-benjy/final-proof/living-edge-biodiversity.webp" target="_blank" rel="noopener" aria-label="Open photograph: Beauty can do useful work"><img src="assets/work-with-benjy/final-proof/living-edge-biodiversity.webp" width="1920" height="1080" alt="Biodiverse garden edge with wildflowers and pollinator habitat" loading="lazy" decoding="async"></a><figcaption><strong>Beauty can do useful work</strong><small>Pollinators, habitat, mulch, food and resilience can share the same landscape.</small></figcaption></figure><figure><a href="assets/photos/living-story/pool-garden-process-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: Building a planted pool edge"><picture><source media="(max-width: 40rem)" srcset="assets/photos/living-story/pool-garden-process-640.webp" type="image/webp"><img src="assets/photos/living-story/pool-garden-process-1280.webp" width="1280" height="720" alt="Fresh mulch and planting taking shape around the edge of an existing pool" loading="lazy" decoding="async"></picture></a><figcaption><strong>Building a planted pool edge</strong><small>Fresh planting and mulch bring the existing pool edge into the garden.</small></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-raised-bed-building-process-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Building the bed"><img src="assets/projects-benjy-created/benjy-raised-bed-building-process-960w.webp" width="960" height="540" alt="Natural timber raised bed under construction" loading="lazy" decoding="async"></a><figcaption><strong>Building the bed</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-natural-branch-raised-bed-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Local materials, useful edges"><img src="assets/projects-benjy-created/benjy-natural-branch-raised-bed-full.webp" width="960" height="540" alt="Garden bed edged with natural branches" loading="lazy" decoding="async"></a><figcaption><strong>Local materials, useful edges</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-pumpkin-tomato-flower-polyculture-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Food and flowers together"><img src="assets/projects-benjy-created/benjy-pumpkin-tomato-flower-polyculture-960w.webp" width="960" height="540" alt="Mixed pumpkin, tomato and flowering plants in a garden" loading="lazy" decoding="async"></a><figcaption><strong>Food and flowers together</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-hillside-mulched-bed-landscape-overview-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Working with the hillside"><img src="assets/projects-benjy-created/benjy-hillside-mulched-bed-landscape-overview-960w.webp" width="960" height="540" alt="An overview of mulched growing beds on a hillside" loading="lazy" decoding="async"></a><figcaption><strong>Working with the hillside</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-terraced-edible-garden-raised-beds-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Growing across terraces"><img src="assets/projects-benjy-created/benjy-terraced-edible-garden-raised-beds-full.webp" width="960" height="540" alt="Terraced edible garden with raised growing beds" loading="lazy" decoding="async"></a><figcaption><strong>Growing across terraces</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/work-with-benjy/gallery/cairns-syntropic-research.jpeg" target="_blank" rel="noopener" aria-label="Open photograph: Syntropic food-forest research"><img src="assets/work-with-benjy/gallery/cairns-syntropic-research.jpeg" width="1258" height="1409" alt="Dense mixed planting in a collaborative syntropic agroforestry research system in Cairns" loading="lazy" decoding="async"></a><figcaption><strong>Syntropic food-forest research</strong><small>A tropical collaboration that informs our learning, always adapted to Mediterranean conditions.</small></figcaption></figure></div>
+    <div class="eden-gallery-preview" id="project-examples"><p class="eyebrow">More project examples</p><h3>Gardens, orchards &amp; food-forest beds</h3><div class="eden-photo-grid"><figure><a href="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: A thriving mulched kitchen garden"><img src="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" width="960" height="1280" alt="Benjy crouching in a thriving, deeply mulched kitchen garden with flowers and greens" loading="lazy" decoding="async"></a><figcaption><strong>A thriving mulched kitchen garden</strong><small>Living soil, cover and diversity close to the house.</small></figcaption></figure><figure><a href="assets/work-with-benjy/projects/05-moinhos-garden-establishment.webp" target="_blank" rel="noopener" aria-label="Open photograph: Garden beds between the citrus · Moinhos"><img src="assets/work-with-benjy/projects/05-moinhos-garden-establishment.webp" width="1339" height="1009" alt="Mulched vegetable beds establishing between citrus trees at Moinhos" loading="lazy" decoding="async"></a><figcaption><strong>Garden beds between the citrus · Moinhos</strong><small>New mulched beds growing inside the existing orchard.</small></figcaption></figure><figure><a href="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" target="_blank" rel="noopener" aria-label="Open photograph: Climbing beans and raised beds · Casa Oasis"><img src="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" width="1280" height="720" alt="Climbing beans on bamboo poles above round raised beds deep in straw mulch" loading="lazy" decoding="async"></a><figcaption><strong>Climbing beans and raised beds · Casa Oasis</strong><small>Abundance close to home, under deep straw mulch.</small></figcaption></figure></div></div>
+    <details class="eden-detail eden-project-gallery" id="inspiration-gallery"><summary>See 14 more project photos</summary><p>Photographs of practice and work in progress. The Cairns research example is a tropical collaboration; local designs begin with the conditions of your own place.</p><div class="eden-photo-grid"><figure><a href="assets/projects-benjy-created/benjy-curved-raised-beds-climbing-arches-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Curved raised beds with climbing arches"><img src="assets/projects-benjy-created/benjy-curved-raised-beds-climbing-arches-480w.webp" width="480" height="853" alt="Curved metal raised beds with bamboo climbing arches on a hillside garden" loading="lazy" decoding="async"></a><figcaption><strong>Curved raised beds with climbing arches</strong><small>Vertical growing makes a small space generous.</small></figcaption></figure><figure><a href="assets/work-with-benjy/final-proof/water-living-soil-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: A new mulched planting mound"><img src="assets/work-with-benjy/final-proof/water-living-soil-1280.webp" width="1280" height="720" alt="A long planting mound covered in straw beside young trees and green grass" loading="lazy" decoding="async"></a><figcaption><strong>A new mulched planting mound</strong><small>Covered soil holds moisture and feeds the life below.</small></figcaption></figure><figure><a href="assets/photos/living-story/pool-garden-context-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: A pool garden taking shape"><img src="assets/photos/living-story/pool-garden-context-1280.webp" width="1280" height="720" alt="Newly mulched planting circles curving around a garden pond in front of a white house" loading="lazy" decoding="async"></a><figcaption><strong>A pool garden taking shape</strong><small>Mulched planting islands curving around the water.</small></figcaption></figure><figure><a href="assets/photos/living-story/benjy-olive-pruning-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: Working with established trees"><picture><source media="(max-width: 40rem)" srcset="assets/photos/living-story/benjy-olive-pruning-640.webp" type="image/webp"><img src="assets/photos/living-story/benjy-olive-pruning-1280.webp" width="960" height="1280" alt="Benjy tending an olive tree with a long-handled pruning tool" loading="lazy" decoding="async"></picture></a><figcaption><strong>Working with established trees</strong><small>Pruning, biomass and soil cover are considered in relationship with the tree, its season and the wider place.</small></figcaption></figure><figure><a href="assets/work-with-benjy/gallery/wood-in-garden-edge.jpeg" target="_blank" rel="noopener" aria-label="Open photograph: Biomass at the living edge"><img src="assets/work-with-benjy/gallery/wood-in-garden-edge.jpeg" width="1079" height="1910" alt="Logs and woody material placed in a trench beside a productive garden" loading="lazy" decoding="async"></a><figcaption><strong>Biomass at the living edge</strong><small>Logs, mulch and roots can protect soil and build future fertility.</small></figcaption></figure><figure><a href="assets/work-with-benjy/projects/03-acacia-finished-wide-context.webp" target="_blank" rel="noopener" aria-label="Open photograph: Structures that belong"><img src="assets/work-with-benjy/projects/03-acacia-finished-wide-context.webp" width="1536" height="864" alt="Terraced Portuguese landscape with natural acacia garden structures and established vegetation" loading="lazy" decoding="async"></a><figcaption><strong>Structures that belong</strong><small>Access, natural materials and planting can feel part of the same place.</small></figcaption></figure><figure><a href="assets/work-with-benjy/final-proof/living-edge-biodiversity.webp" target="_blank" rel="noopener" aria-label="Open photograph: Beauty can do useful work"><img src="assets/work-with-benjy/final-proof/living-edge-biodiversity.webp" width="1920" height="1080" alt="Biodiverse garden edge with wildflowers and pollinator habitat" loading="lazy" decoding="async"></a><figcaption><strong>Beauty can do useful work</strong><small>Pollinators, habitat, mulch, food and resilience can share the same landscape.</small></figcaption></figure><figure><a href="assets/photos/living-story/pool-garden-process-1280.webp" target="_blank" rel="noopener" aria-label="Open photograph: Building a planted pool edge"><picture><source media="(max-width: 40rem)" srcset="assets/photos/living-story/pool-garden-process-640.webp" type="image/webp"><img src="assets/photos/living-story/pool-garden-process-1280.webp" width="1280" height="720" alt="Fresh mulch and planting taking shape around the edge of an existing pool" loading="lazy" decoding="async"></picture></a><figcaption><strong>Building a planted pool edge</strong><small>Fresh planting and mulch bring the existing pool edge into the garden.</small></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-raised-bed-building-process-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Building the bed"><img src="assets/projects-benjy-created/benjy-raised-bed-building-process-960w.webp" width="960" height="540" alt="Natural timber raised bed under construction" loading="lazy" decoding="async"></a><figcaption><strong>Building the bed</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-natural-branch-raised-bed-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Local materials, useful edges"><img src="assets/projects-benjy-created/benjy-natural-branch-raised-bed-full.webp" width="960" height="540" alt="Garden bed edged with natural branches" loading="lazy" decoding="async"></a><figcaption><strong>Local materials, useful edges</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-pumpkin-tomato-flower-polyculture-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Food and flowers together"><img src="assets/projects-benjy-created/benjy-pumpkin-tomato-flower-polyculture-960w.webp" width="960" height="540" alt="Mixed pumpkin, tomato and flowering plants in a garden" loading="lazy" decoding="async"></a><figcaption><strong>Food and flowers together</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-hillside-mulched-bed-landscape-overview-960w.webp" target="_blank" rel="noopener" aria-label="Open photograph: Working with the hillside"><img src="assets/projects-benjy-created/benjy-hillside-mulched-bed-landscape-overview-960w.webp" width="960" height="540" alt="An overview of mulched growing beds on a hillside" loading="lazy" decoding="async"></a><figcaption><strong>Working with the hillside</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/projects-benjy-created/benjy-terraced-edible-garden-raised-beds-full.webp" target="_blank" rel="noopener" aria-label="Open photograph: Growing across terraces"><img src="assets/projects-benjy-created/benjy-terraced-edible-garden-raised-beds-full.webp" width="960" height="540" alt="Terraced edible garden with raised growing beds" loading="lazy" decoding="async"></a><figcaption><strong>Growing across terraces</strong><span>A photographed detail from Benjy’s project collection.</span></figcaption></figure><figure><a href="assets/work-with-benjy/gallery/cairns-syntropic-research.jpeg" target="_blank" rel="noopener" aria-label="Open photograph: Syntropic food-forest research"><img src="assets/work-with-benjy/gallery/cairns-syntropic-research.jpeg" width="1258" height="1409" alt="Dense mixed planting in a collaborative syntropic agroforestry research system in Cairns" loading="lazy" decoding="async"></a><figcaption><strong>Syntropic food-forest research</strong><small>A tropical collaboration that informs our learning, always adapted to Mediterranean conditions.</small></figcaption></figure></div>
 </details>
     <p class="ae-project-portfolio__disclosure">Moinhos and Adam &amp; Sandra: real project photos, including the drone photo and our hand-drawn water map · Luísa &amp; Sim and the painted Adam &amp; Sandra vision: design concepts, not yet built and not surveyed site plans.</p>
   </div>
@@ -529,7 +526,25 @@
         </div>
       </article>
     </div>
-    <div class="design-journey__cta"><a class="button button--primary" href="#land-vision" data-enquiry-service="Focused Regenerative Roadmap">Explore a regenerative concept for your land</a></div>
+    <div class="design-journey__cta"><a class="button button--primary" href="#land-vision" data-enquiry-service="Focused roadmap — €450–€650">Explore a regenerative concept for your land</a></div>
+  </div>
+</section>
+<section class="section eden-who-we-love" id="who-we-love" aria-labelledby="who-we-love-title">
+  <div class="container eden-who-we-love__inner">
+    <figure class="eden-who-we-love__photo"><img src="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp" srcset="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-640.webp 640w, assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp 1200w" sizes="(min-width: 60rem) 32rem, 92vw" width="1200" height="900" alt="Benjy and Sofia smiling beside a newly planted young tree in a mulched woodland garden" loading="lazy" decoding="async"></figure>
+    <div class="eden-who-we-love__words">
+      <p class="eyebrow">Benjy &amp; Sofia</p>
+      <h2 id="who-we-love-title">Who we love working with</h2>
+      <p>Earth stewards, and people ready for positive impact and radical regeneration on every level: land, water, community and self. You might be new to all this or thirty years in. What matters is that you’re curious, willing to observe, and ready to do the great work together.</p>
+      <p class="eden-who-we-love__hand">From a monoculture mindset to abundance and diversity. Honouring life, the waters, the ecosystems and all beings. Growing abundant food and living systems: organic, lush and alive.</p>
+      <a class="button button--primary" href="#land-vision">Feel this is you? Tell us about your land</a>
+    </div>
+    <div class="eden-who-we-love__gallery">
+      <figure><img src="assets/photos/living-story/benjy-sofia-forest-640.webp" srcset="assets/photos/living-story/benjy-sofia-forest-640.webp 640w, assets/photos/living-story/benjy-sofia-forest-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="1138" alt="Benjy and Sofia smiling together on a woodland path" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/photos/living-story/benjy-sofia-cherry-picking-640.webp" srcset="assets/photos/living-story/benjy-sofia-cherry-picking-640.webp 640w, assets/photos/living-story/benjy-sofia-cherry-picking-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="1138" alt="Benjy laughing under a cherry tree heavy with fruit while Sofia picks cherries behind him" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/photos/living-story/young-orchard-establishment-640.webp" srcset="assets/photos/living-story/young-orchard-establishment-640.webp 640w, assets/photos/living-story/young-orchard-establishment-1280.webp 1280w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="360" alt="A young orchard bed, freshly planted and mulched with stone edging" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp" srcset="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp 640w, assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-1280.webp 759w" sizes="(min-width: 60rem) 15rem, 46vw" width="640" height="851" alt="Benjy working the soil beneath an orange tree full of fruit in a green, living orchard" loading="lazy" decoding="async"></figure>
+    </div>
   </div>
 </section>
 <section class="section vnext-offers" id="services" aria-labelledby="services-title">
@@ -537,7 +552,6 @@
         <div class="vnext-section-heading vnext-section-heading--center">
           <p class="eyebrow">Ways to work together</p>
           <h2 id="services-title">Choose the help your land needs.</h2>
-          <p class="eden-offer-compare"><strong>€111</strong> online clarity session · <strong>€150</strong> initial land visit · <strong>€450–€650</strong> regenerative design &amp; roadmap · <strong>from €1,500</strong> complete property masterplan · <strong>custom quote</strong> for hands-on support.</p>
           <p>Some people need one good conversation. Others want a first visit or a detailed plan. Start where you are.</p>
           <p>If a smaller step would serve you better than a bigger one, I’ll say so. Custom quotes are available for implementation, project guidance, workshops and training your team.</p>
         </div>
@@ -548,10 +562,10 @@
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">Online · wherever you are · where most people begin</p>
-                <h3>Land + Project Clarity Session</h3>
+                <h3>Online clarity session</h3>
                 <p class="vnext-offer__for">Send me your photos, map and main questions before we meet. I review them first, so our 75 minutes can focus on your land. Use the session for clarity on your whole project, or to go into a little more detail on one priority area, such as your garden. Afterwards you receive a basic concept sketch and a short written action plan with three to five priorities, plus one follow-up round within seven days.</p>
               </div>
-              <p class="vnext-offer__price"><small>Online</small>€111<span>Introductory price</span></p>
+              <p class="vnext-offer__price"><small>Online</small>€111<span>Introductory price until 31 March 2027, then €150</span></p>
             </div>
             <p class="eden-offer-fit"><strong>Is it for me?</strong> You want a clear first step and can send photos, a map pin and your questions, wherever you are.</p><div class="eden-offer-outcomes"><h4>What you take home</h4><ul><li>75-minute video call, with your materials reviewed first.</li><li>A basic concept sketch and a short written action plan with three to five priorities, for your project or one priority area.</li><li>One follow-up round within seven days.</li></ul></div><details class="eden-detail eden-offer-detail"><summary>What’s included &amp; how it works</summary><div class="vnext-offer__columns">
               <div>
@@ -581,8 +595,8 @@
             </details><p class="eden-offer-outcome"><strong>The aim:</strong> I know what matters first, what I can start this week, and what I can stop spending money and energy on.</p>
             <p class="vnext-offer__boundary"><strong>To be clear:</strong> this is a clarity session, not a detailed design. The concept sketch explains ideas. It is not measured, drawn to scale or a masterplan.</p>
             <div class="vnext-offer__action">
-              <a class="button button--primary" href="#land-vision" data-enquiry-service="Land + Project Clarity Session — €111">Start the €111 Clarity Session</a>
-              <a class="button button--whatsapp" href="https://wa.me/351920067347?text=Hi%20Benjy%2C%20I%27d%20like%20to%20book%20the%20%E2%82%AC111%20Land%20%2B%20Project%20Clarity%20Session.%0A%0AMy%20land%20is%20near%3A%0AMy%20main%20question%20or%20challenge%3A" target="_blank" rel="noopener noreferrer">Book the €111 Clarity Session</a>
+              <a class="button button--primary" href="#land-vision" data-enquiry-service="Online clarity session — €111">Start the €111 Clarity Session</a>
+              <a class="button button--whatsapp" href="https://wa.me/351920067347?text=Hi%20Benjy%2C%20I%27d%20like%20to%20book%20the%20%E2%82%AC111%20online%20clarity%20session.%0A%0AMy%20land%20is%20near%3A%0AMy%20main%20question%20or%20challenge%3A" target="_blank" rel="noopener noreferrer">Book the €111 Clarity Session</a>
               <small>Send your location and main question. Benjy will reply personally with the simple next steps.</small>
             </div>
           </article>
@@ -590,17 +604,17 @@
 <article class="vnext-offer" id="begin-on-the-land">
   <figure class="eden-offer-illus"><img src="assets/work-with-benjy/editorial/land-walk-boots-notebook-1280.webp" srcset="assets/work-with-benjy/editorial/land-walk-boots-notebook-640.webp 640w, assets/work-with-benjy/editorial/land-walk-boots-notebook-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="854" alt="Painted scene of worn field boots, a jar and handful of soil and an open sketchbook beneath an old olive tree" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
   <div class="vnext-offer__top">
-    <div><p class="vnext-offer__scope">In person · Central Portugal · local travel by agreement</p><h3>Begin on the Land</h3><p class="vnext-offer__for">Some things only become clear when we stand on the land: a damp corner, a dry slope, a wind-exposed ridge, a tree already thriving. We start with a first walk and a simple plan.</p></div>
-    <p class="vnext-offer__price"><small>Initial Land Walk</small>€150<span>A first walk, a basic sketch and a short written plan</span></p>
+    <div><p class="vnext-offer__scope">In person · Central Portugal · local travel by agreement</p><h3>Land walk &amp; vision talk</h3><p class="vnext-offer__for">Some things only become clear when we stand on the land: a damp corner, a dry slope, a wind-exposed ridge, a tree already thriving. We start with a first walk and a simple plan.</p></div>
+    <p class="vnext-offer__price"><small>On site</small>€150<span>A first walk, a basic sketch and a short written plan</span></p>
   </div>
   <p class="eden-offer-fit"><strong>Is it for me?</strong> Some things only become clear when we stand there: a damp corner, a dry slope, a tree already thriving.</p><div class="eden-offer-outcomes"><h4>What you take home</h4><ul><li>A walk and close observation of your land, based on your goals and vision.</li><li>A basic concept sketch, not measured or drawn to scale.</li><li>A short written plan with your first and next steps.</li></ul></div>
   <div class="vnext-offer__columns">
-    <div><h4>€150 · Initial Land Walk</h4><p>We begin with your goals and vision. Either we meet on the land, or you first send photos, maps and videos and we talk on a call. Then we walk the land together, or Benjy and Sofia walk it on their own, observing, taking photos and making notes.</p><p>You receive a short written plan with a basic concept sketch: the most important first steps, the next steps, and what we see and feel matters most for your goals. The sketch is not measured or drawn to scale.</p><p>Plan on about 60 to 90 minutes on the land and a short call afterwards to talk it through. Local travel is agreed beforehand; larger or more complex sites receive a tailored quote.</p><p><strong>Not included:</strong> a whole-property concept, detailed planting design or measured drawings.</p></div>
+    <div><h4>€150 · Land walk &amp; vision talk</h4><p>We begin with your goals and vision. Either we meet on the land, or you first send photos, maps and videos and we talk on a call. Then we walk the land together, or Benjy and Sofia walk it on their own, observing, taking photos and making notes.</p><p>You receive a short written plan with a basic concept sketch: the most important first steps, the next steps, and what we see and feel matters most for your goals. The sketch is not measured or drawn to scale.</p><p>Plan on about 60 to 90 minutes on the land and a short call afterwards to talk it through. Local travel is agreed beforehand; larger or more complex sites receive a tailored quote.</p><p><strong>Not included:</strong> a whole-property concept, detailed planting design or measured drawings.</p></div>
 
   </div>
   <p class="vnext-offer__boundary">Area, travel and any extra design work are agreed before booking. Larger or complex sites require a tailored quote. Concept sketches are not surveys, engineering or construction drawings.</p>
   <div class="vnext-offer__action">
-    <a class="button button--primary" href="#land-vision" data-enquiry-service="Initial Land Walk — €150">Ask about the €150 land walk</a>
+    <a class="button button--primary" href="#land-vision" data-enquiry-service="Land walk &amp; vision talk — €150">Ask about the €150 land walk</a>
     <small>Tell me where the land is, its approximate size and your main question. I’ll confirm the scope and cost before we begin.</small>
   </div>
 </article>
@@ -609,7 +623,7 @@
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">One area or challenge · design scaled to your needs</p>
-                <h3>Focused Roadmap</h3>
+                <h3>Focused roadmap</h3>
                 <p class="vnext-offer__for">We design for one garden, orchard, food forest or water-and-soil challenge. The size of the area, the scope of the work and how much detail you need determine the fee. We agree any travel with you before you book.</p>
               </div>
               <p class="vnext-offer__price"><small>Focused design</small>€450–€650<span>We agree the price together before you book.</span></p>
@@ -644,7 +658,7 @@
             </details><p class="eden-offer-outcome"><strong>The aim:</strong> I have a coherent roadmap for this part of the land, and I know how to move from ideas into the ground.</p>
             <p class="vnext-offer__boundary"><strong>Begins with</strong> a free 15–20 minute fit call, so we both know the scope is right before anything is booked.</p>
             <div class="vnext-offer__action">
-              <a class="button button--primary" href="#land-vision" data-enquiry-service="Focused Regenerative Roadmap">See if the Focused Roadmap fits</a>
+              <a class="button button--primary" href="#land-vision" data-enquiry-service="Focused roadmap — €450–€650">See if the focused roadmap fits</a>
               <a class="button button--whatsapp" href="https://wa.me/351920067347?text=Hi%20Benjy%2C%20I%27d%20like%20to%20explore%20a%20Focused%20Regenerative%20Roadmap.%0A%0AThe%20area%20or%20challenge%20I%20want%20help%20with%3A%0AThe%20land%20is%20near%3A" target="_blank" rel="noopener noreferrer">WhatsApp Benjy · Focused Roadmap</a>
               <small>Share the area or challenge you want to solve. The first 15–20 minute fit conversation is free.</small>
             </div>
@@ -655,7 +669,7 @@
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">Whole property · phased over years</p>
-                <h3>Whole-Property Regenerative Design &amp; Action Plan</h3>
+                <h3>Whole-property design</h3>
                 <p class="vnext-offer__for">For a whole quinta, farm, retreat or community project, where water, access, buildings, orchards, food production, habitat and future phases all have to work together rather than fight each other.</p>
               </div>
               <p class="vnext-offer__price"><small>From</small>€1,500<span>Scoped after a site conversation</span></p>
@@ -690,16 +704,17 @@
             </details><p class="eden-offer-outcome"><strong>The aim:</strong> I can see how the whole property fits together, what belongs where, and how to develop it in sensible phases over several years.</p>
             <p class="vnext-offer__boundary"><strong>This is a concept masterplan.</strong> It does not include licensed engineering, surveying, permitting or construction drawings. Where those are needed I will say so clearly and help you find the right professionals. Begins with a free 15–20 minute fit call.</p>
             <div class="vnext-offer__action">
-              <a class="button button--primary" href="#land-vision" data-enquiry-service="Whole-Property Regenerative Design + Action Plan">Start a Whole-Property conversation</a>
-              <a class="button button--whatsapp" href="https://wa.me/351920067347?text=Hi%20Benjy%2C%20I%27d%20like%20to%20discuss%20a%20Holistic%20Regenerative%20Concept%20Masterplan.%0A%0AThe%20property%20is%20near%3A%0AOur%20vision%20for%20the%20place%3A" target="_blank" rel="noopener noreferrer">Chat about a Whole-Property Design</a>
+              <a class="button button--primary" href="#land-vision" data-enquiry-service="Whole-property design — from €1,500">Start a whole-property conversation</a>
+              <a class="button button--whatsapp" href="https://wa.me/351920067347?text=Hi%20Benjy%2C%20I%27d%20like%20to%20discuss%20a%20whole-property%20design.%0A%0AThe%20property%20is%20near%3A%0AOur%20vision%20for%20the%20place%3A" target="_blank" rel="noopener noreferrer">Chat about a Whole-Property Design</a>
               <small>Tell Benjy where the property is and what you hope it can become. No commitment is expected from the first conversation.</small>
             </div>
           </article>
 <article class="vnext-offer eden-implementation" id="implementation">
-            <p class="eyebrow">Custom project support · priced by scope</p>
-            <h3>Hands in the soil, together</h3>
-            <p>For farms, retreats, landholdings and community projects, we can carry the regenerative direction from the first whole-property concept into coordinated phases on the ground.</p>
-            <p class="vnext-offer__price"><small>Individually scoped</small>Let’s talk<span>Support matched to your project and phases</span></p><p class="eden-offer-fit"><strong>Is it for me?</strong> You are ready to build and want a guide beside you.</p><div class="eden-offer-outcomes"><h4>What you take home</h4><ul><li>A support plan matched to your agreed project scope.</li><li>Seasonal guidance, sourcing and contractor coordination as needed.</li><li>Online follow-up or on-site implementation by arrangement.</li></ul></div><details class="eden-detail eden-offer-detail"><summary>Explore practical support &amp; coordination</summary><ul class="vnext-offer__list">
+            <p class="eyebrow">Hands in the soil, together · custom quote</p>
+            <h3>Project support &amp; implementation</h3>
+            <p>Every land, budget and pace is different, so we don’t sell fixed packages for the work on the ground. After our first call or land walk, we send you a private quote for what you actually need: a few planting days, earthworks guidance, sourcing trees and materials, or ongoing project management with your contractors and team.</p>
+            <p>Project support can be a day rate, a monthly arrangement or a phased plan over the seasons. Design time beyond the steps above is €45 an hour. You always know the cost before work begins.</p>
+            <p class="vnext-offer__price"><small>After our first call</small>Custom quote<span>Matched to your project, phases and budget</span></p><p class="eden-offer-fit"><strong>Is it for me?</strong> You are ready to build and want a guide beside you.</p><div class="eden-offer-outcomes"><h4>What you take home</h4><ul><li>A support plan matched to your agreed project scope.</li><li>Seasonal guidance, sourcing and contractor coordination as needed.</li><li>Online follow-up or on-site implementation by arrangement.</li></ul></div><details class="eden-detail eden-offer-detail"><summary>Explore practical support &amp; coordination</summary><ul class="vnext-offer__list">
               <li>Phased priorities, realistic budgets and a clear order of work</li>
               <li>Monthly guidance as questions come up</li>
               <li>Seasonal reviews: what worked, and what the land is telling us now</li>
@@ -713,8 +728,8 @@
               <li>Workshops and practical demonstrations for your people</li>
               <li>Adapting the design as the system responds</li>
             </ul></details>
-            <p class="vnext-support-panel__foot">Priced by scope. Every property moves at its own pace, so this is agreed together rather than packaged.</p>
-          <div class="vnext-offer__action"><a class="button button--primary" href="#land-vision" data-enquiry-service="Implementation + project guidance">Discuss project support</a></div></article>
+            <p class="vnext-support-panel__foot">We want to help regenerate the earth together, so we always look for a way to fit the work to your budget.</p>
+          <div class="vnext-offer__action"><a class="button button--primary" href="#land-vision" data-enquiry-service="Project support &amp; implementation">Discuss project support</a></div></article>
         </div>
 
         <div class="eden-step-guide" id="which-step">
@@ -807,7 +822,7 @@
             <fieldset class="form-step" data-form-step="2">
               <legend>Your vision</legend>
               <p class="form-step__intro">What are you hoping to create, and what kind of support feels useful?</p>
-              <div class="form-row"><div class="form-field"><label for="enquiry-service">What would help most?</label><select id="enquiry-service" name="service-interest" required><option value="">Choose one</option><option>Land + Project Clarity Session — €111</option><option>Initial Land Walk — €150</option><option>Focused Regenerative Roadmap</option><option>Whole-Property Regenerative Design + Action Plan</option><option>Implementation + project guidance</option><option>Workshop or team training</option><option>I’m not sure yet</option></select></div><div class="form-field"><label for="enquiry-timeframe">When would you like to begin?</label><select id="enquiry-timeframe" name="start-timeframe" required><option value="">Choose one</option><option>As soon as practical</option><option>Within 1–3 months</option><option>Later this year</option><option>I am exploring for the future</option></select></div></div>
+              <div class="form-row"><div class="form-field"><label for="enquiry-service">What would help most?</label><select id="enquiry-service" name="service-interest" required><option value="">Choose one</option><option>Online clarity session — €111</option><option>Land walk &amp; vision talk — €150</option><option>Focused roadmap — €450–€650</option><option>Whole-property design — from €1,500</option><option>Project support &amp; implementation</option><option>Workshop or team training</option><option>I’m not sure yet</option></select></div><div class="form-field"><label for="enquiry-timeframe">When would you like to begin?</label><select id="enquiry-timeframe" name="start-timeframe" required><option value="">Choose one</option><option>As soon as practical</option><option>Within 1–3 months</option><option>Later this year</option><option>I am exploring for the future</option></select></div></div>
               <label for="enquiry-vision">What would you love this place to become, and what feels challenging right now?</label><textarea id="enquiry-vision" name="vision-and-challenge" rows="6" required></textarea>
               <label for="enquiry-link">Photo, map or walking-video link <span class="optional">optional</span></label><input id="enquiry-link" type="url" name="photos-or-map-link" inputmode="url">
               <div class="form-step__nav"><button class="button button--secondary" type="button" data-form-back>← Back</button><button class="button button--primary" type="button" data-form-next>Almost there <span aria-hidden="true">→</span></button></div>
@@ -894,7 +909,7 @@
       </div>
     </div>
     <figure class="eden-field-book"><img src="assets/work-with-benjy/editorial/field-book-garden-table-1280.webp" srcset="assets/work-with-benjy/editorial/field-book-garden-table-640.webp 640w, assets/work-with-benjy/editorial/field-book-garden-table-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="720" alt="Painted open field book on a stone garden table: a sketched slope with trees, water flow and soil on one page, an aerial view of terraced land on the other" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
-    <p class="vnext-hero__micro">We keep the first steps accessible on purpose. A focused roadmap ranges from €450 to €650. Together we choose the level of detail that will help you put it into practice. Sketches are concepts, not surveys, engineering or construction plans.</p>
+    <p class="vnext-hero__micro">We keep the first steps accessible on purpose, and custom quotes always start from your budget. Together we choose the level of detail that will help you put it into practice. Sketches are concepts, not surveys, engineering or construction plans.</p>
   </div>
 </section>
 <section class="section eden-land-walk" id="land-walk" aria-labelledby="land-walk-title">
