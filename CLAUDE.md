@@ -1,9 +1,10 @@
 # Awakening Eden — agent guidance
 
 Static site, built by `scripts/build-cloudflare.mjs` into `./dist` and served by Cloudflare Workers
-(`wrangler.production.jsonc`) at https://awakeningeden.org. Merging to `main` does **not** publish:
-production deploys only through the `deploy-production.yml` workflow (manual run typing "publish").
-Pull requests get a preview at `https://pr-<n>-awakening-eden.<account>.workers.dev`. `netlify.toml`
+(`wrangler.production.jsonc`) at https://awakeningeden.org. **Merging to `main` publishes**: Cloudflare
+Workers Builds (check "Workers Builds: awakening-eden") deploys main to awakeningeden.org within minutes
+(seen 2026-12-15 and 2026-12-16). The `deploy-production.yml` workflow (manual run typing "publish") is
+an extra route, not a gate. Pull requests get a preview at `https://pr-<n>-awakening-eden.<account>.workers.dev`. `netlify.toml`
 is legacy. The Eden Designer public beta is a separate Worker at https://designer.awakeningeden.org
 (built and deployed from the eden-designer repository).
 
