@@ -1,7 +1,11 @@
 # Awakening Eden — agent guidance
 
-Static site, no build step. `netlify.toml` publishes the repo root (`publish = "."`) straight to
-Netlify — pushing to `main` deploys instantly. Site: https://awakening-eden-library.netlify.app
+Static site, built by `scripts/build-cloudflare.mjs` into `./dist` and served by Cloudflare Workers
+(`wrangler.production.jsonc`) at https://awakeningeden.org. Merging to `main` does **not** publish:
+production deploys only through the `deploy-production.yml` workflow (manual run typing "publish").
+Pull requests get a preview at `https://pr-<n>-awakening-eden.<account>.workers.dev`. `netlify.toml`
+is legacy. The Eden Designer public beta is a separate Worker at https://designer.awakeningeden.org
+(built and deployed from the eden-designer repository).
 
 ## Canonical knowledge and design sources
 
@@ -38,6 +42,6 @@ descriptive alt text, never a header/footer/favicon logo.
 
 - Verify a deploy by fetching a route that only exists in the new version, not by timestamp.
 - Strict CSP: `script-src 'self'`. Never add inline `<script>` — put JS in an `eden-*.js` file.
-- `_headers` carries all HTTP headers; `netlify.toml` is build-config only.
+- `_headers` carries all HTTP headers.
 - One footer, one footer logo (reversed mark), no duplicate community photographs, no repeated portal art on one page.
 - Business contact: regenerativeeden@gmail.com (not the personal address). WhatsApp +351 920 067 347.
