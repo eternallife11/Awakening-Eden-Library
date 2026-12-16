@@ -51,3 +51,21 @@
 .guide-sources li:target { background: #f3e6c2; }
 .guide-sources a { color: #2f5d6b; }
 .chapter-copy .guide-sources__note p { font-size: .92rem; line-height: 1.55; }
+
+/* Paid guides: first look, coming soon */
+.coming-guides { background: #eef1e4; }
+.coming-guide { overflow: hidden; border: 1px solid #ccd4bf; border-radius: 1.5rem; background: #fffdf7; }
+.coming-guide img { display: block; width: 100%; height: auto; }
+.coming-guide__copy { padding: clamp(1.3rem, 3vw, 2.2rem); }
+.coming-guide--feature, .coming-guides__next { width: min(calc(100% - 2 * var(--gutter)), 76rem); margin: 2rem auto 0; }
+.coming-guides__next { display: grid; gap: 1.5rem; }
+.coming-guide__status { display: inline-block; margin: 0 0 .8rem; padding: .2rem .8rem; border-radius: 999px; background: #f3e6c2; color: #5f4a12; font-family: var(--body); font-size: .85rem; font-weight: 700; }
+.coming-guide h3 { margin: 0 0 .5rem; color: var(--forest); font-family: var(--display); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; }
+.coming-guide__lead { margin: 0 0 1rem; color: #85442f; font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-style: italic; line-height: 1.25; }
+.coming-guide p:not([class]), .coming-guide li { color: #435449; line-height: 1.65; }
+.coming-guide ul { margin: 0 0 1.5rem; padding-left: 1.2rem; }
+.coming-guide .text-link { display: inline-block; padding-block: .6rem; }
+.coming-guide .button { max-width: 100%; white-space: normal; text-align: center; }
+.coming-guides__note { width: min(calc(100% - 2 * var(--gutter)), 48rem); margin: 1.6rem auto 0; color: #435449; text-align: center; }
+@media (min-width: 48rem) { .coming-guides__next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 62rem) { .coming-guide--feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; } .coming-guide--feature img { height: 100%; object-fit: cover; } }

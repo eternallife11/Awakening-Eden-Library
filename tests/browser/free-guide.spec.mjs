@@ -33,3 +33,16 @@ test('Free guide shows the seven approved principles, their paintings and the ma
     expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
   }
 });
+
+test('Paid guides appear as a first look only, with no price or checkout', async ({ page }) => {
+  await page.goto('/start-here', { waitUntil: 'domcontentloaded' });
+  const section = page.locator('#coming-soon');
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Life Creating Life', 'Water First', 'Grow Back Abundance']);
+  await expect(section.locator('a[href^="https://wa.me/351920067347"]')).toHaveCount(3);
+  await expect(section.locator('a[href*="payhip"]')).toHaveCount(0);
+  await expect(section).not.toContainText('€');
+  for (const route of ['/', '/living-library']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('a[href="/start-here#coming-soon"]')).toHaveCount(1);
+  }
+});
