@@ -89,5 +89,5 @@
 .five-fingers__note { margin-bottom: 0; font-size: .92rem; color: rgb(35 49 38 / .85); }
 #ask-the-land .chapter-copy { text-align: left; }
 .ask-land { margin-top: 2rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: 1.5rem; color: var(--paper-light); background: var(--forest); text-align: center; }
-.ask-land h2 { margin: 0 0 .7rem; color: var(--paper-light); font-size: clamp(2rem, 4vw, 2.8rem); }
+.ask-land h2 { margin: 0 0 .7rem; text-align: center; color: var(--paper-light); font-size: clamp(2rem, 4vw, 2.8rem); }
 .ask-land p { max-width: 34rem; margin: 0 auto 1.3rem; color: var(--paper-light); }
