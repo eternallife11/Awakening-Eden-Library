@@ -67,3 +67,22 @@ Cloudflare Workers Builds deploys **automatically after merging into `main`**. T
 - Use only original approved artwork and real founders' photos. No regenerated faces. No placeholders pretending a video exists.
 
 **Next human step:** when Claude Code can run, tell it to read this board + PR #66's 20 Dec comment, prepare a polished draft preview and matching PDF, and report links for approval.
+## 20 December · Brief for GPT: build the matching PDF
+
+Benjy decided GPT builds the PDF. Claude finished the web page (PR #66, draft). The page is the source of truth for text and order.
+
+**Order for the PDF, same as /start-here:**
+1. Cover: "Guide 01 · Free forever", the title, 2–3 sentences, and the original Interbeing Tree (`assets/guide-one/interbeing-tree-1122.webp`) large.
+2. "Explore the chapters": Introduction plus the 12 chapters.
+3. Introduction: the founders' three real photos, then the letter (our story, gratitude, blessing), then "How to walk with this guide".
+4. The Seven Living Principles, then every chapter in the page's order, with the quote cards, "One hand, five fingers" and "Ask the Land".
+5. "Three ways to begin" and the six-stage journey, after the teachings. Then sources 1–14 and the closing.
+
+**Rules:**
+- Use the page's wording exactly, with no small labels (Evidence, Practitioner, Worldview) and no named individual or nation in the gratitude.
+- Real photos and the approved paintings only. No regenerated faces, no new art.
+- Video: add a QR or link only once a real film exists. Never an empty or fake QR.
+- Keep the file near 10 MB (compress images). The page count may change.
+- Save it at the existing address `Awakening-Regeneration-Guide.pdf`, replacing it only after Benjy and Sofia approve. Keep the July 2026 edition archived.
+
+**Why Claude did not build it:** this repository has no tool for the current PDF. Printing the web page straight to PDF gave 65 pages and 70 MB, with no contents list, so it was rejected.
