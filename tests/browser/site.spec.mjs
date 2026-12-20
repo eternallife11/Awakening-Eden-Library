@@ -368,8 +368,15 @@ test('future pathways are honest, connected and lightly surfaced', async ({ page
   await expect(paths.getByRole('link', { name: /Village research garden/ })).toHaveAttribute('href', '/village-research');
 
   await page.goto('/eden-designer', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Prototype pathway · human-reviewed', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Explore the current prototype' })).toHaveAttribute('target', '_blank');
+  await expect(page.getByText('Public beta · free · please help us test it', { exact: true })).toBeVisible();
+  const beta = page.getByRole('link', { name: 'Try the Eden Designer beta' });
+  await expect(beta).toHaveAttribute('href', 'https://designer.awakeningeden.org/');
+  await expect(beta).toHaveAttribute('target', '_blank');
+  await expect(page.locator('#help-us-test')).toContainText('Please help us test and improve it.');
+  for (const guide of ['winter', 'rain', 'roads']) {
+    await expect(page.locator(`#help-us-test a[href="https://designer.awakeningeden.org/#/guides/${guide}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('a[href*="emergentagent"]')).toHaveCount(0);
   await expect(page.getByText('Clarity without false certainty.', { exact: true })).toBeVisible();
 
   await page.goto('/village-vision', { waitUntil: 'domcontentloaded' });
