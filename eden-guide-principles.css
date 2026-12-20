@@ -91,3 +91,20 @@
 .ask-land { margin-top: 2rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: 1.5rem; color: var(--paper-light); background: var(--forest); text-align: center; }
 .ask-land h2 { margin: 0 0 .7rem; text-align: center; color: var(--paper-light); font-size: clamp(2rem, 4vw, 2.8rem); }
 .ask-land p { max-width: 34rem; margin: 0 auto 1.3rem; color: var(--paper-light); }
+
+/* 20 December 2026 · book-style opening */
+.guide-hero-art--tree { min-height: 0; display: block; margin: 0; text-align: center; }
+.guide-hero-art--tree::before { display: none; }
+.guide-hero-art--tree img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(78vh, 46rem); margin-inline: auto; object-fit: contain; }
+.guide-hero-art--tree figcaption { position: static; margin-top: .6rem; transform: none; width: auto; font-size: 1.05rem; font-family: var(--body); color: rgb(35 49 38 / .8); }
+@media (max-width: 40rem) { .guide-hero-art--tree img { max-height: 44vh; } }
+.guide-contents { padding-block: clamp(1.6rem, 4vw, 2.6rem); scroll-margin-top: 5rem; }
+.chapter-nav--book { margin: 0 auto; }
+.chapter-nav--book .chapter-nav__title { margin: 0 0 1rem; color: var(--terracotta); font-family: var(--hand); font-size: clamp(1.9rem, 4vw, 2.4rem); font-weight: 400; line-height: 1.1; }
+.chapter-nav--book ol { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 62rem) { .chapter-nav--book ol { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 26rem) { .chapter-nav--book ol { gap: .45rem; } .chapter-nav--book a { padding: .65rem .55rem; font-size: .92rem; } }
+.guide-intro-video { max-width: 52rem; margin: 0 auto clamp(1.5rem, 4vw, 2.5rem); padding-inline: var(--gutter); }
+.guide-founders { width: min(100% - 2 * var(--gutter), 44rem); margin: 0 auto clamp(2rem, 5vw, 3.5rem); }
+.back-to-contents { width: min(100% - 2 * var(--gutter), 48rem); margin: 1.5rem auto 0; text-align: right; font-size: .92rem; }
+.back-to-contents a { display: inline-block; padding: .6rem .4rem; color: #2f5d6b; font-weight: 600; }

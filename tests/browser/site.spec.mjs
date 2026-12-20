@@ -538,7 +538,7 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.eden-orchard-comparison')).toContainText('not a survey or engineering drawing');
   await expect(page.locator('.eden-grow-with-us').getByRole('link', { name: /Explore Regenerative Land Support/ })).toHaveAttribute('href', '/work-with-benjy');
   await expect(page.locator('.land-invite').getByRole('link', { name: /Work with Benjy/ })).toHaveAttribute('href', '/work-with-benjy');
-  await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#welcome');
+  await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#contents');
   await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
   await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
