@@ -45,3 +45,25 @@ Preview: https://pr-66-awakening-eden.holisticmission8.workers.dev/start-here (n
   2. add only the approved ones;
   3. keep each photo once per page.
 - When the video or Payhip links arrive, fill the hidden `#intro-video` spot and the links. Nothing else should change.
+
+
+## Owner decision · 20 December 2026 · queue for next Claude Code session
+
+Benjy approved a **draft-only redesign direction** for the opening of the free Awakening Regeneration guide. The precise implementation brief is posted as a comment on [PR #66](https://github.com/eternallife11/Awakening-Eden-Library/pull/66#issuecomment-7892337730).
+
+### Resumption priority (after Claude Code's five-hour usage limit resets)
+1. Continue **PR #66**, not a new guide. Keep Eden Designer work isolated on its own branch/PR.
+2. On /start-here, reorganize the opening: **title + short intro + huge original Interbeing Tree hero → accessible chapter index near top → intro film slot when ready (no empty player) → authentic Benjy/Sofia photos + existing love letter and story → core Seven Living Principles chapters**. Move promotional "Three ways to begin" and six-stage journey lower down; preserve their links/content.
+3. Make the downloadable **PDF follow the same book-style opening** and reconcile the 18 December website-only letter/quotes/five-fingers/Ask the Land changes. Confirm sources, captions, and visual identity.
+4. Push **draft branch updates and auto-generated preview builds/tests**, then request Benjy/Sofia's phone + desktop + PDF review. Save work freely and automatically to the branch; **do not auto-merge or auto-publish drafts**.
+
+### Launch guard / exact mechanism
+Cloudflare Workers Builds deploys **automatically after merging into `main`**. That is *not* permission to merge all drafts. Owner review remains required for every production release. The user expressed an interest in less manual work; implement **automatic previews, tests and a clear approval-controlled release workflow**, not unattended public deployment. Do not spend or publish without explicit approval.
+
+### Capacity and project coordination
+- Benjy reports the Claude Code/Eden Designer session reached its **five-hour limit** on 20 December. This handoff is persisted for the next available working session; a GitHub comment alone does **not** launch Claude Code or bypass its usage quota.
+- PR #69 (Eden Designer homepage/service CTA) is also draft and must not be merged as a side effect of PR #66 work.
+- PR #65 holds the team-board document and old Water First paid-guide proposal. New owner choice is **Life Creating Life first**, detailed in [Issue #70](https://github.com/eternallife11/Awakening-Eden-Library/issues/70). Keep Water First second.
+- Use only original approved artwork and real founders' photos. No regenerated faces. No placeholders pretending a video exists.
+
+**Next human step:** when Claude Code can run, tell it to read this board + PR #66's 20 Dec comment, prepare a polished draft preview and matching PDF, and report links for approval.
