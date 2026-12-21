@@ -14,7 +14,7 @@
   scroll-margin-top: 7rem;
 }
 .quinta section + section { border-top: 1px solid var(--rule); }
-.quinta :is(h1,h2,h3) {
+.quinta > :not(.land-story) :is(h1,h2,h3) {
   color: var(--ink);
   margin: 0 0 .45em;
   max-width: none;
@@ -22,15 +22,15 @@
   line-height: 1.04;
   text-wrap: balance;
 }
-.quinta h1 { font-size: clamp(2.4rem, 4.65vw, 4.1rem); }
-.quinta h2 { font-size: clamp(2.1rem, 4vw, 3.35rem); }
-.quinta h3, .quinta article h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.quinta .quinta-intro h1 { font-size: clamp(2.4rem, 4.65vw, 4.1rem); }
+.quinta > :not(.land-story) h2 { font-size: clamp(2.1rem, 4vw, 3.35rem); }
+.quinta > :not(.land-story) h3, .quinta article h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
 .quinta :is(p, ol) { margin: .7em 0; }
-.quinta .fine, .quinta figcaption { font-size: 1rem; line-height: 1.35; }
+.quinta .fine, .quinta > :not(.land-story) figcaption { font-size: 1rem; line-height: 1.35; }
 .quinta .trust { font-weight: 600; color: #43623b; }
 .quinta :is(.eyebrow, h3 span) { color: var(--clay); }
-.quinta figure { margin: 0; }
-.quinta :is(img, video) {
+.quinta > :not(.land-story) figure { margin: 0; }
+.quinta > :not(.land-story) :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
@@ -86,25 +86,32 @@
 .quinta details { border-block-end: 1px solid var(--rule); padding: .2rem 0; }
 .quinta summary { padding-block: .85rem; font-weight: 650; cursor: pointer; }
 .quinta details[open] { padding-bottom: 1rem; }
-.quinta .stories, .quinta .family, .quinta .outcomes { margin-block: 1.5rem; }
-.quinta .family { align-items: center; }
-.quinta .family .pair { margin-top: .55rem; gap: .55rem; }
+.quinta .stories, .quinta .outcomes { margin-block: 1.5rem; }
 .quinta .stories article > :first-child { margin-bottom: 1rem; }
 .quinta .stories article > img, .quinta .stories .pair img { height: clamp(13rem,23vw,18rem); object-fit: cover; }
 .quinta .outcomes { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.quinta .outcomes img { aspect-ratio: 16/9; object-fit: cover; margin-bottom: .45rem; }
-.quinta .outcomes small { display: block; margin-bottom: .6rem; }
-.quinta #outcomes > h3 { margin-top: 1em; }
-.quinta .films {
-  display: flex;
-  overflow-x: auto;
-  gap: 1rem;
-  padding: .5rem .3rem 1rem;
-  scroll-snap-type: x proximity;
-  margin-bottom: 1rem;
+.quinta .outcomes figure {
+  margin: 0 0 .7rem;
+  overflow: hidden;
+  border-radius: .85rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
 }
-.quinta .films figure { flex: 0 0 clamp(12rem,18vw,15rem); scroll-snap-align: start; }
-.quinta .films :is(video,img) { aspect-ratio: 9/16; background: #182d23; object-fit: contain; margin-bottom: .6rem; }
+.quinta .outcome-photos {
+  display: flex;
+  gap: .25rem;
+}
+.quinta .outcome-photos img {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+.quinta .outcome-photos img:only-child { aspect-ratio: 2; }
+.quinta .outcomes figcaption, .quinta #teaching-boards figcaption { padding: .65rem .8rem; }
+.quinta #deeper-support { margin-top: 1rem; }
+.quinta .regen-waves { margin-top: 1.5rem; }
 .quinta .pathway { columns: 2; padding-left: 1.3rem; }
 .quinta .pathway li { break-inside: avoid; }
 .quinta .botanical-divider { width: min(100%,31rem); margin: 0 auto 1rem; }
@@ -118,7 +125,7 @@
   .quinta .fine { font-size: .92rem; }
   .quinta .actions { gap: .8rem; }
   .quinta .pathway { columns: 1; }
-  .quinta .mobile-contact {
+  .quinta .mobile-contact[data-sticky-visible] {
     display: inline-flex;
     position: fixed;
     z-index: 12;
