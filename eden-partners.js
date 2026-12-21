@@ -15,6 +15,15 @@
     contact.href = url.href;
   }
 
+  const hero = document.querySelector('.quinta-intro');
+  const stickyContact = document.querySelector('.mobile-contact');
+  if (hero && stickyContact && 'IntersectionObserver' in window) {
+    const positionObserver = new IntersectionObserver(([entry]) => {
+      stickyContact.toggleAttribute('data-sticky-visible', entry.boundingClientRect.bottom <= 0);
+    });
+    positionObserver.observe(hero);
+  }
+
   const status = document.querySelector('#agents [role="status"]');
   for (const button of document.querySelectorAll('[data-copy]')) {
     button.hidden = false;

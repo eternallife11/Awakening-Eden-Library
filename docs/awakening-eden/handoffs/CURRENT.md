@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 21 December 2026 · Handoff v3 · Partners and Work with Benjy
+
+- [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73), branch `codex/partners-buyer-referral-dec21`. Shows the anonymous four-step family quinta journey in the main scroll, followed by the vision text, then the gallery, outcomes, films and teaching boards. The reader can see every step and all five films without opening any accordions. The four lesson transcripts are linked beside their films.
+- The clean three-year painting is still pending. The lead film uses the approved drone photograph and the vision slot contains the approved time horizon. The later partner cut remains postponed. The remaining owner items are in handoff v3 on `handoff/2026-12-21`.
+- Phone and desktop screenshots for both pages are in `docs/review/partners/v3/`. Production build and 18 focused Partners browser checks passed. #75 is merged into main and the draft branch. Check actual iPhone playback in the preview.
+- Work with Benjy code is prepared on `codex/work-with-benjy-handoff-v3` for local review using #63, #71 and #69. Open its own draft PR once those dependencies are integrated. Keep the existing indicative establishment prices for Benjy’s review.
+- Owner review is next. #72, #73 and #76 are still drafts. Production publication and the message to Nuno require Benjy and Sofia’s yes.
+
 ## 21 December 2026 · Painted dividers · [Draft PR #72](https://github.com/eternallife11/Awakening-Eden-Library/pull/72)
 
 Branch `codex/painted-dividers-dec21` · implementation `529adea` · base `adadf2f`. Updated 13 pages, divider styling and three design records. No production deployment. Zero-cost, visual lock and Cloudflare build passed locally. Reviewed desktop and mobile captures of Start Here, Home, Heart and Living Library in `docs/review/dividers/`. Next steps are to check CI, review the Cloudflare preview with Benjy and Sofia, and record their decision before any merge.

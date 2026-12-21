@@ -423,7 +423,6 @@ test('partnership page exposes the referral pathway and current service ladder',
   await expect(page.locator('#walk')).toContainText('hour’s drive');
   await expect(page.locator('#online')).toContainText('Introductory winter price');
   await expect(page.locator('#services')).not.toContainText('€450');
-  await page.locator('#deeper-support summary').click();
   for (const price of ['€250–650', '€1,500', '€45–55', '€25–35']) {
     await expect(page.locator('#deeper-support')).toContainText(price);
   }
@@ -458,10 +457,26 @@ test('partnership page exposes the referral pathway and current service ladder',
   await expect(page.locator('#questions details[open]')).toHaveCount(1);
   await question.press('Enter');
   await expect(page.locator('#questions details[open]')).toHaveCount(0);
-  await expect(page.locator('.films video[preload="none"][muted][playsinline][poster]')).toHaveCount(4);
+  const films = page.locator('#from-the-land');
+  await expect(films.locator('figure')).toHaveCount(5);
+  await expect(films.locator('video[preload="none"][muted][playsinline][poster]')).toHaveCount(4);
+  expect(await films.locator('.land-story__lessons figure').evaluateAll(cards => cards.map(card => card.id)))
+    .toEqual(['melides', 'lesson-mini-swales', 'lesson-mulch', 'lesson-living-soil']);
+  await expect(films.locator('details')).toHaveCount(0);
+  await expect(page.locator('#family-quinta .land-story__steps > li')).toHaveCount(4);
+  await expect(page.locator('#family-quinta')).toContainText('water still races along the compacted machine tracks');
+  await expect(page.locator('#family-quinta details')).toHaveCount(0);
+  await expect(page.locator('#outcomes figure > figcaption')).toHaveCount(3);
+  const sticky = page.locator('.mobile-contact');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(sticky).toBeHidden();
+  if ((page.viewportSize()?.width ?? 1440) <= 768) {
+    await page.locator('#family-quinta').scrollIntoViewIfNeeded();
+    await expect(sticky).toBeVisible();
+  }
   await expect(page.locator('footer')).toHaveCount(1);
   await expect(page.locator('.botanical-divider img')).toHaveAttribute('srcset', /02-benji.*720w, .*02-benji.*1440w/);
-  await expect(page.locator('#proof')).toContainText('Coming Back to Life');
+  await expect(page.locator('#family-quinta h2')).toHaveText('A Family Quinta, Coming Back to Life');
   await expect(page.locator('main')).not.toContainText(/Adam|Sandra|Luísa/);
   await expect(page.locator('main img[src*="concept-v2"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
