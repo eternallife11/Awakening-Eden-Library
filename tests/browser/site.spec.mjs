@@ -217,7 +217,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   const journey = page.locator('#start-here');
   await expect(journey.getByRole('heading', {name: 'Choose your journey'})).toBeVisible();
   for (const outcome of await journey.locator('.eden-price-overview__outcome').all()) await expect(outcome).toBeVisible();
-  await journey.locator('summary').first().click();
+  await journey.locator('.eden-price-overview__card summary').first().click();
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
   for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
