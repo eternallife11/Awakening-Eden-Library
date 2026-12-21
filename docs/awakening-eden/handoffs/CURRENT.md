@@ -1,5 +1,9 @@
 # Awakening Eden — current handoff
 
+## 21 December 2026 · Painted dividers · [Draft PR #72](https://github.com/eternallife11/Awakening-Eden-Library/pull/72)
+
+Branch `codex/painted-dividers-dec21` · implementation `529adea` · base `adadf2f`. Updated 13 pages, divider styling and three design records. No production deployment. Zero-cost, visual lock and Cloudflare build passed locally. Reviewed desktop and mobile captures of Start Here, Home, Heart and Living Library in `docs/review/dividers/`. Next steps are to check CI, review the Cloudflare preview with Benjy and Sofia, and record their decision before any merge.
+
 ## 8 December 2026 · Budget invitation in draft PR #59
 
 - Based on PR head 2047014324dbd15b514b8a232c72b7fe34c7be3d, branch claude/adoring-turing-ci16vn.
