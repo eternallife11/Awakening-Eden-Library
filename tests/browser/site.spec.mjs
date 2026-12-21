@@ -419,7 +419,10 @@ test('partnership page exposes the referral pathway and current service ladder',
   await expect(page.getByText('Illustrative learning board · not a surveyed site plan', { exact: true })).toBeVisible();
   await expect(page.locator('.partners-photo-sprig')).toHaveAttribute('src', 'assets/ornaments/photo-sprig-olive-rosemary.svg');
   await expect(page.locator('.partners-pathway__roots')).toHaveAttribute('src', 'assets/ornaments/photo-root-fungi-water.svg');
-  await expect(page.locator('.partners-final__divider')).toHaveAttribute('src', 'assets/dividers/heart-hummingbird-vine-divider.svg');
+  const divider = page.locator('.partners-final__card .botanical-divider > img');
+  const painting = 'assets/dividers/02-benji-celtic-living-land-hummingbird';
+  await expect(divider).toHaveAttribute('src', `${painting}-720.webp`);
+  await expect(divider).toHaveAttribute('srcset', `${painting}-720.webp 720w, ${painting}-1440.webp 1440w`);
   await expect(page.locator('header .brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
   await expect(page.locator('footer .footer-brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
   await expect(page.getByRole('link', { name: 'WhatsApp Benjy · Explore a Partnership' }).first()).toBeVisible();
