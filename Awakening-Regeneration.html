@@ -131,7 +131,12 @@
       </div>
     </section>
 
-    <section class="guide-intro-video" id="intro-video" aria-label="Welcome film from Benjy and Sofia" hidden><!-- Welcome film from Benjy and Sofia goes here once a real, consented video is supplied. No autoplay. Remove the hidden attribute then. --></section>
+    <section class="guide-intro-video" id="intro-video" aria-label="Welcome film from Benjy and Sofia">
+      <video class="guide-intro-video__player" controls preload="none" playsinline width="1280" height="720" poster="assets/video/awakening-regeneration-intro-poster.webp" aria-label="Welcome to Awakening Regeneration: a 2 minute 40 second film from Benjy and Sofia, with captions in the picture">
+        <source src="assets/video/awakening-regeneration-intro-720p.mp4" type="video/mp4">
+      </video>
+      <p class="guide-intro-video__credit">Welcome film by Benjy &amp; Sofia · Music: “Toward the Dream” by Grand Project (Pixabay) · Birds: Freesound #212605 by maccavictoria (CC0)</p>
+    </section>
 
     <section class="section guide-shell" id="welcome">
       <img class="guide-edge" src="assets/ornaments/soft-roots-edge.svg" width="240" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">

@@ -108,3 +108,6 @@
 .guide-founders { width: min(100% - 2 * var(--gutter), 44rem); margin: 0 auto clamp(2rem, 5vw, 3.5rem); }
 .back-to-contents { width: min(100% - 2 * var(--gutter), 48rem); margin: 1.5rem auto 0; text-align: right; font-size: .92rem; }
 .back-to-contents a { display: inline-block; padding: .6rem .4rem; color: #2f5d6b; font-weight: 600; }
+
+.guide-intro-video__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #2a1f14; box-shadow: 0 14px 40px rgba(40, 28, 16, .18); }
+.guide-intro-video__credit { margin: .6rem 0 0; font-size: .82rem; opacity: .72; text-align: center; }
