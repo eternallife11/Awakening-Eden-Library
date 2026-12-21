@@ -266,3 +266,24 @@ test('does not emit enquiry data to console logs', async () => {
   const workerSource = await readFile(new URL('../../workers/enquiry.mjs', import.meta.url), 'utf8');
   assert.equal(workerSource.includes('console.'), false);
 });
+
+test('video files answer byte ranges so iPhone Safari can play them', async () => {
+  const bytes = new Uint8Array(1000).map((_, i) => i % 256);
+  const env = { ASSETS: { fetch: async () => new Response(bytes, { status: 200, headers: { 'Content-Type': 'video/mp4' } }) } };
+  const worker = createEnquiryWorker();
+  const url = 'https://awakeningeden.org/assets/video/film-720p.mp4';
+  const part = await worker.fetch(new Request(url, { headers: { Range: 'bytes=0-1' } }), env);
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('Content-Range'), 'bytes 0-1/1000');
+  assert.equal(part.headers.get('Content-Length'), '2');
+  assert.deepEqual([...new Uint8Array(await part.arrayBuffer())], [0, 1]);
+  const tail = await worker.fetch(new Request(url, { headers: { Range: 'bytes=-10' } }), env);
+  assert.equal(tail.headers.get('Content-Range'), 'bytes 990-999/1000');
+  const open = await worker.fetch(new Request(url, { headers: { Range: 'bytes=900-' } }), env);
+  assert.equal(open.headers.get('Content-Range'), 'bytes 900-999/1000');
+  const whole = await worker.fetch(new Request(url), env);
+  assert.equal(whole.status, 200);
+  assert.equal(whole.headers.get('Accept-Ranges'), 'bytes');
+  const bad = await worker.fetch(new Request(url, { headers: { Range: 'bytes=5000-' } }), env);
+  assert.equal(bad.status, 416);
+});

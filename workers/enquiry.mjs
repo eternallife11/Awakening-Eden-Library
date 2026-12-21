@@ -312,10 +312,49 @@ async function handleEnquiry(request, env, requestFetch) {
   return responseJson({ ok: true, redirect: SUCCESS_REDIRECT }, 202);
 }
 
+const VIDEO_PREFIX = '/assets/video/';
+
+// Cloudflare static assets answer every request with the whole file.
+// iPhone Safari only plays <video> when the server honours byte ranges (206),
+// so video files pass through here and are sliced on request.
+export async function serveVideo(request, env) {
+  const full = await env.ASSETS.fetch(new Request(request.url, { method: 'GET', headers: { Accept: request.headers.get('Accept') || '*/*' } }));
+  if (!full.ok || full.status !== 200) return full;
+  const headers = new Headers(full.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const range = request.headers.get('Range');
+  const match = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!match || (match[1] === '' && match[2] === '')) {
+    return new Response(request.method === 'HEAD' ? null : full.body, { status: 200, headers });
+  }
+  const body = new Uint8Array(await full.arrayBuffer());
+  const size = body.byteLength;
+  let start;
+  let end;
+  if (match[1] === '') {
+    start = Math.max(0, size - Number(match[2]));
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  }
+  if (start >= size || start > end) {
+    headers.set('Content-Range', `bytes */${size}`);
+    headers.delete('Content-Length');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(request.method === 'HEAD' ? null : body.subarray(start, end + 1), { status: 206, headers });
+}
+
 export function createEnquiryWorker({ fetch: requestFetch = globalThis.fetch } = {}) {
   return {
     async fetch(request, env) {
       const url = new URL(request.url);
+      if (url.pathname.startsWith(VIDEO_PREFIX) && (request.method === 'GET' || request.method === 'HEAD')) {
+        return serveVideo(request, env);
+      }
       if (url.pathname !== API_PATH) return env.ASSETS.fetch(request);
       if (request.method !== 'POST') {
         return fail(405, 'method_not_allowed', 'Method not allowed.', { Allow: 'POST' });
