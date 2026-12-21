@@ -765,7 +765,7 @@
   color: var(--paper-light);
 }
 
-.partners-final__divider {
+.partners-final__card .botanical-divider {
   display: block;
   width: min(100%, 31rem);
   height: auto;
