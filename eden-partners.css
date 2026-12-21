@@ -959,3 +959,31 @@
     scroll-behavior: auto;
   }
 }
+
+/* Portfolio cards: keep the image and explanatory text visible at phone widths. */
+.partners-work-grid .partners-work-card {
+  min-height: 0;
+  background: var(--paper-light);
+}
+.partners-work-grid .partners-work-card > img {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--partner-moss);
+}
+.partners-work-grid .partners-work-card figcaption {
+  position: static;
+  padding: 1rem;
+  background: none;
+  color: var(--forest-deep);
+}
+.partners-work-grid .partners-work-card figcaption span,
+.partners-work-grid .partners-work-card figcaption small {
+  color: var(--umber);
+}
+.partners-work-grid .partners-work-card figcaption a {
+  margin-block-start: .45rem;
+  justify-self: start;
+}
