@@ -36,10 +36,11 @@ const primaryChallenges = new Set([
 const serviceInterests = new Set([
   'Online clarity session — €111',
   'Land walk & vision talk — €150',
-  'Focused roadmap — €450–€650',
+  'Focused roadmap — €250–650',
   'Whole-property design — from €1,500',
   'Project support & implementation',
-  // Earlier names, still accepted from pages cached before the December 2026 rename.
+  // Earlier names and prices are still accepted from cached pages.
+  'Focused roadmap — €450–€650',
   'Land + Project Clarity Session — €111',
   'Initial Land Walk — €150',
   'Property Vision + Concept Plan',

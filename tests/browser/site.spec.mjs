@@ -219,20 +219,20 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   for (const outcome of await journey.locator('.eden-price-overview__outcome').all()) await expect(outcome).toBeVisible();
   await journey.locator('summary').first().click();
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
-  for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
+  for (const price of ['€111', '€150', '€250–650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', '€450–€650', '€1,500', '€45 an hour']) await expect(page.locator('#services')).toContainText(price);
-  await expect(page.locator('.vnext-hero img')).toHaveCount(3);
+  for (const price of ['€111', '€150', '€250–650', '€1,500', '€45–55']) await expect(page.locator('#services')).toContainText(price);
+  await expect(page.locator('.vnext-hero img')).toHaveCount(2);
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);
   await expect(portfolio.nth(0)).toContainText('Moinhos Retreat, Algarve');
-  await expect(portfolio.nth(1)).toContainText('Design concept · Luísa & Sim');
-  await expect(portfolio.nth(2)).toContainText('Adam & Sandra’s Family Oasis');
-  const order = await page.evaluate(() => ['.vnext-hero', '#quick-project-portfolio', '#design-journey', '#services', '#land-vision', '#selected-work'].map(sel => document.querySelector(sel).getBoundingClientRect().top + scrollY));
+  await expect(portfolio.nth(1)).toContainText('Espaço Amba, Melides');
+  await expect(portfolio.nth(2)).toContainText('A Family Quinta, Coming Back to Life');
+  const order = await page.evaluate(() => ['.vnext-hero', '#family-quinta', '#what-we-help-you-grow', '#from-the-land', '#quick-project-portfolio', '#design-journey', '#services', '#land-vision', '#selected-work'].map(sel => document.querySelector(sel).getBoundingClientRect().top + scrollY));
   expect(order).toEqual([...order].sort((a, b) => a - b));
   await expect(page.locator('.eden-faq details')).toHaveCount(6);
-  await expect(page.locator('#design-journey')).toContainText('Adam & Sandra’s Family Oasis');
+  await expect(page.locator('#design-journey')).toContainText('A Family Quinta, Coming Back to Life');
   await expect(page.locator('#selected-work .eden-project-story')).toHaveCount(4);
   await expect(page.locator('#selected-work .eden-project-story').first()).toContainText('Moinhos');
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
@@ -242,9 +242,9 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
   await page.locator('#services [data-enquiry-service="Whole-property design — from €1,500"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-property design — from €1,500');
-  const photos = await page.locator('main figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  const photos = await page.locator('main > :not(.land-story) figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
-  await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
+  await expect(page.locator('#recent-design')).toContainText('A plan you can see, understand and use.');
   await expect(page.locator('#workshops')).toContainText('Learn it with your hands in the soil');
   await expect(page.getByRole('link', { name: 'Explore the Living Library' })).toHaveAttribute('href', '/living-library');
 
@@ -256,6 +256,25 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('[data-enquiry-turnstile]')).toHaveCount(1);
   await expect(page.locator('header .brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
   await expect(page.locator('footer .footer-brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
+});
+
+test('first-step prices match on Partners, Work with Benjy and in structured data', async ({ page }) => {
+  await page.goto('/partners');
+  const partnerSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  const partnerOffers = partnerSchema['@graph'].find(entry => entry['@type'] === 'Service').offers;
+  await page.goto('/work-with-benjy');
+  const workSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  const workOffers = workSchema['@graph'].find(entry => entry['@type'] === 'Service').hasOfferCatalog.itemListElement;
+  const expected = [['111', '#online-consulting'], ['150', '#begin-on-the-land']];
+  for (const [index, [price, anchor]] of expected.entries()) {
+    expect(partnerOffers.find(offer => offer.price === price)).toMatchObject({ priceCurrency: 'EUR' });
+    expect(workOffers.find(offer => offer.url.endsWith(anchor))).toMatchObject({ price, priceCurrency: 'EUR' });
+    await expect(page.locator('#start-here .eden-price-overview__price').nth(index)).toHaveText('€' + price);
+  }
+  expect(workOffers.find(offer => offer.url.endsWith('#focused-roadmap')).priceSpecification)
+    .toMatchObject({ minPrice: '250', maxPrice: '650', priceCurrency: 'EUR' });
+  expect(workOffers.find(offer => offer.url.endsWith('#whole-property-masterplan')).priceSpecification)
+    .toMatchObject({ minPrice: '1500', priceCurrency: 'EUR' });
 });
 
 test('Tree of Life closing, boat memory and starter path are visible', async ({ page }, testInfo) => {
@@ -392,7 +411,7 @@ test('Work with Benjy exposes implementation guidance at its direct anchor', asy
   await page.goto('/work-with-benjy#implementation', { waitUntil: 'domcontentloaded' });
   const implementation = page.locator('#implementation');
   await expect(implementation.getByRole('heading', { name: 'Project support & implementation' })).toBeVisible();
-  await expect(implementation).toContainText('€45 an hour');
+  await expect(implementation).toContainText('€45–55');
   await implementation.locator('summary').click();
   await expect(implementation).toContainText('Project coordination, talking with contractors');
 });

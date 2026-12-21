@@ -8,12 +8,11 @@ test('design journeys load once, enlarge and lead to the existing enquiry', asyn
   const section = page.locator('#design-journey');
   await expect(section.getByRole('heading', {name: 'How a design takes shape.'})).toBeVisible();
   await expect(section.getByText('Fiona’s Oasis · a garden vision taking shape')).toBeVisible();
-  await section.getByText('Explore the water strategy & orchard detail', {exact: true}).click();
   await section.getByText('Follow the design story', {exact: true}).click();
   await expect(section.getByText('This is an initial concept.', {exact: false})).toBeVisible();
   const images = section.locator('img');
-  // Fiona (1) + Adam & Sandra real field story (1 + 2 + 1 + 3) + collage (2 + 3) + water-strategy details (2).
-  await expect(images).toHaveCount(15);
+  await expect(images).toHaveCount(1);
+  await expect(section.getByRole('link', { name: /See the photos and the next steps/ })).toHaveAttribute('href', '#family-quinta');
   for (const img of await images.all()) {
     // Lazy images in the phone's sideways step row load as the visitor swipes to them.
     await img.scrollIntoViewIfNeeded();
@@ -21,7 +20,6 @@ test('design journeys load once, enlarge and lead to the existing enquiry', asyn
   }
   const sources = await images.evaluateAll(nodes => nodes.map(node => node.src));
   expect(new Set(sources).size).toBe(sources.length);
-  await section.getByText('Explore the water strategy & orchard detail', {exact: true}).click();
   await section.screenshot({path: testInfo.outputPath('design-journeys.png')});
   const withheld = await page.request.get('/assets/work-with-benjy/design-journeys/fionas-oasis-journey-overview.webp');
   expect(withheld.status()).toBe(404);
