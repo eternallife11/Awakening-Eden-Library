@@ -1,0 +1,17 @@
+/* Lesson & project films · 21 Dec 2026 */
+.eden-lessons__intro{max-width:46rem;margin:0 auto 1.5rem;text-align:center}
+.eden-lessons .eyebrow{text-align:center}
+#from-the-land h2{text-align:center;margin-inline:auto;max-width:none}
+.eden-lessons__feature{display:flex;justify-content:center;margin:1rem 0 2rem}
+.eden-lessons__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.6rem}
+.eden-lesson{margin:0;background:rgba(255,255,255,.55);border-radius:18px;padding:.8rem;box-shadow:0 10px 30px rgba(40,28,16,.10)}
+.eden-lesson__video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#2a1f14}
+.eden-lesson--vertical{max-width:24rem;width:100%}
+.eden-lesson--vertical .eden-lesson__video{aspect-ratio:9/16}
+.eden-lesson figcaption h3{margin:.8rem 0 .3rem;font-size:1.25rem}
+.eden-lesson figcaption p{margin:.2rem 0 .5rem;line-height:1.5}
+.eden-lesson__read summary{cursor:pointer;font-weight:600;opacity:.8}
+.eden-lesson__read{font-size:.92rem;opacity:.9}
+.eden-lessons--inguide{margin:2rem auto 0;max-width:52rem}
+.eden-lessons--partners{display:flex;justify-content:center;margin:0 0 2rem}
+.eden-lessons__cta{text-align:center;margin-top:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
