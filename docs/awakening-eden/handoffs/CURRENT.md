@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 15 December 2026 · Guide art refresh list + first paid guide plan (Claude Code)
+
+- The live Awakening Regeneration guide (/start-here) still uses the older art: six painted style-A boards (keep), four flat SVG/vector boards (biomass loop, soil sponge, green bridge, orchard relationships), dark-leaf dividers, and the old "six patterns" instead of the approved Seven Living Principles. Soil chapter has no image.
+- The approved GPT paintings (Seven Living Principles, Interbeing Tree, Guide 1 chapter paintings A–I, soil/rain/succession/sunlight/whole-system boards) are not in the repo or Drive yet. Benjy to upload them to Drive › Awakening eden Studio.
+- [Guide art refresh + list for GPT](GUIDE_ART_REFRESH_GPT_LIST_2026-12-15.md): what to keep, what to replace, 4 new style-B dividers and 4 painted boards for GPT, real photos for Benjy.
+- [First paid guide plan · Water First](PAID_GUIDE_PLAN_2026-12-15.md): draft; today's ChatGPT plan was not visible to Claude, so GPT is asked to compare and report differences.
+- Both also uploaded as Google Docs to Drive › Awakening eden Studio. No website change in this entry.
+
 ## 8 December 2026 · Budget invitation in draft PR #59
 
 - Based on PR head 2047014324dbd15b514b8a232c72b7fe34c7be3d, branch claude/adoring-turing-ci16vn.
