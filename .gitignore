@@ -1,4 +1,6 @@
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/agents/
 .wrangler/
 .lighthouseci/
 dist/
@@ -6,3 +8,5 @@ lhci-reports/
 node_modules/
 playwright-report/
 test-results/
+# Client files stay out of this public repository
+docs/awakening-eden/studio/client-work/
