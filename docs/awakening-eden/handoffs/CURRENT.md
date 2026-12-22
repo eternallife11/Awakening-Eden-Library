@@ -1,5 +1,18 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Free guide story refinement · combined candidate
+
+- Work with Benjy #82 merged to main as `2923383f0c24b2db63dc6a4ede4c320f880ff97b` after exact-head preview and public build/browser QA passed. Production dispatch/verification is separate and not yet confirmed.
+- Owner requested a revised founder story at 22:31 and clarified Sofia’s PR and communications background at 22:33. Change only the opening letter's “our journal” to “our journey” and expand the story with both founders' journeys, leaving the gratitude, guide prose, illustrations, prices, other pages and PDF unchanged.
+- Integrate both #82 and #81 without losing tests or handoff; local merge clean. New story and illustration candidate requires exact-head CI, live preview and owner text review before publication. The earlier #81 approval covered its illustration refresh, not the new text.
+
+## 22 December 2026 · Free guide illustration refresh · review candidate
+
+- Production baseline: #80 merged as `7a0b4fd75b026f5ebeeb489bb5485a5f6a08c08a`; build/browser QA, preview and manual production deployment #6 (51171391712) passed. At 21:17 Lisbon all three garden galleries (Work with Benjy, Partners EN and PT) were verified online with six loaded images each, correct labels, original prices/films and no desktop overflow. #80 below is now live, not pending.
+- Branch `eden-oracle/free-guide-board-refresh-dec22` starts from exact #80 main. Current free-guide audit found all four approved botanical dividers, Interbeing Tree, seven living principles and 36-page December 15 PDF present; two expressly retired SVG teaching boards (10 living soil sponge and 12 biomass loop) still display in the guide. Replace only their expanded figures with the original December 21 teaching-collection paintings One Rain, Two Landscapes and Power of Pruning & Biomass, optimized without crop. Keep prose, source footnotes, arithmetic, fire caveat, existing dividers/principles, PDF and remaining figures unchanged.
+- Four source/code files plus this handoff: `Awakening-Regeneration.html`, two WebPs under `assets/guide-one/`, `tests/browser/site.spec.mjs`. Old SVG assets remain for rollback but guide no longer references them. Static patch apply and JS syntax/diff checks passed; full public build, desktop/mobile browser QA and preview review still required. No production publication yet.
+- Next: review both actual images expanded on desktop/mobile; confirm legacy SVG references absent on guide, normal arithmetic and fire guidance preserved; require owner approval before merge and existing manual production publish; verify public guide. Refresh downloadable PDF separately only after web content is approved. Do not include paid teaching boards or reintroduce retired visuals.
+
 ## 22 December 2026 · Market garden concept and real-work gallery · release candidate
 
 - Production baseline confirmed live at 17:40 Lisbon: #79 merged as `3cd8dd7cf30b09eb10471b68f3a8a1ef560e92de`. The approved five opening illustrations, existing films, prices and English Partners were verified in production; full public build and browser desktop/mobile QA passed. The older #73 release and prior draft notes below are historical, not a reason to re-merge them.
