@@ -15,6 +15,37 @@
 .eden-lessons--inguide{margin:2rem auto 0;max-width:52rem}
 .eden-lessons--partners{display:flex;justify-content:center;margin:0 0 2rem}
 .eden-lessons__cta{text-align:center;margin-top:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* Work with Benjy · compact past-projects films above the prices (21 Dec) */
+.eden-pastwork { margin: 0 0 2.4rem; padding: 1.2rem; border-radius: 1.25rem; background: #fffaf0; border: 1px solid #e3d7bb; box-shadow: 0 6px 18px rgb(34 65 45 / .07); }
+.eden-pastwork .eyebrow { margin: 0 0 .3rem; text-align: left; }
+.eden-pastwork__title { margin: 0 0 .4rem; color: #183f31; font: 650 clamp(1.6rem, 3vw, 2.2rem)/1.15 "Cormorant Garamond", Georgia, serif; }
+.eden-pastwork__intro { margin: 0 0 1rem; max-width: 46rem; }
+.eden-pastwork__grid { display: grid; grid-template-columns: minmax(11rem, 15rem) 1fr; gap: 1rem; align-items: start; }
+.eden-pastwork figure { margin: 0; }
+.eden-pastwork__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .7rem; background: #2a1f14; }
+.eden-pastwork__video--tall { aspect-ratio: 9 / 16; }
+.eden-pastwork__feature figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.4; }
+.eden-pastwork__feature figcaption strong { display: block; color: #234533; font: 650 1.15rem/1.2 "Cormorant Garamond", Georgia, serif; }
+.eden-pastwork__lessons { display: grid; gap: .8rem; }
+.eden-pastwork__lesson { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .8rem; align-items: center; }
+.eden-pastwork__lesson figcaption { display: grid; gap: .15rem; font-size: .92rem; line-height: 1.4; }
+.eden-pastwork__lesson strong { color: #234533; font: 650 1.2rem/1.2 "Cormorant Garamond", Georgia, serif; }
+.eden-pastwork__kicker { color: #675936; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.eden-pastwork__read { margin-top: 1rem; border-top: 1px solid #ddd2b9; font-size: .92rem; }
+.eden-pastwork__read summary { padding-top: .7rem; cursor: pointer; font-weight: 650; }
+.eden-pastwork__read h4 { margin: 1rem 0 .3rem; }
+.eden-price-overview__intro { margin: -.4rem 0 1.1rem; max-width: 46rem; font-size: 1.08rem; line-height: 1.55; color: #3c3a2c; }
+@media (max-width: 42rem) {
+  .eden-pastwork { padding: .9rem; }
+  .eden-pastwork__grid { grid-template-columns: 1fr; }
+  .eden-pastwork__feature { max-width: 13rem; margin: 0 auto !important; text-align: center; }
+  .eden-pastwork__lesson { grid-template-columns: 46% 1fr; gap: .65rem; }
+  .eden-pastwork__lesson strong { font-size: 1.05rem; }
+  .eden-pastwork__lesson figcaption > span:last-child { display: none; }
+}
+.eden-pastwork .eyebrow, .eden-pastwork__title { text-align: center; }
+.eden-pastwork__intro { margin-inline: auto; text-align: center; }
 /* Partners: films strip under the hero (22 Dec) */
 .eden-pastwork--partners { max-width: 72rem; margin: 1.5rem auto 2.5rem; }
 .eden-pastwork__lesson--big { grid-template-columns: 1fr; }
