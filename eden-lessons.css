@@ -15,3 +15,17 @@
 .eden-lessons--inguide{margin:2rem auto 0;max-width:52rem}
 .eden-lessons--partners{display:flex;justify-content:center;margin:0 0 2rem}
 .eden-lessons__cta{text-align:center;margin-top:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+/* Partners: films strip under the hero (22 Dec) */
+.eden-pastwork--partners { max-width: 72rem; margin: 1.5rem auto 2.5rem; }
+.eden-pastwork__lesson--big { grid-template-columns: 1fr; }
+.eden-pastwork__lesson--big figcaption > span:last-child { display: block !important; }
+.land-story__label { margin: .3rem 0 0; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: #675936; }
+#see-the-work .eden-pastwork__grid { display: grid; grid-template-columns: minmax(12rem, 17rem) 1fr; gap: 1.2rem; align-items: start; }
+#see-the-work .eden-pastwork__feature { max-width: 17rem; }
+#see-the-work .eden-pastwork__lesson figcaption { display: grid; gap: .15rem; }
+#see-the-work .eden-pastwork__kicker { display: block; }
+@media (max-width: 42rem) {
+  #see-the-work .eden-pastwork__grid { grid-template-columns: 1fr; }
+  #see-the-work .eden-pastwork__feature { max-width: 14rem; margin: 0 auto; text-align: center; }
+}
+#see-the-work { display: block; height: auto; min-height: 0; overflow: visible; }
