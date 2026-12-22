@@ -23,7 +23,7 @@ test('Eden Land Questionnaire gives visitors a clear, protected three-step path'
   await expect(page.locator('script[src^="eden-enquiry.js"]')).toHaveCount(1);
 
   await page.getByRole('link', { name: 'Start the €111 Clarity Session' }).click();
-  await expect(form.locator('select[name="service-interest"]')).toHaveValue('Land + Project Clarity Session — €111');
+  await expect(form.locator('select[name="service-interest"]')).toHaveValue('Online clarity session — €111');
 
   await form.getByLabel('Where is the land?').fill('Coimbra, Portugal');
   await form.getByLabel('What are you caring for?').selectOption({ label: 'Home garden' });
