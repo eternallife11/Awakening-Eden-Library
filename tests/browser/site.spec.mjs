@@ -222,7 +222,21 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   for (const price of ['€111', '€150', '€250–650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
-  await expect(page.locator('.vnext-hero img')).toHaveCount(3);
+  // Preserve all three original hero images, and verify the owner-approved opening gallery.
+  await expect(page.locator('.vnext-hero img:not(#design-inspiration img)')).toHaveCount(3);
+  const gallery = page.locator('#design-inspiration');
+  await expect(gallery).toBeVisible();
+  const galleryImages = gallery.locator('img');
+  await expect(galleryImages).toHaveCount(5);
+  const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-food-forest-concept-v2.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
+  expect(await galleryImages.evaluateAll(images => images.map(img => img.getAttribute('src').split('/').pop()))).toEqual(expectedArt);
+  for (const image of await galleryImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(img => img.decode());
+  }
+  const galleryIsBeforeFilms = await page.evaluate(() => Boolean(document.querySelector('#design-inspiration').compareDocumentPosition(document.querySelector('#from-the-land')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  expect(galleryIsBeforeFilms).toBe(true);
+  await expect(gallery.getByRole('link', { name: /Find your first step/ })).toHaveAttribute('href', '#eden-price-overview-title');
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);
@@ -242,8 +256,15 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
   await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
-  const photos = await page.locator('main figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  const photos = await page.locator('main figure img:not(#design-inspiration img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
+  const openingPhotos = await galleryImages.evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  expect(new Set(openingPhotos).size).toBe(5);
+  // Only the two deliberately repeated teaching visuals may overlap the existing portfolio.
+  expect(openingPhotos.filter(src => photos.includes(src)).sort()).toEqual([
+    'assets/partners/board_we-mimic-the-forest-800.webp',
+    'assets/work-with-benjy/recent/contour-food-forest-concept-v2.webp'
+  ].sort());
   await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
   await expect(page.locator('#workshops')).toContainText('Learn it with your hands in the soil');
   await expect(page.getByRole('link', { name: 'Explore the Living Library' })).toHaveAttribute('href', '/living-library');
@@ -500,7 +521,12 @@ test('partners and Work with Benjy display the forest cross-section and enlarge 
     const price = page.locator(work ? '#focused-roadmap' : '#deeper-support summary');
     await expect(price).toContainText(pt ? '250–650 €' : '€250–650');
     await expect(page.locator('main')).not.toContainText('€450');
-    await expect(page.locator('main img[src*="board_we-mimic"]')).toHaveCount(1);
+    await expect(page.locator('main img[src*="board_we-mimic"]')).toHaveCount(work ? 2 : 1);
+    if (work) {
+      await expect(page.locator('#design-inspiration img[src*="board_we-mimic"]')).toBeVisible();
+      await expect(page.locator('#design-inspiration .gallery-beds img')).toHaveCount(3);
+      await expect(page.locator('#we-mimic-the-forest img')).toBeVisible();
+    }
     if (!work) {
       await expect(page.locator('.quinta-intro #we-mimic-the-forest img')).toBeVisible();
       await expect(page.locator('.quinta-intro #gardens img:visible')).toHaveCount(3);
