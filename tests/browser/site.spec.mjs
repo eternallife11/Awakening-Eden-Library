@@ -256,7 +256,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
   await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
-  const photos = await page.locator('main figure img:not(#design-inspiration img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  const photos = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
   const openingPhotos = await galleryImages.evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(openingPhotos).size).toBe(5);
@@ -587,6 +587,41 @@ test('partner media and QR handouts resolve and each story uses distinct images'
     image.loading = 'eager';
     return image.decode();
   })));
+});
+
+test('new garden gallery preserves prices and separates concepts from real work', async ({ page }) => {
+  const expected = ["assets/partners/garden-syntropic-market-concept-1200.webp","assets/partners/garden-living-sanctuary-concept-1200.webp","assets/work-with-us/gallery/casa-oasis-garden-detail.jpg","assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp","assets/work-with-us/gallery/moinhos-citrus-gardens.jpg","assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp"];
+  for (const path of ['/work-with-benjy', '/partners', '/partners-pt']) {
+    await page.goto(path);
+    const work = path === '/work-with-benjy';
+    const pt = path === '/partners-pt';
+    const gallery = page.locator('#garden-evidence');
+    await expect(gallery).toHaveCount(1);
+    await expect(gallery).toBeVisible();
+    await expect(gallery.locator('.garden-concepts img')).toHaveCount(2);
+    await expect(gallery.locator('.garden-real img')).toHaveCount(4);
+    await expect(gallery.locator('.garden-concepts')).toContainText(pt ? 'Conceito ilustrado' : 'Illustrated concept');
+    await expect(gallery.locator('.garden-real')).toContainText(pt ? 'Projeto real' : 'Real project');
+    const sources = await gallery.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')));
+    expect(sources).toEqual(expected);
+    expect(new Set(sources).size).toBe(6);
+    for (const image of await gallery.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+      expect(await image.getAttribute('alt')).toBeTruthy();
+    }
+    for (const [i, link] of (await gallery.locator('figure a').all()).entries()) {
+      await expect(link).toHaveAttribute('href', expected[i]);
+      await expect(link).toHaveAttribute('target', '_blank');
+    }
+    const order = await page.evaluate(({work}) => ['#services', work ? '#from-the-land' : '#see-the-work', '#garden-evidence'].slice(0,2).every(sel => Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector('#garden-evidence')) & Node.DOCUMENT_POSITION_FOLLOWING)), {work});
+    expect(order).toBe(true);
+    if (work) {
+      const originals = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+      expect(sources.filter(src => originals.includes(src)).sort()).toEqual(expected.slice(2).sort());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });
 
 test('public PDFs remain reachable', async ({ request }) => {
