@@ -220,3 +220,14 @@ footer .footer-mark,
 @media (max-width: 52rem) {
   .eden-vision-portal { grid-template-columns: 1fr; }
 }
+
+/* Painted chapter breaks retain the page's vertical margins. */
+div.botanical-divider:has(> img[src^="assets/dividers/0"]) {
+  width: min(100%, 92vw, 720px) !important;
+  margin-inline: auto;
+}
+div.botanical-divider > img[src^="assets/dividers/0"] {
+  display: block;
+  width: 100%;
+  height: auto;
+}

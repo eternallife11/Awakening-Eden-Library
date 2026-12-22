@@ -1,6 +1,6 @@
 /*
  * Awakening Eden · Educational board component
- * Shared by the Work With Benjy page and the Living Guides.
+ * Shared by the Partners, Work with Benjy and Living Guides pages.
  *
  * Boards carry fine printed labels, so they are never cropped (object-fit:
  * contain) and every board gets a real expand affordance. The central claim
@@ -47,3 +47,12 @@
    column, with its claim restated underneath. */
 .guide-board { width: min(100%, 48rem); margin: clamp(2rem, 5vw, 3.4rem) auto; }
 .guide-board figcaption { margin-top: 1rem; padding-left: 1rem; border-left: 3px solid var(--gold); }
+
+/* Show the whole composition first. The original file is available for finer detail. */
+#we-mimic-the-forest, #gardens { scroll-margin-top: 7rem; }
+.board-lightbox--gallery { background: #fdfaf2; }
+.board-lightbox--gallery img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+.board-lightbox--gallery .board-lightbox__close { position: static; float: right; margin: .45rem .65rem; }
+.board-lightbox__original { display: inline-block; margin: .9rem 1rem; color: #244332; font: 600 1rem/1.25 "Source Sans 3", sans-serif; text-decoration: underline; }
+.board-lightbox__original[hidden] { display: none; }
+html:has(.board-lightbox[open]) { overflow: hidden; }

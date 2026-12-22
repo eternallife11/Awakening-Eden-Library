@@ -1,0 +1,153 @@
+/* Shared journey and films for Partners and Work with Benjy. */
+.land-story {
+  --story-ink: #244332;
+  --story-clay: #884828;
+  --story-rule: #bfc6ab;
+  --story-paper: #fffdf6;
+  width: min(92%, 72rem);
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  color: var(--story-ink);
+  font: 1.125rem/1.5 "Source Sans 3", sans-serif;
+  scroll-margin-top: 7rem;
+}
+
+.quinta > .land-story { width: 100%; }
+
+.land-story :is(h1, h2, h3) {
+  max-width: none;
+  margin: 0 0 .3em;
+  color: var(--story-ink);
+  font: 650 clamp(2rem, 4vw, 3.35rem)/1.04 "Cormorant Garamond", Georgia, serif;
+  text-wrap: balance;
+}
+
+.land-story h3 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+.land-story header { margin-bottom: 1.4rem; }
+.land-story p { margin: .45em 0; }
+
+.land-story .land-story__kicker {
+  color: var(--story-clay);
+  font-size: .83rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.land-story .land-story__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.25vw, 1.8rem);
+}
+
+.land-story .land-story__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.land-story figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--story-rule);
+  border-radius: 1rem;
+  background: var(--story-paper);
+}
+
+.land-story figcaption { padding: .9rem 1.1rem 1rem; }
+.land-story figcaption :last-child { margin-bottom: 0; }
+.land-story .land-story__photos { background: #ece9db; }
+
+.land-story img, .land-story video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.land-story .land-story__photos--pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .3rem;
+  align-items: start;
+}
+
+.land-story .land-story__vision {
+  margin-top: clamp(1rem, 2vw, 1.8rem);
+  padding: 1.1rem 1.25rem;
+  border-inline-start: 4px solid #c3a364;
+  background: #f6efdf;
+}
+
+.land-story .land-story__feature { margin: 1.35rem 0 1.2rem; }
+.land-story .land-story__poster { position: relative; display: block; }
+.land-story .land-story__poster img { aspect-ratio: 2.4; object-fit: cover; object-position: center 44%; }
+
+.land-story .land-story__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: #153a2e;
+  border: 2px solid #fffdf6;
+}
+
+.land-story .land-story__play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-inline-start: .2rem;
+  border-block: .48rem solid transparent;
+  border-inline-start: .75rem solid white;
+}
+
+.land-story .land-story__lessons video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #1d3128;
+}
+
+.land-story .land-story__more { margin-top: 1rem; }
+
+.land-story a:not(.land-story__poster) {
+  color: #215c49;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.land-story :focus-visible { outline: 3px solid var(--story-clay); outline-offset: -3px; }
+.land-story-transcripts { margin: 0; background: #f7f1e4; }
+.land-story-transcripts section { margin-block: 2rem; scroll-margin-top: 1rem; }
+.land-story-transcripts p { max-width: 72ch; }
+
+@media (max-width: 48rem) {
+  .land-story { font-size: 1rem; }
+  .land-story .land-story__grid { grid-template-columns: 1fr; }
+  .land-story .land-story__poster img { aspect-ratio: 4 / 3; }
+  .land-story .land-story__lessons #melides video {
+    aspect-ratio: 9 / 16;
+  }
+}
+
+.land-story .land-story__steps li:nth-child(3) .land-story__photos--pair {
+  grid-template-columns: 9fr 28fr;
+  align-items: stretch;
+}
+
+.land-story .land-story__steps li:nth-child(3) img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.land-story--films > h2 {
+  text-align: center;
+  margin-inline: auto;
+}

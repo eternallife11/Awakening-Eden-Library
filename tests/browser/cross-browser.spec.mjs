@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/start-here', '/living-library', '/work-with-us', '/work-with-benjy', '/partners'];
+const routes = ['/', '/start-here', '/living-library', '/work-with-us', '/work-with-benjy', '/partners', '/partners-pt'];
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
