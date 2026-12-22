@@ -650,11 +650,19 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
   await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
-  for (const board of ['13-living-orchard-relationships-v2', '12-biomass-loop-v2', '10-living-soil-sponge-water-v2', '09-regenerative-engine-v2']) {
+  for (const board of ['13-living-orchard-relationships-v2', '09-regenerative-engine-v2']) {
     for (const variant of ['', '-portrait']) {
       const diagram = await request.get(`/assets/educational-boards/${board}${variant}.svg`);
       expect(diagram.status()).toBe(200);
       expect(diagram.headers()['content-type']).toContain('image/svg+xml');
+    }
+  }
+  for (const board of ['we-mimic-the-forest', 'one-rain-two-landscapes']) {
+    await expect(page.locator('img[src$="board_' + board + '-800.webp"]')).toHaveCount(1);
+    for (const size of [800, 1600]) {
+      const image = await request.get(`/assets/partners/board_${board}-${size}.webp`);
+      expect(image.status()).toBe(200);
+      expect(image.headers()['content-type']).toContain('image/webp');
     }
   }
   // Phones receive the portrait board, so labels stay readable without sideways scrolling.
