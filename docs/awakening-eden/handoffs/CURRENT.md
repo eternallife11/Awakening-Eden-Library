@@ -1,5 +1,12 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Market garden concept and real-work gallery · release candidate
+
+- Production baseline confirmed live at 17:40 Lisbon: #79 merged as `3cd8dd7cf30b09eb10471b68f3a8a1ef560e92de`. The approved five opening illustrations, existing films, prices and English Partners were verified in production; full public build and browser desktop/mobile QA passed. The older #73 release and prior draft notes below are historical, not a reason to re-merge them.
+- Benjy requested two additional market-garden concept paintings and a compact real-garden photo group below the existing videos and prices, retaining all content. First approved painting V2 includes aligned woody biomass log edges and straw; second concept is an intimate rustic garden sanctuary. Both new files are original AI-assisted illustrations, not documentary photos. This candidate pairs the two labelled concepts with four already published photographic portfolio examples; no pricing, existing photography, videos, service copy, metadata or CTA changes.
+- Branch `eden-oracle/garden-vision-proof-dec22`, based on #79. English Work with Benjy gallery sits after the detailed offers before the land enquiry; Partners and Parceiros show the matching gallery after existing proof before outcomes. Same six images with local-language captions; scoped styling; desktop two concept tiles plus four smaller real photos; mobile two-column layout, smallest phone concept single-column.
+- Pending: CI public build, desktop/mobile browser tests and owner preview review on all three pages before production. On approval merge exact reviewed SHA and verify gallery URLs in production. Preserve old page source and other drafts. Rollback by reverting this isolated change. No sitewide redesign or unapproved assets.
+
 ## 22 December 2026 · Approved release and search updates · #73
 
 - Benjy approved publishing the Partners and Work with Benjy changes, superseding the draft hold below. Wait for the full checks on the new head. A previous CI run caught a delayed close event removing the next gallery image. The fix checks whether the viewer has reopened and the test reproduces that event order.
