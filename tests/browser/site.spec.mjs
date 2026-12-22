@@ -226,7 +226,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.vnext-hero img:not(#design-inspiration img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
-  const galleryImages = gallery.locator('img');
+  const galleryImages = gallery.locator('.gallery-feature img, .gallery-beds img');
   await expect(galleryImages).toHaveCount(5);
   const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-food-forest-concept-v2.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
   expect(await galleryImages.evaluateAll(images => images.map(img => img.getAttribute('src').split('/').pop()))).toEqual(expectedArt);
@@ -614,7 +614,18 @@ test('new garden gallery preserves prices and separates concepts from real work'
       await expect(link).toHaveAttribute('href', expected[i]);
       await expect(link).toHaveAttribute('target', '_blank');
     }
-    const order = await page.evaluate(({work}) => ['#services', work ? '#from-the-land' : '#see-the-work', '#garden-evidence'].slice(0,2).every(sel => Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector('#garden-evidence')) & Node.DOCUMENT_POSITION_FOLLOWING)), {work});
+    const order = await page.evaluate(({work}) => {
+      const gallery = document.querySelector('#garden-evidence');
+      const after = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (work) {
+        const opening = document.querySelector('#design-inspiration');
+        return opening.contains(gallery)
+          && after(opening.querySelector('.gallery-beds'), gallery)
+          && after(gallery, opening.querySelector('.gallery-next'))
+          && ['#from-the-land', '#eden-price-overview-title', '#services'].every(sel => after(gallery, document.querySelector(sel)));
+      }
+      return ['#services', '#see-the-work'].every(sel => after(document.querySelector(sel), gallery));
+    }, {work});
     expect(order).toBe(true);
     if (work) {
       const originals = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
