@@ -1,12 +1,19 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Forest and garden gallery · [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73)
+
+- The opening galleries on [Partners](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners#we-mimic-the-forest) and [Parceiros](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt#we-mimic-the-forest) now show the forest cross-section and all three garden previews. These illustrations open in a keyboard-accessible viewer. The original English lettering remains on the forest artwork.
+- [Work with Benjy](https://pr-73-awakening-eden.holisticmission8.workers.dev/work-with-benjy#we-mimic-the-forest) pairs the same board with a short explanation after the contour example. The owners selected €250–650 for a focused design and 90-day plan across both services pages. The card, service text and structured offers agree.
+- Desktop and iPhone-emulated WebKit captures are in `docs/review/partners/v5/`. Local checks covered opening and closing the illustrations, price consistency and overflow at 320, 390, 768, 1024 and 1440 px. Visual lock, zero-cost, public build and all 14 Worker tests passed.
+- Review the new preview and latest GitHub checks before any release. Keep the branch `codex/partners-buyer-referral-dec21` in draft pending explicit approval. Production is unchanged.
+
 ## 22 December 2026 · Partners v4 · Draft #73
 
 - Branch `codex/partners-buyer-referral-dec21` · implementation `32a6275` · prior version `e147d6e`. Production unchanged. Keep the PR in draft for Benjy and Sofia.
 - [English](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners) · [Português](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt) · [Work with Benjy](https://pr-73-awakening-eden.holisticmission8.workers.dev/work-with-benjy#contour-forest). Both languages share referral and language-switch logic, the service cards, illustrated garden ideas, five films, a four-step anonymous family story and hotel enquiries. Existing English audio, boards and transcripts have Portuguese context.
 - The 22 December owner update approves the contour food forest. The existing olive grove and the illustrated proposal appear together on Partners and Work with Benjy. The three raised-bed illustrations are new AI-generated concepts. The unidentified web photographs and unverified orchard candidates remain excluded.
 - Visual lock, zero-cost, Cloudflare build and 14 Worker tests passed. Both layouts were reviewed at 390 and 1440 px and checked at 320, 768 and 1024 px. See `docs/review/partners/v4/`. Four local films played unmuted in iPhone-emulated WebKit. Use the test build without a production origin for the server enquiry test. The preview intentionally prepares an email draft.
-- Next review the final preview and Portuguese copy, test on a physical iPhone and check the Regen Waves URL and black-jumper image when supplied. Work with Benjy retains its existing €450–€650 roadmap while the Partners focused design range is €250–650. Confirm how to describe those scopes before publication.
+- Next review the final preview and Portuguese copy, test on a physical iPhone and check the Regen Waves URL and black-jumper image when supplied. The later gallery update resolves the price difference.
 
 ## 21 December 2026 · Handoff v3 · Partners and Work with Benjy
 

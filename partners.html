@@ -114,6 +114,17 @@
           "price": "111",
           "priceCurrency": "EUR",
           "url": "https://awakeningeden.org/partners#online"
+        },
+        {
+          "@type": "Offer",
+          "name": "Focused design",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 250,
+            "maxPrice": 650,
+            "priceCurrency": "EUR"
+          },
+          "url": "https://awakeningeden.org/partners#deeper-support"
         }
       ]
     },
@@ -134,7 +145,7 @@
 
   <link rel="stylesheet" href="eden-fonts.css?v=2026-11-06.1">
   <link rel="stylesheet" href="eden-v23.css?v=2026-12-04.1">
-  <link rel="stylesheet" href="eden-boards.css?v=23.12">
+  <link rel="stylesheet" href="eden-boards.css?v=23.13">
   <link rel="stylesheet" href="eden-work-v23.css?v=23.20">
   <link rel="stylesheet" href="eden-v33.css?v=33.5">
   <link rel="stylesheet" href="eden-work-vnext.css?v=2026-09-21.1">
@@ -207,7 +218,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="eden-partners.css?v=2026-12-22.5">
+  <link rel="stylesheet" href="eden-partners.css?v=2026-12-22.6">
   <link rel="stylesheet" href="eden-contour.css?v=2026-12-22.1">
 </head>
 <body class="work-page work-vnext partners-page">
@@ -256,14 +267,18 @@
         <figure><img src="assets/work-with-benjy/gallery/cairns-syntropic-research.jpeg" width="1258" height="1409" alt="Rows of young tropical food forest trees" loading="lazy" decoding="async"><figcaption>Tropical food forest · Cairns, Australia</figcaption></figure>
         <figure><img src="assets/work-with-benjy/projects/05-moinhos-garden-establishment.webp" width="1339" height="1009" alt="Garden beds between established citrus trees" loading="lazy" decoding="async"><figcaption>Gardens among citrus · Moinhos</figcaption></figure>
       </div>
-      <details class="ideas" id="gardens">
-        <summary>Explore three illustrated garden ideas</summary>
-        <div class="garden-strip">
-          <figure><a class="enlarge" href="assets/partners/garden-keyhole-1600.webp"><img src="assets/partners/garden-keyhole-800.webp" width="800" height="533" alt="Stone bed with an access path leading into its centre" loading="lazy" srcset="assets/partners/garden-keyhole-800.webp 800w, assets/partners/garden-keyhole-1600.webp 1536w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · A keyhole bed</figcaption></figure>
-          <figure><a class="enlarge" href="assets/partners/garden-round-1600.webp"><img src="assets/partners/garden-round-800.webp" width="800" height="533" alt="Round raised beds with paths between them" loading="lazy" srcset="assets/partners/garden-round-800.webp 800w, assets/partners/garden-round-1600.webp 1536w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · Round beds</figcaption></figure>
-          <figure><a class="enlarge" href="assets/partners/garden-radial-1600.webp"><img src="assets/partners/garden-radial-800.webp" width="800" height="533" alt="Kitchen garden with paths radiating from the centre" loading="lazy" srcset="assets/partners/garden-radial-800.webp 800w, assets/partners/garden-radial-1600.webp 1536w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · Mandala garden</figcaption></figure>
+      <div class="ideas">
+        <figure id="we-mimic-the-forest"><a class="enlarge" href="assets/partners/board_we-mimic-the-forest-1600.webp"><img src="assets/partners/board_we-mimic-the-forest-800.webp" width="800" height="451" alt="Food forest in cross-section, with rain filtering through mulch among the roots of trees and herbs" loading="lazy" srcset="assets/partners/board_we-mimic-the-forest-800.webp 800w, assets/partners/board_we-mimic-the-forest-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · We Mimic the Forest</figcaption></figure>
+        <div id="gardens">
+          <h2>Illustrated garden ideas</h2>
+          <p class="fine">Choose any illustration to see it in detail.</p>
+          <div class="garden-strip">
+            <figure><a class="enlarge" href="assets/partners/garden-keyhole-1600.webp"><img src="assets/partners/garden-keyhole-800.webp" width="800" height="533" alt="Stone bed with an access path leading into its centre" loading="lazy" srcset="assets/partners/garden-keyhole-800.webp 800w, assets/partners/garden-keyhole-1600.webp 1536w" sizes="(max-width: 760px) 30vw, 210px" decoding="async"></a><figcaption>Keyhole bed</figcaption></figure>
+            <figure><a class="enlarge" href="assets/partners/garden-round-1600.webp"><img src="assets/partners/garden-round-800.webp" width="800" height="533" alt="Round raised beds with paths between them" loading="lazy" srcset="assets/partners/garden-round-800.webp 800w, assets/partners/garden-round-1600.webp 1536w" sizes="(max-width: 760px) 30vw, 210px" decoding="async"></a><figcaption>Round beds</figcaption></figure>
+            <figure><a class="enlarge" href="assets/partners/garden-radial-1600.webp"><img src="assets/partners/garden-radial-800.webp" width="800" height="533" alt="Kitchen garden with paths radiating from the centre" loading="lazy" srcset="assets/partners/garden-radial-800.webp 800w, assets/partners/garden-radial-1600.webp 1536w" sizes="(max-width: 760px) 30vw, 210px" decoding="async"></a><figcaption>Mandala garden</figcaption></figure>
+          </div>
         </div>
-      </details>
+      </div>
     </section>
     <section id="services">
       <h2>Two ways to begin</h2>
@@ -292,7 +307,7 @@
       <p class="fine">Both options cover initial planning. Surveys, engineering plans and detailed masterplans are outside this scope.</p>
       <details id="deeper-support">
         <summary>Focused design €250–650 · Masterplans from €1,500</summary>
-        <p>Prices depend on size and scope. For whole properties we work with an architect or engineer where needed. We can help with planting plans, contractors, team training and seasonal care.</p>
+        <p>For one area, such as an orchard or a kitchen garden, you get a design and a plan for the first 90 days. We agree the fee based on size and scope. For whole properties we work with an architect or engineer where needed. We can help with planting plans, contractors, team training and seasonal care.</p>
         <p>Ongoing support usually costs €45–55 per hour for design and planning or €25–35 per hour for land work and coordination. We agree the cost before starting. <a href="/work-with-benjy">Work with Benjy</a></p>
       </details>
       <p class="fine">If your budget is tight, tell us. We can start with one garden bed, a slope or a few trees.</p>
@@ -330,7 +345,10 @@
         <h3>Reading the landscape</h3>
         <div class="pair">
           <figure><a class="enlarge" href="assets/partners/board_one-rain-two-landscapes-1600.webp"><img src="assets/partners/board_one-rain-two-landscapes-800.webp" width="800" height="451" alt="Compare runoff on bare ground with infiltration on a covered hillside" loading="lazy" srcset="assets/partners/board_one-rain-two-landscapes-800.webp 800w, assets/partners/board_one-rain-two-landscapes-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · One Rain, Two Landscapes</figcaption></figure>
-          <figure><a class="enlarge" href="assets/partners/board_we-mimic-the-forest-1600.webp"><img src="assets/partners/board_we-mimic-the-forest-800.webp" width="800" height="451" alt="Layers of trees and plants above roots and covered soil" loading="lazy" srcset="assets/partners/board_we-mimic-the-forest-800.webp 800w, assets/partners/board_we-mimic-the-forest-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 550px" decoding="async"></a><figcaption>Illustration · We Mimic the Forest</figcaption></figure>
+          <div>
+            <p>During a winter shower, which parts of the ground soak up rain? Where does water gather speed and carry soil away? On a land walk, we look for clues in the leaf litter, the roots and the little channels along a track.</p>
+            <a href="#we-mimic-the-forest">See the roots beneath the forest</a>
+          </div>
         </div>
         <div class="contour-study" id="contour-forest">
           <div>
@@ -528,6 +546,7 @@
     </div>
   </footer>
   <script src="eden-v23.js?v=2026-09-23.1" defer></script>
+  <script src="eden-boards.js?v=23.13" defer></script>
   <script src="eden-partners.js?v=2026-12-22.5" defer></script>
 </body>
 </html>

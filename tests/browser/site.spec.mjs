@@ -219,9 +219,9 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   for (const outcome of await journey.locator('.eden-price-overview__outcome').all()) await expect(outcome).toBeVisible();
   await journey.locator('.eden-price-overview__card summary').first().click();
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
-  for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
+  for (const price of ['€111', '€150', '€250–650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', '€450–€650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
   await expect(page.locator('.vnext-hero img')).toHaveCount(3);
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
@@ -409,7 +409,8 @@ test('partnership page exposes the referral pathway and current service ladder',
 
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
   const offers = schema['@graph'].find(entry => entry['@type'] === 'Service').offers;
-  expect(offers).toHaveLength(2);
+  expect(offers).toHaveLength(3);
+  expect(offers[2].priceSpecification).toMatchObject({ minPrice: 250, maxPrice: 650, priceCurrency: 'EUR' });
   for (const [index, id, price] of [[0, 'walk', '150'], [1, 'online', '111']]) {
     expect(offers[index]).toMatchObject({ price, priceCurrency: 'EUR', url: 'https://awakeningeden.org/partners#' + id });
     await expect(page.locator('#' + id + ' h3')).toContainText('€' + price);
@@ -483,9 +484,37 @@ test('partners preserve language, referral and section, with a full teaching por
   await expect(page).toHaveURL(/partners\?ref=Ana\+Silva#agents$/);
   await page.goto('/partners-pt');
   await expect(page.locator('#walk [data-land-contact]')).not.toHaveAttribute('href', /Quem/);
-  await page.locator('#gardens summary').click();
   await expect(page.locator('#gardens img:visible')).toHaveCount(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('partners and Work with Benjy display the forest cross-section and enlarge illustrations', async ({ page }) => {
+  for (const path of ['/partners', '/partners-pt', '/work-with-benjy']) {
+    await page.goto(path);
+    const pt = path === '/partners-pt';
+    const work = path === '/work-with-benjy';
+    const price = page.locator(work ? '#focused-roadmap' : '#deeper-support summary');
+    await expect(price).toContainText(pt ? '250–650 €' : '€250–650');
+    await expect(page.locator('main')).not.toContainText('€450');
+    await expect(page.locator('main img[src*="board_we-mimic"]')).toHaveCount(1);
+    if (!work) {
+      await expect(page.locator('.quinta-intro #we-mimic-the-forest img')).toBeVisible();
+      await expect(page.locator('.quinta-intro #gardens img:visible')).toHaveCount(3);
+    }
+    const dialog = page.getByRole('dialog');
+    const previews = page.locator('#we-mimic-the-forest a.enlarge, #gardens a.enlarge');
+    await expect(previews).toHaveCount(work ? 1 : 4);
+    for (const preview of await previews.all()) {
+      await preview.press('Enter');
+      await expect(dialog).toBeVisible();
+      const full = dialog.locator('img');
+      await expect(full).toHaveAttribute('src', new URL(await preview.getAttribute('href'), page.url()).href);
+      await full.evaluate(image => image.decode());
+      await expect(dialog.getByRole('button', { name: pt ? 'Fechar' : 'Close' })).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(preview).toBeFocused();
+    }
+  }
 });
 
 test('partners and Work with Benjy show the contour site and proposed planting separately', async ({ page }) => {
