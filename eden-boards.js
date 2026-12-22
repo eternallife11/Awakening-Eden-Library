@@ -35,7 +35,10 @@
     close.addEventListener("click", () => dialog.close());
 
     dialog.append(close, original);
-    dialog.addEventListener("close", () => full.remove());
+    dialog.addEventListener("close", () => {
+      // A queued close event may arrive after the next illustration has opened.
+      if (!dialog.open) full.remove();
+    });
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });

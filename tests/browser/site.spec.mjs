@@ -432,7 +432,8 @@ test('partnership page exposes the referral pathway and current service ladder',
     expect(message).toContain(lang === 'pt' ? '111 €' : '€111');
     expect(message).toContain((lang === 'pt' ? '/partners-pt' : '/partners') + '?ref=Maria+Silva');
   }
-  await expect(page.locator('#questions summary')).toHaveCount(6);
+  await expect(page.locator('#questions summary')).toHaveCount(7);
+  await expect(page.locator('#questions a[href="#deeper-support"]')).toHaveText('land management and project coordination');
   const question = page.locator('#questions summary').first();
   await question.press('Enter');
   await expect(page.locator('#questions details[open]')).toHaveCount(1);
@@ -502,6 +503,20 @@ test('partners and Work with Benjy display the forest cross-section and enlarge 
       await expect(page.locator('.quinta-intro #gardens img:visible')).toHaveCount(3);
     }
     const dialog = page.getByRole('dialog');
+    if (!work) {
+      // Reopen before the previous native close event has been delivered.
+      const src = await page.locator('#gardens a.enlarge').evaluateAll(async ([first, second]) => {
+        first.click();
+        const viewer = document.querySelector('dialog.board-lightbox');
+        const closed = new Promise(resolve => viewer.addEventListener('close', resolve, { once: true }));
+        viewer.close();
+        second.click();
+        await closed;
+        return viewer.querySelector('img')?.src;
+      });
+      expect(src).toContain('garden-round-1600.webp');
+      await page.keyboard.press('Escape');
+    }
     const previews = page.locator('#we-mimic-the-forest a.enlarge, #gardens a.enlarge');
     await expect(previews).toHaveCount(work ? 1 : 4);
     for (const preview of await previews.all()) {
