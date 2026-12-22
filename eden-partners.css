@@ -41,15 +41,6 @@
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: clamp(.8rem, 2vw, 1.7rem);
 }
-.quinta .quinta-intro { align-items: center; gap: 4%; }
-.quinta .land-photos {
-  grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  height: clamp(25rem, 41vw, 34rem);
-  gap: .55rem;
-}
-.quinta .land-photos img { height: 100%; min-height: 0; object-fit: cover; }
-.quinta .land-photos img:first-child { grid-row: span 2; }
 .quinta .actions {
   display: flex;
   flex-wrap: wrap;
@@ -97,19 +88,7 @@
   background: var(--paper);
   border: 1px solid var(--rule);
 }
-.quinta .outcome-photos {
-  display: flex;
-  gap: .25rem;
-}
-.quinta .outcome-photos img {
-  flex: 1 1 0;
-  min-width: 0;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 0;
-}
-.quinta .outcome-photos img:only-child { aspect-ratio: 2; }
-.quinta .outcomes figcaption, .quinta #teaching-boards figcaption { padding: .65rem .8rem; }
+.quinta .outcomes figcaption { padding: .65rem .8rem; }
 .quinta #deeper-support { margin-top: 1rem; }
 .quinta .regen-waves { margin-top: 1.5rem; }
 .quinta .pathway { columns: 2; padding-left: 1.3rem; }
@@ -120,12 +99,10 @@
 @media (max-width: 48rem) {
   .partners-page .quinta { font-size: 1rem; line-height: 1.35; }
   .quinta .quinta-intro, .quinta section > .pair, .quinta .outcomes { grid-template-columns: 1fr; gap: .9rem; }
-  .quinta .land-photos { height: 10rem; grid-row: 1; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 100%; gap: .35rem; }
-  .quinta .land-photos img:first-child { grid-row: auto; }
   .quinta .fine { font-size: .92rem; }
   .quinta .actions { gap: .8rem; }
   .quinta .pathway { columns: 1; }
-  .quinta .mobile-contact[data-sticky-visible] {
+  .quinta .mobile-contact[data-sticky-visible]:not([hidden]) {
     display: inline-flex;
     position: fixed;
     z-index: 12;
@@ -135,4 +112,148 @@
   }
   .partners-page .site-footer { padding-bottom: 5rem; }
   .quinta :is(a,button,summary) { scroll-margin-block: 7rem 5rem; }
+}
+
+/* A language choice in the first screen, independent of the mobile menu. */
+.quinta .partners-bar, .quinta .languages { display: flex; align-items: center; }
+.quinta .partners-bar { justify-content: space-between; gap: .5rem; padding-top: 1.35rem; }
+.quinta .eyebrow { font: 700 .83rem/1.35 "Source Sans 3",sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.quinta .languages { border: 1px solid var(--rule); border-radius: 2rem; padding: 2px; }
+.quinta .languages a {
+  display: grid;
+  place-items: center;
+  padding-inline: .95rem;
+  min-height: 42px;
+  font-size: .96rem;
+  text-decoration: none;
+  border-radius: 2rem;
+}
+.quinta .languages a:hover { background: #e2efed; }
+.quinta .languages a[aria-current] { background: var(--ink); color: white; }
+.quinta :is([id], summary) { scroll-margin-block: 7rem 5rem; }
+.quinta :is(figure,article,.pair > *, .quinta-intro > *) { min-width: 0; }
+.quinta :is(.fine, figcaption) { color: #415d49; }
+.quinta > :not(.land-story) figure figcaption { padding-top: .45rem; font-size: .96rem; }
+.quinta .quinta-intro {
+  row-gap: 1.1rem;
+  column-gap: 4%;
+  padding-block: 1.35rem 1rem;
+  grid-template-columns: .96fr 1.04fr;
+}
+.quinta .intro-title { align-self: end; }
+.quinta .intro-title h1 { margin: 0 0 .25em; font-weight: 650; }
+.quinta .lead { font: 600 clamp(1.5rem,2.2vw,1.95rem)/1.14 "Cormorant Garamond",Georgia,serif; margin: 0; color: #4c6949; }
+.quinta .intro-copy > p:first-child { margin-top: 0; }
+.quinta .land-photos {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: repeat(2, minmax(0,1fr));
+  gap: .75rem;
+}
+.quinta .land-photos figure { display: flex; flex-direction: column; }
+.quinta .land-photos figure:first-child { grid-row: span 2; }
+.quinta .land-photos img { flex: 1 1 auto; height: 0; min-height: 0; object-fit: cover; }
+.quinta .land-photos figure:first-child img { object-position: 50% 44%; }
+.quinta .land-photos figure:nth-child(2) img { object-position: 50% 82%; }
+.quinta .garden-strip, .quinta .ideas { grid-column: 1/-1; }
+.quinta .garden-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.quinta .garden-strip img { height: clamp(8rem,12vw,11rem); object-fit: cover; }
+.quinta .ideas { border-top: 1px solid var(--rule); border-bottom: none; }
+.quinta .ideas img { height: auto; }
+.quinta .enlarge { display: block; cursor: zoom-in; }
+.quinta .enlarge:hover img { outline: 2px solid #a48956; outline-offset: 2px; }
+
+/* Preserve both complete images at the top of the offers. */
+.quinta .offer-head { display: flex; align-items: center; width: 100%; gap: clamp(.8rem,1.5vw,1.4rem); margin-bottom: .5rem; }
+.quinta .offer-head h3 { font-size: clamp(1.6rem,2.25vw,2.05rem); margin-bottom: .2em; }
+.quinta .offer-head span { display: block; font: 600 1.08em/1.15 "Source Sans 3", sans-serif; margin-bottom: .12em; }
+.quinta .offer-head strong { font-size: .96rem; font-weight: 600; line-height: 1.3; display: block; }
+.quinta .offer-head img { object-fit: contain; height: 9rem; border-radius: .55rem; }
+.quinta #walk img { width: 6.75rem; max-width: 36%; }
+.quinta #online .enlarge { flex: 0 0 45%; }
+.quinta .offers p { margin: .5rem 0 1.1rem; }
+.quinta #deeper-support { border-top: 1px solid var(--rule); }
+
+/* Films and field notes */
+.quinta .field-films {
+  display: grid;
+  grid-template-columns: .95fr 2fr;
+  align-items: start;
+  gap: 1.8rem;
+}
+.quinta #melides { grid-row: span 2; }
+.quinta #melides video { max-height: 34rem; background: #223d31; }
+.quinta .field-films figure:not(#melides) { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; }
+.quinta #see-the-work figcaption h3 { font-size: clamp(1.5rem,2vw,1.85rem); margin: .16em 0; }
+.quinta #see-the-work figcaption p { margin: .45em 0; font-size: 1.05rem; }
+.quinta #see-the-work video { background: #203f32; }
+.quinta #teaching-boards, .quinta #from-the-land-title, .quinta .regen-waves { margin-top: 2.35rem; }
+.quinta .rows, .quinta .partners-list { margin-top: 1.75rem; }
+.quinta .rows img, .quinta .more-films img { aspect-ratio: 16/9; object-fit: cover; }
+.quinta .more-films { margin-bottom: 1.3rem; }
+.quinta .film-poster { display: block; position: relative; }
+.quinta .film-poster::before {
+  content: "";
+  position: absolute;
+  width: 4rem;
+  height: 4rem;
+  inset: 0;
+  margin: auto;
+  background: #163928ea;
+  border-radius: 50%;
+}
+.quinta .film-poster::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-35%,-50%);
+  border-block: .75rem solid transparent;
+  border-left: 1.15rem solid white;
+}
+.quinta .land-story__photos img { width: 100%; height: clamp(12rem, 23vw, 19rem); object-fit: cover; }
+.quinta .land-story__photos .enlarge img { object-fit: contain; }
+.quinta .land-story__steps :is(li,figure) { height: 100%; }
+.quinta .regen-waves .pair { grid-template-columns: 1.6fr 1fr; gap: .8rem; }
+.quinta .regen-waves img { height: clamp(14rem,34vw,26rem); object-fit: cover; }
+.quinta .outcomes img { aspect-ratio: 1.8; object-fit: cover; border-radius: 0; }
+.quinta #outcomes h2 { font-size: clamp(1.95rem,3.5vw,3rem); }
+.quinta #questions summary { font-size: 1.2rem; }
+.quinta #questions p, .quinta #agents > p { max-width: 72ch; }
+.quinta #agents article { display: flex; flex-direction: column; align-items: start; }
+.quinta #agents button { margin-top: auto; }
+.quinta [data-share-url] { display: block; margin-block: .6rem; }
+.quinta .hospitality { align-items: center; }
+.quinta .hospitality img { aspect-ratio: 1.3; object-fit: cover; }
+.quinta .partners-list article { padding: 1.25rem 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
+.quinta .partners-list h3 { font-size: 1.7rem; }
+@media(max-width: 62rem) {
+  .quinta .field-films figure:not(#melides) { display: block; }
+  .quinta .field-films { grid-template-columns: .8fr 1fr; }
+  .quinta .offer-head { flex-wrap: wrap; }
+  .quinta #online .enlarge { flex-basis: 100%; }
+}
+@media(max-width: 48rem) {
+  .quinta .partners-bar { padding-top: .8rem; }
+  .quinta .partners-bar .eyebrow { font-size: .72rem; letter-spacing: .08em; }
+  .quinta .languages a { padding-inline: .68rem; font-size: .9rem; }
+  .quinta .quinta-intro { grid-template-columns: 1fr; gap: .9rem; padding-top: 1rem; }
+  .quinta .land-photos { grid-column: 1; grid-row: auto; height: clamp(16rem,76vw,25rem); gap: .5rem; }
+  .quinta .land-photos figcaption, .quinta .garden-strip figcaption { font-size: .83rem; line-height: 1.23; }
+  .quinta .garden-strip { gap: .55rem; }
+  .quinta .garden-strip img { height: clamp(5.5rem,22vw,9rem); }
+  .quinta .ideas .garden-strip, .quinta .field-films { grid-template-columns: 1fr; }
+  .quinta .ideas img { height: auto; }
+  .quinta .offer-head { flex-wrap: nowrap; }
+  .quinta #online .enlarge { flex-basis: 42%; }
+  .quinta #melides { width: min(100%,19rem); margin: 0 auto; }
+  .quinta .field-films { gap: 1.8rem; }
+  .quinta #teaching-boards .pair, .quinta .hospitality { grid-template-columns: 1fr; }
+  .quinta .land-story__photos img { height: clamp(10rem,51vw,18rem); }
+  .quinta .regen-waves img { height: 12rem; }
+  .quinta #questions summary { font-size: 1.06rem; }
+}
+@media(max-width: 23rem) {
+  .quinta .offer-head { flex-wrap: wrap; }
+  .quinta #online .enlarge { flex-basis: 100%; }
 }

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/work-with-benjy', '/sofia', '/start-here', '/living-library', '/journey', '/about', '/partners', '/village-homes', '/village-vision', '/village-research', '/regenerate-together', '/events'];
+const routes = ['/', '/work-with-benjy', '/sofia', '/start-here', '/living-library', '/journey', '/about', '/partners', '/partners-pt', '/village-homes', '/village-vision', '/village-research', '/regenerate-together', '/events'];
 test('search entry pages have distinct metadata, canonical URLs and valid structured data', async ({ request }) => {
   const titles = new Set();
   for (const route of routes) {

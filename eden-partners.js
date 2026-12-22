@@ -8,12 +8,25 @@
       link.searchParams.set('ref', agent);
       label.textContent = link.href;
     }
+    const source = document.documentElement.lang === 'pt-PT' ? 'Quem recomendou?' : 'Who referred you?';
+    for (const contact of document.querySelectorAll('[data-land-contact]')) {
+      const url = new URL(contact.href);
+      url.searchParams.set('text', url.searchParams.get('text') + '\n' + source + ' ' + agent);
+      contact.href = url.href;
+    }
   }
-  for (const contact of document.querySelectorAll('[data-land-contact]')) {
-    const url = new URL(contact.href);
-    url.searchParams.set('text', url.searchParams.get('text') + '\nWho referred you? ' + agent);
-    contact.href = url.href;
+
+  // Keep links shareable, including when the reader follows an in-page link.
+  function updateLanguageLinks() {
+    for (const language of document.querySelectorAll('.languages a')) {
+      const url = new URL(language.href);
+      if (agent) url.searchParams.set('ref', agent);
+      url.hash = location.hash;
+      language.href = url.href;
+    }
   }
+  updateLanguageLinks();
+  window.addEventListener('hashchange', updateLanguageLinks);
 
   const hero = document.querySelector('.quinta-intro');
   const stickyContact = document.querySelector('.mobile-contact');
@@ -22,6 +35,15 @@
       stickyContact.toggleAttribute('data-sticky-visible', entry.boundingClientRect.bottom <= 0);
     });
     positionObserver.observe(hero);
+
+    // Leave the detailed contour illustration clear of the floating contact.
+    const proposal = document.querySelector('#contour-forest a img');
+    if (proposal) {
+      const artObserver = new IntersectionObserver(([entry]) => {
+        stickyContact.hidden = entry.isIntersecting;
+      });
+      artObserver.observe(proposal);
+    }
   }
 
   const status = document.querySelector('#agents [role="status"]');

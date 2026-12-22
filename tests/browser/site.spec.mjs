@@ -398,7 +398,7 @@ test('Work with Benjy exposes implementation guidance at its direct anchor', asy
 
 test('partnership page exposes the referral pathway and current service ladder', async ({ page }) => {
   await page.goto('/partners?ref=Maria%20Silva');
-  await expect(page.locator('h1')).toContainText('Just bought a quinta?');
+  await expect(page.locator('h1')).toHaveText('What could your land become?');
   await expect(page.locator('.quinta-intro')).toContainText('15–30 minute');
   await expect(page.locator('#walk')).toContainText('hour’s drive');
   await expect(page.locator('#online')).toContainText('Introductory winter price');
@@ -412,13 +412,13 @@ test('partnership page exposes the referral pathway and current service ladder',
   expect(offers).toHaveLength(2);
   for (const [index, id, price] of [[0, 'walk', '150'], [1, 'online', '111']]) {
     expect(offers[index]).toMatchObject({ price, priceCurrency: 'EUR', url: 'https://awakeningeden.org/partners#' + id });
-    await expect(page.locator('#' + id + ' h2')).toContainText('€' + price);
-    await expect(page.locator('#' + id + ' a')).toContainText('€' + price);
+    await expect(page.locator('#' + id + ' h3')).toContainText('€' + price);
+    await expect(page.locator('#' + id + ' a[data-land-contact]')).toContainText('€' + price);
   }
   const contact = new URL(await page.locator('.quinta-intro [data-land-contact]').getAttribute('href'));
   expect(contact.pathname).toBe('/351920067347');
   expect(contact.searchParams.get('text')).toContain('Who referred you? Maria Silva');
-  await page.getByRole('link', { name: /Refer a landowner/ }).click();
+  await page.getByRole('link', { name: /Refer a client/ }).click();
   await expect(page).toHaveURL(/#agents$/);
   await expect(page.locator('#agents li')).toHaveCount(4);
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
@@ -427,9 +427,9 @@ test('partnership page exposes the referral pathway and current service ladder',
   for (const lang of ['en', 'pt']) {
     await page.locator('[data-copy="message-' + lang + '"]').click();
     const message = await page.evaluate(() => window.copied);
-    expect(message).toContain('€150');
-    expect(message).toContain('€111');
-    expect(message).toContain('/partners?ref=Maria+Silva');
+    expect(message).toContain(lang === 'pt' ? '150 €' : '€150');
+    expect(message).toContain(lang === 'pt' ? '111 €' : '€111');
+    expect(message).toContain((lang === 'pt' ? '/partners-pt' : '/partners') + '?ref=Maria+Silva');
   }
   await expect(page.locator('#questions summary')).toHaveCount(6);
   const question = page.locator('#questions summary').first();
@@ -437,11 +437,11 @@ test('partnership page exposes the referral pathway and current service ladder',
   await expect(page.locator('#questions details[open]')).toHaveCount(1);
   await question.press('Enter');
   await expect(page.locator('#questions details[open]')).toHaveCount(0);
-  const films = page.locator('#from-the-land');
-  await expect(films.locator('figure')).toHaveCount(5);
-  await expect(films.locator('video[preload="none"][muted][playsinline][poster]')).toHaveCount(4);
-  expect(await films.locator('.land-story__lessons figure').evaluateAll(cards => cards.map(card => card.id)))
-    .toEqual(['melides', 'lesson-mini-swales', 'lesson-mulch', 'lesson-living-soil']);
+  const films = page.locator('#see-the-work');
+  await expect(films.locator('.field-films figure, .more-films figure')).toHaveCount(5);
+  await expect(films.locator('video[preload="none"]:not([muted])[playsinline][poster]')).toHaveCount(4);
+  expect(await films.locator('figure:has(video)').evaluateAll(cards => cards.map(card => card.id)))
+    .toEqual(['melides', 'lesson-mulch', 'lesson-mini-swales', 'lesson-living-soil']);
   await expect(films.locator('details')).toHaveCount(0);
   await expect(page.locator('#family-quinta .land-story__steps > li')).toHaveCount(4);
   await expect(page.locator('#family-quinta')).toContainText('water still races along the compacted machine tracks');
@@ -456,13 +456,49 @@ test('partnership page exposes the referral pathway and current service ladder',
   }
   await expect(page.locator('footer')).toHaveCount(1);
   await expect(page.locator('.botanical-divider img')).toHaveAttribute('srcset', /02-benji.*720w, .*02-benji.*1440w/);
-  await expect(page.locator('#family-quinta h2')).toHaveText('A Family Quinta, Coming Back to Life');
+  await expect(page.locator('#family-quinta h2')).toHaveText('A Family Quinta, Brought Back to Life');
   await expect(page.locator('main')).not.toContainText(/Adam|Sandra|Luísa/);
-  await expect(page.locator('main img[src*="concept-v2"]')).toHaveCount(0);
+  await expect(page.locator('main img[src*="luisa-sim"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/work-with-benjy');
   await expect(page.locator('.eden-price-overview__price').nth(0)).toHaveText('€111');
   await expect(page.locator('.eden-price-overview__price').nth(1)).toHaveText('€150');
+});
+
+test('partners preserve language, referral and section, with a full teaching portrait', async ({ page }) => {
+  await page.goto('/partners?ref=Ana%20Silva#agents');
+  await page.locator('.languages [lang="pt-PT"]').click();
+  await expect(page).toHaveURL(/partners-pt\?ref=Ana\+Silva#agents$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT');
+  await expect(page.locator('h1')).toHaveText('O que pode nascer no seu terreno?');
+  await expect(page.locator('.languages [aria-current]')).toHaveText('Português');
+  await expect(page.locator('#walk img')).toHaveCSS('object-fit', 'contain');
+  await expect(page.locator('#online img')).toHaveCSS('object-fit', 'contain');
+  const message = new URL(await page.locator('#walk [data-land-contact]').getAttribute('href')).searchParams.get('text');
+  expect(message).toContain('150 €');
+  expect(message).toContain('Quem recomendou? Ana Silva');
+  await expect(page.locator('#message-pt')).toContainText('/partners-pt?ref=Ana+Silva');
+  await expect(page.locator('#collaborate')).toContainText('agosto');
+  await page.locator('.languages [lang="en"]').click();
+  await expect(page).toHaveURL(/partners\?ref=Ana\+Silva#agents$/);
+  await page.goto('/partners-pt');
+  await expect(page.locator('#walk [data-land-contact]')).not.toHaveAttribute('href', /Quem/);
+  await page.locator('#gardens summary').click();
+  await expect(page.locator('#gardens img:visible')).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('partners and Work with Benjy show the contour site and proposed planting separately', async ({ page }) => {
+  for (const path of ['/partners', '/partners-pt', '/work-with-benjy']) {
+    await page.goto(path);
+    const study = page.locator('#contour-forest');
+    await expect(study.locator('img')).toHaveCount(2);
+    await expect(study.locator('figcaption').first()).toHaveText(/Site photograph|Fotografia/);
+    await expect(study.locator('figcaption').last()).toHaveText(/Illustration|Ilustração/);
+    await expect(study.locator('a img')).toHaveAttribute('src', /contour-food-forest-concept-v2/);
+    await study.locator('a img').scrollIntoViewIfNeeded();
+    await study.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  }
 });
 
 test('partner media and QR handouts resolve and each story uses distinct images', async ({ page, request }) => {
@@ -472,10 +508,8 @@ test('partner media and QR handouts resolve and each story uses distinct images'
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toMatch(/application\/pdf|image\/jpeg/);
   }
-  for (const section of await page.locator('main > section').all()) {
-    const sources = await section.locator('img').evaluateAll(images => images.map(image => image.src));
-    expect(new Set(sources).size).toBe(sources.length);
-  }
+  const sources = await page.locator('main img').evaluateAll(images => images.map(image => image.src));
+  expect(new Set(sources).size).toBe(sources.length);
   await page.evaluate(() => Promise.all([...document.images].map(image => {
     image.loading = 'eager';
     return image.decode();
