@@ -1,5 +1,11 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Approved release and search updates · #73
+
+- Benjy approved publishing the Partners and Work with Benjy changes, superseding the draft hold below. Wait for the full checks on the new head. A previous CI run caught a delayed close event removing the next gallery image. The fix checks whether the viewer has reopened and the test reproduces that event order.
+- Partners and Parceiros include localized consulting and project coordination copy, bilingual page metadata and structured data for the audiences and two service channels. Work with Benjy links to Partners with a descriptive label. Use the existing production workflow after merge and check all three URLs, sitemap and contact links.
+- Search Console reported no sitemap errors or warnings at last inspection. Google Business Profile is a separate owner connection and needs verification before any profile edits.
+
 ## 22 December 2026 · Forest and garden gallery · [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73)
 
 - The opening galleries on [Partners](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners#we-mimic-the-forest) and [Parceiros](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt#we-mimic-the-forest) now show the forest cross-section and all three garden previews. These illustrations open in a keyboard-accessible viewer. The original English lettering remains on the forest artwork.

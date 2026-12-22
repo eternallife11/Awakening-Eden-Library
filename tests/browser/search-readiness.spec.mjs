@@ -68,3 +68,23 @@ test('homepage fonts and their redistribution licences are local public assets',
     expect(await response.text()).toContain('SIL OPEN FONT LICENSE');
   }
 });
+
+test('both Partners pages identify their language, services and local or online routes', async ({ request }) => {
+  const origin = 'https://awakeningeden.org';
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const route of ['/partners', '/partners-pt']) {
+    const html = await (await request.get(route)).text();
+    expect(sitemap).toContain(`<loc>${origin}${route}</loc>`);
+    for (const [lang, path] of [['en', '/partners'], ['pt-PT', '/partners-pt'], ['x-default', '/partners']]) {
+      expect(html).toContain(`rel="alternate" hreflang="${lang}" href="${origin}${path}"`);
+    }
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const service = graph.find(item => item['@type'] === 'Service');
+    expect(service.url).toBe(origin + route);
+    expect(service.availableChannel.map(item => item.serviceUrl)).toEqual(['walk', 'online'].map(id => origin + route + '#' + id));
+    for (const offer of service.offers) {
+      expect(offer.url.split('#')[0]).toBe(origin + route);
+      expect(html).toContain(`id="${new URL(offer.url).hash.slice(1)}"`);
+    }
+  }
+});
