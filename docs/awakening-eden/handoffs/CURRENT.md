@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Partners v4 · Draft #73
+
+- Branch `codex/partners-buyer-referral-dec21` · implementation `32a6275` · prior version `e147d6e`. Production unchanged. Keep the PR in draft for Benjy and Sofia.
+- [English](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners) · [Português](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt) · [Work with Benjy](https://pr-73-awakening-eden.holisticmission8.workers.dev/work-with-benjy#contour-forest). Both languages share referral and language-switch logic, the service cards, illustrated garden ideas, five films, a four-step anonymous family story and hotel enquiries. Existing English audio, boards and transcripts have Portuguese context.
+- The 22 December owner update approves the contour food forest. The existing olive grove and the illustrated proposal appear together on Partners and Work with Benjy. The three raised-bed illustrations are new AI-generated concepts. The unidentified web photographs and unverified orchard candidates remain excluded.
+- Visual lock, zero-cost, Cloudflare build and 14 Worker tests passed. Both layouts were reviewed at 390 and 1440 px and checked at 320, 768 and 1024 px. See `docs/review/partners/v4/`. Four local films played unmuted in iPhone-emulated WebKit. Use the test build without a production origin for the server enquiry test. The preview intentionally prepares an email draft.
+- Next review the final preview and Portuguese copy, test on a physical iPhone and check the Regen Waves URL and black-jumper image when supplied. Work with Benjy retains its existing €450–€650 roadmap while the Partners focused design range is €250–650. Confirm how to describe those scopes before publication.
+
 ## 21 December 2026 · Handoff v3 · Partners and Work with Benjy
 
 - [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73), branch `codex/partners-buyer-referral-dec21`. Shows the anonymous four-step family quinta journey in the main scroll, followed by the vision text, then the gallery, outcomes, films and teaching boards. The reader can see every step and all five films without opening any accordions. The four lesson transcripts are linked beside their films.
