@@ -485,6 +485,9 @@ test('partners preserve language, referral and section, with a full teaching por
   await expect(page).toHaveURL(/partners\?ref=Ana\+Silva#agents$/);
   await page.goto('/partners-pt');
   await expect(page.locator('#walk [data-land-contact]')).not.toHaveAttribute('href', /Quem/);
+  for (const label of await page.locator('.languages a').all()) {
+    await expect(label).toHaveCSS('white-space', 'nowrap');
+  }
   await expect(page.locator('#gardens img:visible')).toHaveCount(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

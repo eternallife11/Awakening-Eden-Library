@@ -118,7 +118,7 @@
 .quinta .partners-bar, .quinta .languages { display: flex; align-items: center; }
 .quinta .partners-bar { justify-content: space-between; gap: .5rem; padding-top: 1.35rem; }
 .quinta .eyebrow { font: 700 .83rem/1.35 "Source Sans 3",sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.quinta .languages { border: 1px solid var(--rule); border-radius: 2rem; padding: 2px; }
+.quinta .languages { flex: none; white-space: nowrap; border: 1px solid var(--rule); border-radius: 2rem; padding: 2px; }
 .quinta .languages a {
   display: grid;
   place-items: center;
@@ -265,6 +265,7 @@
   .quinta #questions summary { font-size: 1.06rem; }
 }
 @media(max-width: 23rem) {
+  .quinta .partners-bar { flex-direction: column; align-items: flex-start; }
   .quinta .offer-head { flex-wrap: wrap; }
   .quinta #online .enlarge { flex-basis: 100%; }
 }
