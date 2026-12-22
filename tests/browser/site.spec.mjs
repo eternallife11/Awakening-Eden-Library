@@ -207,8 +207,19 @@ test('homepage exposes the final opening journey and approved visual choices', a
 test('Work with Benjy makes the practical offer and evidence clear', async ({ page }) => {
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Regenerating Portugal' })).toBeVisible();
   await expect(page.locator('.vnext-hero')).toContainText('We follow the water');
+  await expect(page.locator('.hero-positioning')).toContainText('From overwhelm to a clear plan. From a plan to a thriving landscape.');
+  const firstSteps = page.locator('#get-clarity');
+  await expect(firstSteps).toBeVisible();
+  await expect(firstSteps.getByRole('heading', {name:'Get clarity & guidance'})).toBeVisible();
+  await expect(firstSteps.getByRole('link',{name:/€150 · Land walk/})).toHaveAttribute('href','#begin-on-the-land');
+  await expect(firstSteps.getByRole('link',{name:/€111 · Online session/})).toHaveAttribute('href','#online-consulting');
+  await expect(firstSteps.getByRole('link',{name:'WhatsApp Benjy'})).toHaveAttribute('href',/^https:\/\/wa\.me\/351920067347/);
+  await expect(firstSteps.getByRole('link',{name:/Land intake form/})).toHaveAttribute('href','#land-vision');
+  expect(await firstSteps.locator('a').count()).toBe(4);
+  expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('get-clarity');
+  expect(await page.evaluate(() => document.querySelector('#get-clarity').getBoundingClientRect().top < document.querySelector('#design-inspiration').getBoundingClientRect().top)).toBe(true);
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
@@ -226,7 +237,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.vnext-hero img:not(#design-inspiration img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
-  const galleryImages = gallery.locator('img');
+  const galleryImages = gallery.locator('.gallery-feature img, .gallery-beds img');
   await expect(galleryImages).toHaveCount(5);
   const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-food-forest-concept-v2.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
   expect(await galleryImages.evaluateAll(images => images.map(img => img.getAttribute('src').split('/').pop()))).toEqual(expectedArt);
@@ -301,7 +312,7 @@ test('Old collaboration route leads to one clear service page', async ({ page })
   const response = await page.goto('/work-with-us', { waitUntil: 'domcontentloaded' });
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/work-with-benjy\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Regenerating Portugal' })).toBeVisible();
   await page.goto('/village-homes', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toContainText('future village');
 });
@@ -614,7 +625,18 @@ test('new garden gallery preserves prices and separates concepts from real work'
       await expect(link).toHaveAttribute('href', expected[i]);
       await expect(link).toHaveAttribute('target', '_blank');
     }
-    const order = await page.evaluate(({work}) => ['#services', work ? '#from-the-land' : '#see-the-work', '#garden-evidence'].slice(0,2).every(sel => Boolean(document.querySelector(sel).compareDocumentPosition(document.querySelector('#garden-evidence')) & Node.DOCUMENT_POSITION_FOLLOWING)), {work});
+    const order = await page.evaluate(({work}) => {
+      const gallery = document.querySelector('#garden-evidence');
+      const after = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (work) {
+        const opening = document.querySelector('#design-inspiration');
+        return opening.contains(gallery)
+          && after(opening.querySelector('.gallery-beds'), gallery)
+          && after(gallery, opening.querySelector('.gallery-next'))
+          && ['#from-the-land', '#eden-price-overview-title', '#services'].every(sel => after(gallery, document.querySelector(sel)));
+      }
+      return ['#services', '#see-the-work'].every(sel => after(document.querySelector(sel), gallery));
+    }, {work});
     expect(order).toBe(true);
     if (work) {
       const originals = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
@@ -709,6 +731,12 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.land-invite').getByRole('link', { name: /Work with Benjy/ })).toHaveAttribute('href', '/work-with-benjy');
   await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#contents');
   await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
+  await expect(page.locator('.opening-letter')).toContainText('It is our journey and our offering');
+  await expect(page.locator('.opening-letter').getByRole('heading', {name:'Our story: From hustle and separation to interbeing'})).toBeVisible();
+  await expect(page.locator('.opening-letter')).toContainText('PR and communications');
+  await expect(page.locator('.opening-letter')).toContainText('industrial mechanic');
+  await expect(page.locator('.opening-letter')).toContainText('Ulysses butterflies');
+  await expect(page.locator('.opening-letter').getByRole('heading', {name:'With gratitude: the roots beneath this guide'})).toBeVisible();
   await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
   for (const board of ['13-living-orchard-relationships-v2', '09-regenerative-engine-v2']) {

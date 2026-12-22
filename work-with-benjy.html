@@ -213,6 +213,22 @@
   <link rel="stylesheet" href="eden-contour.css?v=2026-12-22.1">
 
   <style>
+
+    .work-vnext .hero-positioning { font:650 clamp(1.4rem,2.5vw,2.1rem)/1.18 "Cormorant Garamond",Georgia,serif; color:#244332; margin: .5rem 0 1rem; }
+    .hero-first-steps { margin:clamp(1.15rem,2vw,1.65rem) 0 0; color:#244332; }
+    .hero-first-steps h2 { font:650 clamp(1.35rem,2.2vw,1.75rem)/1.2 "Cormorant Garamond",Georgia,serif; margin:0 0 .65rem; }
+    .hero-first-steps__offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+    .hero-first-steps__offer { display:flex; flex-direction:column; gap:.3rem; padding:.75rem .85rem; border:1px solid #b0bb9f; border-radius:.75rem; color:#244332; background:rgba(255,255,255,.47); text-decoration:none; line-height:1.3; min-width:0; }
+    .hero-first-steps__offer strong { font-size:clamp(1rem,1.6vw,1.12rem); color:#244332; }
+    .hero-first-steps__offer span { font-size:.91rem; }
+    .hero-first-steps__offer:hover { border-color:#244332; background:#fbf8ee; }
+    .hero-first-steps__links { margin-top:.65rem; display:flex; gap:.55rem; flex-wrap:wrap; align-items:stretch; }
+    .hero-first-steps__links .button { white-space:normal; text-align:center; min-width:0; line-height:1.25; }
+    .hero-first-steps a:focus-visible { outline:3px solid #92482e; outline-offset:3px; }
+    @media (max-width:31rem) {
+      .hero-first-steps__offers { grid-template-columns:minmax(0,1fr); }
+      .hero-first-steps__links .button { width:100%; }
+    }
     .work-vnext .early-design-gallery { margin: 0 0 clamp(1.5rem,4vw,3rem); color:#244332; }
     .early-design-gallery .gallery-intro { max-width: 62ch; margin:0 0 1.1rem; }
     .early-design-gallery .gallery-feature { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr); gap:clamp(.65rem,2vw,1.3rem); align-items:center; }
@@ -232,7 +248,7 @@
     }
   </style>
   <style>
-    .eden-garden-evidence { color:#244332; }
+    .eden-garden-evidence { color:#244332; margin-top:clamp(1.3rem,3vw,2rem); }
     .eden-garden-evidence .garden-evidence-intro { max-width:64ch; margin:0 0 1.15rem; }
     .eden-garden-evidence .garden-evidence-label { margin:1.05rem 0 .55rem; font:650 clamp(1.25rem,2vw,1.7rem)/1.2 "Cormorant Garamond",Georgia,serif; color:#244332; }
     .eden-garden-evidence .garden-concepts,.eden-garden-evidence .garden-real { display:grid; gap:clamp(.6rem,1.5vw,1.05rem); align-items:start; }
@@ -275,9 +291,27 @@
       <div class="container vnext-hero__grid">
         <div class="vnext-hero__copy reveal">
           <p class="eyebrow">Work with Benjy · Regenerative Eden Landscapes</p>
-          <h1 id="work-hero-title">From overwhelm to a clear plan. From a plan to a thriving landscape.</h1>
+          <h1 id="work-hero-title">Regenerating Portugal</h1>
+          <p class="hero-positioning">From overwhelm to a clear plan. From a plan to a thriving landscape.</p>
           <p class="vnext-hero__promise">Every piece of land has a story, and so does everyone who cares for it.</p>
           <p class="vnext-hero__lead">We follow the water, look at what’s already growing and choose where to begin. Whether you’re planning a food forest or watching rain wash soil off a track, I’ll help you find a first step that fits your land and budget.</p>
+          <div class="hero-first-steps" id="get-clarity" aria-labelledby="get-clarity-title">
+            <h2 id="get-clarity-title">Get clarity &amp; guidance</h2>
+            <div class="hero-first-steps__offers">
+              <a class="hero-first-steps__offer" href="#begin-on-the-land">
+                <strong>€150 · Land walk</strong>
+                <span>On the land · vision talk, observation, a simple concept sketch and initial action plan.</span>
+              </a>
+              <a class="hero-first-steps__offer" href="#online-consulting">
+                <strong>€111 · Online session</strong>
+                <span>Worldwide · photos, map, questions, a simple concept sketch and first steps.</span>
+              </a>
+            </div>
+            <div class="hero-first-steps__links">
+              <a class="button button--primary" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a>
+              <a class="button button--secondary" href="#land-vision">Land intake form · Answer a few questions for clarity</a>
+            </div>
+          </div>
         </div>
         <figure class="vnext-hero__photo vnext-hero__photo--pair reveal reveal--late">
           <div class="vnext-hero__pair"><img src="assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp" srcset="assets/photos/living-story/benjy-teaching-hugelkultur-640.webp 640w, assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp 1280w" sizes="(min-width: 60rem) 30rem, 92vw" width="960" height="1280" alt="Benjy teaching beside a hugelkultur diagram, with a cat in his arms" fetchpriority="high" decoding="async">
@@ -299,6 +333,23 @@
               <figure><a href="assets/partners/garden-round-1600.webp" target="_blank" rel="noopener" aria-label="Enlarge: Round raised beds edged in natural wood, with climbing vegetables"><img src="assets/partners/garden-round-800.webp" srcset="assets/partners/garden-round-800.webp 800w, assets/partners/garden-round-1600.webp 1536w" sizes="(max-width: 760px) 29vw, 340px" width="800" height="533" alt="Round raised beds edged in natural wood, with climbing vegetables" loading="lazy" decoding="async"></a><figcaption>Illustration · Round beds</figcaption></figure>
               <figure><a href="assets/partners/garden-radial-1600.webp" target="_blank" rel="noopener" aria-label="Enlarge: Mandala kitchen garden with radial paths and a central herb bed"><img src="assets/partners/garden-radial-800.webp" srcset="assets/partners/garden-radial-800.webp 800w, assets/partners/garden-radial-1600.webp 1536w" sizes="(max-width: 760px) 29vw, 340px" width="800" height="533" alt="Mandala kitchen garden with radial paths and a central herb bed" loading="lazy" decoding="async"></a><figcaption>Illustration · Mandala garden</figcaption></figure>
             </div>
+            <section class="eden-garden-evidence" id="garden-evidence" aria-labelledby="garden-evidence-title">
+              <p class="eyebrow">Productive gardens · Food forests</p>
+              <h3 id="garden-evidence-title" class="gallery-label">From vision to living gardens</h3>
+              <p class="garden-evidence-intro">Ideas for the future, grounded in real hands-on work.</p>
+              <h4 class="garden-evidence-label">Illustrated possibilities · not built projects</h4>
+              <div class="garden-concepts">
+                <figure><a href="assets/partners/garden-syntropic-market-concept-1200.webp" target="_blank" rel="noopener" aria-label="Enlarge: Painted concept of a Mediterranean market garden with curved mulched vegetable rows, woody biomass edges and fruit trees"><img src="assets/partners/garden-syntropic-market-concept-1200.webp" width="1200" height="675" alt="Painted concept of a Mediterranean market garden with curved mulched vegetable rows, woody biomass edges and fruit trees" loading="lazy" decoding="async"></a><figcaption>Illustrated concept · Syntropic market garden</figcaption></figure>
+                <figure><a href="assets/partners/garden-living-sanctuary-concept-1200.webp" target="_blank" rel="noopener" aria-label="Enlarge: Painted concept of rustic log-edged raised beds with straw, climbing beans, fruit trees and a wooden bench"><img src="assets/partners/garden-living-sanctuary-concept-1200.webp" width="1200" height="675" alt="Painted concept of rustic log-edged raised beds with straw, climbing beans, fruit trees and a wooden bench" loading="lazy" decoding="async"></a><figcaption>Illustrated concept · Living garden sanctuary</figcaption></figure>
+              </div>
+              <h4 class="garden-evidence-label">Real gardens we’ve helped create</h4>
+              <div class="garden-real">
+                <figure><a href="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of productive straw-mulched raised garden beds and bamboo climbing supports at Casa Oasis"><img src="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" width="1280" height="720" alt="Real photo of productive straw-mulched raised garden beds and bamboo climbing supports at Casa Oasis" loading="lazy" decoding="async"></a><figcaption>Real project · Raised beds and climbing plants</figcaption></figure>
+                <figure><a href="assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of a newly built growing bed edged by thick local tree branches"><img src="assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp" width="960" height="540" alt="Real photo of a newly built growing bed edged by thick local tree branches" loading="lazy" decoding="async"></a><figcaption>Real project · Rustic timber bed</figcaption></figure>
+                <figure><a href="assets/work-with-us/gallery/moinhos-citrus-gardens.jpg" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of mulched vegetable beds growing among established citrus trees at Moinhos"><img src="assets/work-with-us/gallery/moinhos-citrus-gardens.jpg" width="1280" height="720" alt="Real photo of mulched vegetable beds growing among established citrus trees at Moinhos" loading="lazy" decoding="async"></a><figcaption>Real project · Orchard and productive beds</figcaption></figure>
+                <figure><a href="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of Benjy tending a productive mulched garden among vegetables and flowers"><img src="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" width="960" height="1280" alt="Real photo of Benjy tending a productive mulched garden among vegetables and flowers" loading="lazy" decoding="async"></a><figcaption>Real project · A thriving mulched garden</figcaption></figure>
+              </div>
+            </section>
             <p class="gallery-next"><a href="#eden-price-overview-title">Find your first step: €111 online or €150 on the land ↓</a></p>
           </div>
           <div class="eden-pastwork" id="from-the-land" aria-labelledby="from-the-land-title">
@@ -861,25 +912,7 @@
         <p class="vnext-caution vnext-caution--center">Regenerative assessment does not replace valuation, legal due diligence, structural inspection, licensed engineering, surveying or other qualified professional advice.</p></details>
 <p class="eden-service-steps"><strong>Share your vision → agree the scope → plan together → grow and adapt.</strong> We decide the next step with your capacity, budget and the seasons in mind.</p>
 </div></section>
-    <section class="section eden-garden-evidence" id="garden-evidence" aria-labelledby="garden-evidence-title">
-      <div class="container">
-      <p class="eyebrow">Productive gardens · Food forests</p>
-      <h2 id="garden-evidence-title">From vision to living gardens</h2>
-      <p class="garden-evidence-intro">Ideas for the future, grounded in real hands-on work.</p>
-      <h3 class="garden-evidence-label">Illustrated possibilities · not built projects</h3>
-      <div class="garden-concepts">
-        <figure><a href="assets/partners/garden-syntropic-market-concept-1200.webp" target="_blank" rel="noopener" aria-label="Enlarge: Painted concept of a Mediterranean market garden with curved mulched vegetable rows, woody biomass edges and fruit trees"><img src="assets/partners/garden-syntropic-market-concept-1200.webp" width="1200" height="675" alt="Painted concept of a Mediterranean market garden with curved mulched vegetable rows, woody biomass edges and fruit trees" loading="lazy" decoding="async"></a><figcaption>Illustrated concept · Syntropic market garden</figcaption></figure>
-        <figure><a href="assets/partners/garden-living-sanctuary-concept-1200.webp" target="_blank" rel="noopener" aria-label="Enlarge: Painted concept of rustic log-edged raised beds with straw, climbing beans, fruit trees and a wooden bench"><img src="assets/partners/garden-living-sanctuary-concept-1200.webp" width="1200" height="675" alt="Painted concept of rustic log-edged raised beds with straw, climbing beans, fruit trees and a wooden bench" loading="lazy" decoding="async"></a><figcaption>Illustrated concept · Living garden sanctuary</figcaption></figure>
-      </div>
-      <h3 class="garden-evidence-label">Real gardens we’ve helped create</h3>
-      <div class="garden-real">
-        <figure><a href="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of productive straw-mulched raised garden beds and bamboo climbing supports at Casa Oasis"><img src="assets/work-with-us/gallery/casa-oasis-garden-detail.jpg" width="1280" height="720" alt="Real photo of productive straw-mulched raised garden beds and bamboo climbing supports at Casa Oasis" loading="lazy" decoding="async"></a><figcaption>Real project · Raised beds and climbing plants</figcaption></figure>
-        <figure><a href="assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of a newly built growing bed edged by thick local tree branches"><img src="assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp" width="960" height="540" alt="Real photo of a newly built growing bed edged by thick local tree branches" loading="lazy" decoding="async"></a><figcaption>Real project · Rustic timber bed</figcaption></figure>
-        <figure><a href="assets/work-with-us/gallery/moinhos-citrus-gardens.jpg" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of mulched vegetable beds growing among established citrus trees at Moinhos"><img src="assets/work-with-us/gallery/moinhos-citrus-gardens.jpg" width="1280" height="720" alt="Real photo of mulched vegetable beds growing among established citrus trees at Moinhos" loading="lazy" decoding="async"></a><figcaption>Real project · Orchard and productive beds</figcaption></figure>
-        <figure><a href="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" target="_blank" rel="noopener" aria-label="Enlarge: Real photo of Benjy tending a productive mulched garden among vegetables and flowers"><img src="assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp" width="960" height="1280" alt="Real photo of Benjy tending a productive mulched garden among vegetables and flowers" loading="lazy" decoding="async"></a><figcaption>Real project · A thriving mulched garden</figcaption></figure>
-      </div>
-      </div>
-    </section>
+
 <section class="section eden-enquiry" id="land-vision" aria-labelledby="land-vision-title">
       <div class="container"><span id="conversation"></span>
         <div class="vnext-section-heading vnext-section-heading--center">
