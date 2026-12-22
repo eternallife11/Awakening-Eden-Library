@@ -711,13 +711,45 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
   await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
-  for (const board of ['13-living-orchard-relationships-v2', '12-biomass-loop-v2', '10-living-soil-sponge-water-v2', '09-regenerative-engine-v2']) {
+  for (const board of ['13-living-orchard-relationships-v2', '09-regenerative-engine-v2']) {
     for (const variant of ['', '-portrait']) {
       const diagram = await request.get(`/assets/educational-boards/${board}${variant}.svg`);
       expect(diagram.status()).toBe(200);
       expect(diagram.headers()['content-type']).toContain('image/svg+xml');
     }
   }
+  // Two retired diagrams remain on disk for rollback but must not render on this guide.
+  for (const retired of ['10-living-soil-sponge-water-v2', '12-biomass-loop-v2']) {
+    await expect(page.locator(`img[src*="${retired}"], source[srcset*="${retired}"]`)).toHaveCount(0);
+  }
+  for (const [file, width, height] of [
+    ['guide-water-one-rain-two-landscapes-v2.webp', 1440, 811],
+    ['guide-power-of-pruning-and-biomass.webp', 1440, 810]
+  ]) {
+    const route = `/assets/guide-one/${file}`;
+    const response = await request.get(route);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/webp');
+    const image = page.locator(`img[src="assets/guide-one/${file}"]`);
+    await expect(image).toHaveCount(1);
+    const details = page.locator('details.board-details').filter({ has: image });
+    await details.locator('summary').click();
+    await expect(details).toHaveAttribute('open', '');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([width, height]);
+    await expect(image).toHaveCSS('object-fit', 'contain');
+    const trigger = details.locator('.board-zoom').filter({ has: image });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    await trigger.click();
+    await expect(page.locator('.board-lightbox')).toBeVisible();
+    await expect(page.locator('.board-lightbox img')).toHaveAttribute('src', new RegExp(file.replace('.', '\\.')));
+    await page.locator('.board-lightbox__close').click();
+    await expect(page.locator('.board-lightbox')).not.toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await details.locator('summary').click();
+  }
+  await expect(page.locator('.board-details').filter({ hasText: 'what a percentage point of water really means' })).toContainText('30,000');
+  await expect(page.locator('.board-details').filter({ hasText: 'the power of selective pruning and biomass' })).toContainText('In Mediterranean summers, biomass is also fuel');
   // Phones receive the portrait board, so labels stay readable without sideways scrolling.
   if ((page.viewportSize()?.width ?? 1440) <= 640) {
     const board = page.locator('.eden-orchard-comparison img');
