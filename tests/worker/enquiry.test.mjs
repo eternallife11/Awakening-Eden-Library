@@ -16,7 +16,7 @@ function validPayload(overrides = {}) {
     'property-size': '800 square metres',
     'primary-challenge': 'Water, drought or erosion',
     'start-timeframe': 'Within 1–3 months',
-    'service-interest': 'Land + Project Clarity Session — €111',
+    'service-interest': 'Online clarity session — €111',
     'vision-and-challenge': 'I would like to restore water, soil life and food abundance in our garden.',
     'photos-or-map-link': 'https://example.test/map',
     'contact-consent': 'yes',

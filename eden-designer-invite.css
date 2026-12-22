@@ -1,0 +1,102 @@
+/* Awakening Eden · "Our Eden Designer" invitation card · 20 December 2026
+   Used on the homepage (next to the land-support invitation) and on Work with Benjy.
+   Same calm paper card as the land invite, with a green edge so the two read as a pair. */
+
+.designer-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.1rem 2.2rem;
+  align-items: center;
+  width: min(100%, 62rem);
+  margin: clamp(1.2rem, 3vw, 2rem) auto;
+  padding: clamp(1.3rem, 3vw, 1.9rem) clamp(1.3rem, 3.4vw, 2.3rem);
+  border: 1px solid rgb(68 85 57 / 0.22);
+  border-left: 5px solid #4f7a45;
+  border-radius: 1.3rem;
+  background: rgb(255 252 244 / 0.94);
+  box-shadow: 0 16px 36px rgb(35 49 38 / 0.08);
+  text-align: left;
+}
+.designer-invite__copy { min-width: 0; }
+.designer-invite__kicker {
+  margin: 0 0 0.45rem;
+  color: #3f6b3a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.designer-invite h2 {
+  margin: 0 0 0.5rem;
+  color: #2f4a33;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+.designer-invite__lead {
+  margin: 0;
+  max-width: 44rem;
+  color: #4a5649;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.designer-invite__quote {
+  margin: 0.6rem 0 0;
+  color: #5b6146;
+  font-style: italic;
+  line-height: 1.5;
+}
+.designer-invite__quote span { font-style: normal; font-weight: 700; }
+.designer-invite__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: designer-step;
+}
+.designer-invite__steps li {
+  counter-increment: designer-step;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.9rem;
+  background: rgb(79 122 69 / 0.08);
+  color: #4a5649;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.designer-invite__steps li::before {
+  content: counter(designer-step);
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 0 0.35rem;
+  border-radius: 50%;
+  background: #4f7a45;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.designer-invite__steps strong { display: block; color: #2f4a33; }
+.designer-invite__easy {
+  margin: 0.8rem 0 0;
+  color: #5b6146;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.designer-invite__actions {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  align-self: end;
+}
+.designer-invite__actions .button { white-space: nowrap; }
+
+@media (max-width: 52rem) {
+  .designer-invite { grid-template-columns: 1fr; }
+  .designer-invite__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .designer-invite__actions { justify-items: stretch; text-align: center; }
+  .designer-invite__actions .button { white-space: normal; }
+}

@@ -1,0 +1,22 @@
+/* A matched site photograph and design proposal, shared by the two service pages. */
+.contour-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.1rem, 3vw, 2.8rem);
+  margin: clamp(1.75rem, 4vw, 3.5rem) auto;
+  padding: clamp(1rem, 3.2vw, 2.5rem);
+  border: 1px solid #bec7ac;
+  border-radius: 1.4rem;
+  background: #f1f1e3;
+  color: #244332;
+}
+.contour-study figure { margin: 0; }
+.contour-study a { display: block; cursor: zoom-in; }
+.contour-study img { display: block; width: 100%; height: auto; border-radius: .8rem; }
+.contour-study figcaption { padding-top: .45rem; font: 600 .98rem/1.35 "Source Sans 3", sans-serif; }
+.contour-study h3 { margin: 0 0 .45em; font: 650 clamp(1.8rem,3vw,2.6rem)/1.05 "Cormorant Garamond", Georgia, serif; }
+.contour-study p { margin: 0 0 1rem; line-height: 1.5; }
+@media (max-width: 44rem) {
+  .contour-study { grid-template-columns: minmax(0,1fr); }
+}

@@ -1,5 +1,38 @@
 # Awakening Eden — current handoff
 
+## 22 December 2026 · Approved release and search updates · #73
+
+- Benjy approved publishing the Partners and Work with Benjy changes, superseding the draft hold below. Wait for the full checks on the new head. A previous CI run caught a delayed close event removing the next gallery image. The fix checks whether the viewer has reopened and the test reproduces that event order.
+- Partners and Parceiros include localized consulting and project coordination copy, bilingual page metadata and structured data for the audiences and two service channels. Work with Benjy links to Partners with a descriptive label. Use the existing production workflow after merge and check all three URLs, sitemap and contact links.
+- Search Console reported no sitemap errors or warnings at last inspection. Google Business Profile is a separate owner connection and needs verification before any profile edits.
+
+## 22 December 2026 · Forest and garden gallery · [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73)
+
+- The opening galleries on [Partners](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners#we-mimic-the-forest) and [Parceiros](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt#we-mimic-the-forest) now show the forest cross-section and all three garden previews. These illustrations open in a keyboard-accessible viewer. The original English lettering remains on the forest artwork.
+- [Work with Benjy](https://pr-73-awakening-eden.holisticmission8.workers.dev/work-with-benjy#we-mimic-the-forest) pairs the same board with a short explanation after the contour example. The owners selected €250–650 for a focused design and 90-day plan across both services pages. The card, service text and structured offers agree.
+- Desktop and iPhone-emulated WebKit captures are in `docs/review/partners/v5/`. Local checks covered opening and closing the illustrations, price consistency and overflow at 320, 390, 768, 1024 and 1440 px. Visual lock, zero-cost, public build and all 14 Worker tests passed.
+- Review the new preview and latest GitHub checks before any release. Keep the branch `codex/partners-buyer-referral-dec21` in draft pending explicit approval. Production is unchanged.
+
+## 22 December 2026 · Partners v4 · Draft #73
+
+- Branch `codex/partners-buyer-referral-dec21` · implementation `32a6275` · prior version `e147d6e`. Production unchanged. Keep the PR in draft for Benjy and Sofia.
+- [English](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners) · [Português](https://pr-73-awakening-eden.holisticmission8.workers.dev/partners-pt) · [Work with Benjy](https://pr-73-awakening-eden.holisticmission8.workers.dev/work-with-benjy#contour-forest). Both languages share referral and language-switch logic, the service cards, illustrated garden ideas, five films, a four-step anonymous family story and hotel enquiries. Existing English audio, boards and transcripts have Portuguese context.
+- The 22 December owner update approves the contour food forest. The existing olive grove and the illustrated proposal appear together on Partners and Work with Benjy. The three raised-bed illustrations are new AI-generated concepts. The unidentified web photographs and unverified orchard candidates remain excluded.
+- Visual lock, zero-cost, Cloudflare build and 14 Worker tests passed. Both layouts were reviewed at 390 and 1440 px and checked at 320, 768 and 1024 px. See `docs/review/partners/v4/`. Four local films played unmuted in iPhone-emulated WebKit. Use the test build without a production origin for the server enquiry test. The preview intentionally prepares an email draft.
+- Next review the final preview and Portuguese copy, test on a physical iPhone and check the Regen Waves URL and black-jumper image when supplied. The later gallery update resolves the price difference.
+
+## 21 December 2026 · Handoff v3 · Partners and Work with Benjy
+
+- [Draft #73](https://github.com/eternallife11/Awakening-Eden-Library/pull/73), branch `codex/partners-buyer-referral-dec21`. Shows the anonymous four-step family quinta journey in the main scroll, followed by the vision text, then the gallery, outcomes, films and teaching boards. The reader can see every step and all five films without opening any accordions. The four lesson transcripts are linked beside their films.
+- The clean three-year painting is still pending. The lead film uses the approved drone photograph and the vision slot contains the approved time horizon. The later partner cut remains postponed. The remaining owner items are in handoff v3 on `handoff/2026-12-21`.
+- Phone and desktop screenshots for both pages are in `docs/review/partners/v3/`. Production build and 18 focused Partners browser checks passed. #75 is merged into main and the draft branch. Check actual iPhone playback in the preview.
+- Work with Benjy code is prepared on `codex/work-with-benjy-handoff-v3` for local review using #63, #71 and #69. Open its own draft PR once those dependencies are integrated. Keep the existing indicative establishment prices for Benjy’s review.
+- Owner review is next. #72, #73 and #76 are still drafts. Production publication and the message to Nuno require Benjy and Sofia’s yes.
+
+## 21 December 2026 · Painted dividers · [Draft PR #72](https://github.com/eternallife11/Awakening-Eden-Library/pull/72)
+
+Branch `codex/painted-dividers-dec21` · implementation `529adea` · base `adadf2f`. Updated 13 pages, divider styling and three design records. No production deployment. Zero-cost, visual lock and Cloudflare build passed locally. Reviewed desktop and mobile captures of Start Here, Home, Heart and Living Library in `docs/review/dividers/`. Next steps are to check CI, review the Cloudflare preview with Benjy and Sofia, and record their decision before any merge.
+
 ## 8 December 2026 · Budget invitation in draft PR #59
 
 - Based on PR head 2047014324dbd15b514b8a232c72b7fe34c7be3d, branch claude/adoring-turing-ci16vn.
