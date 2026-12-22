@@ -56,6 +56,7 @@ const excludedNames = new Set([
 ]);
 
 const excludedPublicAssets = new Set([
+  'assets/work-with-benjy/recent/luisa-sim-berrylicious-terrace-concept-v2.webp',
   // Preserve private/superseded client masters in source. Publish only the
   // owner-selected journey derivative with identifying property names removed.
   'assets/work-with-benjy/design-journeys/fionas-oasis-journey-overview.webp',

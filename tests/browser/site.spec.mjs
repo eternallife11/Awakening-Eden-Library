@@ -227,12 +227,12 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);
   await expect(portfolio.nth(0)).toContainText('Moinhos Retreat, Algarve');
-  await expect(portfolio.nth(1)).toContainText('Design concept · Luísa & Sim');
-  await expect(portfolio.nth(2)).toContainText('Adam & Sandra’s Family Oasis');
+  await expect(portfolio.nth(1)).toContainText('A food forest on contour');
+  await expect(portfolio.nth(2)).toContainText('A family quinta near Pedrógão Grande');
   const order = await page.evaluate(() => ['.vnext-hero', '#quick-project-portfolio', '#design-journey', '#services', '#land-vision', '#selected-work'].map(sel => document.querySelector(sel).getBoundingClientRect().top + scrollY));
   expect(order).toEqual([...order].sort((a, b) => a - b));
   await expect(page.locator('.eden-faq details')).toHaveCount(6);
-  await expect(page.locator('#design-journey')).toContainText('Adam & Sandra’s Family Oasis');
+  await expect(page.locator('#design-journey')).toContainText('A family quinta near Pedrógão Grande');
   await expect(page.locator('#selected-work .eden-project-story')).toHaveCount(4);
   await expect(page.locator('#selected-work .eden-project-story').first()).toContainText('Moinhos');
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
@@ -244,7 +244,9 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-property design — from €1,500');
   const photos = await page.locator('main figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
-  await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
+  await expect(page.locator('#contour-forest')).toContainText('A syntropic food forest on contour');
+  await expect(page.locator('main')).not.toContainText(/Adam|Sandra|Lu[ií]sa/);
+  expect((await page.request.get('/assets/work-with-benjy/recent/luisa-sim-berrylicious-terrace-concept-v2.webp')).status()).toBe(404);
   await expect(page.locator('#workshops')).toContainText('Learn it with your hands in the soil');
   await expect(page.getByRole('link', { name: 'Explore the Living Library' })).toHaveAttribute('href', '/living-library');
 
@@ -392,7 +394,7 @@ test('Work with Benjy exposes implementation guidance at its direct anchor', asy
   await page.goto('/work-with-benjy#implementation', { waitUntil: 'domcontentloaded' });
   const implementation = page.locator('#implementation');
   await expect(implementation.getByRole('heading', { name: 'Project support & implementation' })).toBeVisible();
-  await expect(implementation).toContainText('€45 an hour');
+  for (const rate of ['€45–55', '€25–35']) await expect(implementation).toContainText(rate);
   await implementation.locator('summary').click();
   await expect(implementation).toContainText('Project coordination, talking with contractors');
 });
@@ -417,7 +419,7 @@ test('partnership page exposes the referral pathway and current service ladder',
     await expect(page.locator('#' + id + ' h3')).toContainText('€' + price);
     await expect(page.locator('#' + id + ' a[data-land-contact]')).toContainText('€' + price);
   }
-  const contact = new URL(await page.locator('.quinta-intro [data-land-contact]').getAttribute('href'));
+  const contact = new URL(await page.locator('.quinta-intro .intro-title [data-land-contact]').getAttribute('href'));
   expect(contact.pathname).toBe('/351920067347');
   expect(contact.searchParams.get('text')).toContain('Who referred you? Maria Silva');
   await page.getByRole('link', { name: /Refer a client/ }).click();

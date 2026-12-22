@@ -36,6 +36,7 @@ const primaryChallenges = new Set([
 const serviceInterests = new Set([
   'Online clarity session — €111',
   'Land walk & vision talk — €150',
+  'Focused roadmap — €250–650',
   'Focused roadmap — €450–€650',
   'Whole-property design — from €1,500',
   'Project support & implementation',
