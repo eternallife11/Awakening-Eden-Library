@@ -213,6 +213,22 @@
   <link rel="stylesheet" href="eden-contour.css?v=2026-12-22.1">
 
   <style>
+
+    .work-vnext .hero-positioning { font:650 clamp(1.4rem,2.5vw,2.1rem)/1.18 "Cormorant Garamond",Georgia,serif; color:#244332; margin: .5rem 0 1rem; }
+    .hero-first-steps { margin:clamp(1.15rem,2vw,1.65rem) 0 0; color:#244332; }
+    .hero-first-steps h2 { font:650 clamp(1.35rem,2.2vw,1.75rem)/1.2 "Cormorant Garamond",Georgia,serif; margin:0 0 .65rem; }
+    .hero-first-steps__offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+    .hero-first-steps__offer { display:flex; flex-direction:column; gap:.3rem; padding:.75rem .85rem; border:1px solid #b0bb9f; border-radius:.75rem; color:#244332; background:rgba(255,255,255,.47); text-decoration:none; line-height:1.3; min-width:0; }
+    .hero-first-steps__offer strong { font-size:clamp(1rem,1.6vw,1.12rem); color:#244332; }
+    .hero-first-steps__offer span { font-size:.91rem; }
+    .hero-first-steps__offer:hover { border-color:#244332; background:#fbf8ee; }
+    .hero-first-steps__links { margin-top:.65rem; display:flex; gap:.55rem; flex-wrap:wrap; align-items:stretch; }
+    .hero-first-steps__links .button { white-space:normal; text-align:center; min-width:0; line-height:1.25; }
+    .hero-first-steps a:focus-visible { outline:3px solid #92482e; outline-offset:3px; }
+    @media (max-width:31rem) {
+      .hero-first-steps__offers { grid-template-columns:minmax(0,1fr); }
+      .hero-first-steps__links .button { width:100%; }
+    }
     .work-vnext .early-design-gallery { margin: 0 0 clamp(1.5rem,4vw,3rem); color:#244332; }
     .early-design-gallery .gallery-intro { max-width: 62ch; margin:0 0 1.1rem; }
     .early-design-gallery .gallery-feature { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr); gap:clamp(.65rem,2vw,1.3rem); align-items:center; }
@@ -275,9 +291,27 @@
       <div class="container vnext-hero__grid">
         <div class="vnext-hero__copy reveal">
           <p class="eyebrow">Work with Benjy · Regenerative Eden Landscapes</p>
-          <h1 id="work-hero-title">From overwhelm to a clear plan. From a plan to a thriving landscape.</h1>
+          <h1 id="work-hero-title">Regenerating Portugal</h1>
+          <p class="hero-positioning">From overwhelm to a clear plan. From a plan to a thriving landscape.</p>
           <p class="vnext-hero__promise">Every piece of land has a story, and so does everyone who cares for it.</p>
           <p class="vnext-hero__lead">We follow the water, look at what’s already growing and choose where to begin. Whether you’re planning a food forest or watching rain wash soil off a track, I’ll help you find a first step that fits your land and budget.</p>
+          <div class="hero-first-steps" id="get-clarity" aria-labelledby="get-clarity-title">
+            <h2 id="get-clarity-title">Get clarity &amp; guidance</h2>
+            <div class="hero-first-steps__offers">
+              <a class="hero-first-steps__offer" href="#begin-on-the-land">
+                <strong>€150 · Land walk</strong>
+                <span>On the land · vision talk, observation, a simple concept sketch and initial action plan.</span>
+              </a>
+              <a class="hero-first-steps__offer" href="#online-consulting">
+                <strong>€111 · Online session</strong>
+                <span>Worldwide · photos, map, questions, a simple concept sketch and first steps.</span>
+              </a>
+            </div>
+            <div class="hero-first-steps__links">
+              <a class="button button--primary" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a>
+              <a class="button button--secondary" href="#land-vision">Land intake form · Answer a few questions for clarity</a>
+            </div>
+          </div>
         </div>
         <figure class="vnext-hero__photo vnext-hero__photo--pair reveal reveal--late">
           <div class="vnext-hero__pair"><img src="assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp" srcset="assets/photos/living-story/benjy-teaching-hugelkultur-640.webp 640w, assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp 1280w" sizes="(min-width: 60rem) 30rem, 92vw" width="960" height="1280" alt="Benjy teaching beside a hugelkultur diagram, with a cat in his arms" fetchpriority="high" decoding="async">
