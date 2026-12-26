@@ -1,5 +1,17 @@
 # Awakening Eden — current handoff
 
+## 26 December 2026 · Interbeing Tree on Work with Benjy · PR #84 update
+
+- Owner: Benjy requested comparison with the older integrated consulting builds and adding the **original Interbeing Tree** to Work with Benjy, representing the exact Seven Living Principles without generating any replacement art.
+- Branch/PR: `eden/consulting-gallery-process-2026-12-26`, [PR #84](https://github.com/eternallife11/Awakening-Eden-Library/pull/84). Latest implementation commits: `978c380` (`work-with-benjy.html`), `14c0f92` (`eden-work-gallery-2026.css`), `a0e534d` (new `tests/browser/work-benjy-interbeing.spec.mjs`). This documentation update is part of the same PR.
+- Real photos remain first in the opening gallery. Below that, the compact five-step process now contains a responsive original `assets/guide-one/interbeing-tree-{800,1122}.webp`, the seven approved principle titles and a link to `/start-here#seven-principles`. Existing offer cards, pricing, real videos, gardens, and intake CTAs are preserved.
+- Static structural inspection confirmed a single Interbeing feature, exactly seven principles, the correct existing artwork paths, real-photo gallery preceding the Tree, and matching opening/closing HTML section counts. New Playwright tests check actual artwork loading and 360px mobile overflow. **CI and actual preview/phone screenshots are pending, not claimed as passed.**
+- Comparison: older [PR #78](https://github.com/eternallife11/Awakening-Eden-Library/pull/78) includes an existing Eden Designer invitation and explicit €45–55/h design and €25–35/h implementation detail. [PR #69](https://github.com/eternallife11/Awakening-Eden-Library/pull/69) separately contains the Designer card, and [PR #63](https://github.com/eternallife11/Awakening-Eden-Library/pull/63) contains overlapping early prices. These older branches predate newer production updates and may overwrite recent work if merged blindly. Check the owner-confirmed AGENTS.md rate guidance, and cherry-pick only relevant safe changes into a dedicated final consolidation after deciding the release order.
+- [PR #85](https://github.com/eternallife11/Awakening-Eden-Library/pull/85) is the independent bilingual Partners-page method/photo/festival update; do not touch those files concurrently with #84.
+- Release guard: main is the production source. Some handoffs discuss manual publication, while other recent comments describe auto-deploy on merge; inspect the active Cloudflare workflow before relying on either claim. In all cases require Benjy/Sofia's explicit approval of the exact latest desktop and phone preview before merging. No expenses or new art.
+- Next: (1) wait for exact-head preview and build CI, (2) inspect actual mobile/desktop tree and buttons, (3) obtain second visual review, (4) reconcile the old Designer/implementation details without duplicating process or gallery, (5) seek owner approval and verify production after any authorized release.
+
+
 ## 22 December 2026 · Free guide story refinement · combined candidate
 
 - Work with Benjy #82 merged to main as `2923383f0c24b2db63dc6a4ede4c320f880ff97b` after exact-head preview and public build/browser QA passed. Production dispatch/verification is separate and not yet confirmed.
