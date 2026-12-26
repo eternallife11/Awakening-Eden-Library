@@ -1,5 +1,18 @@
 # Awakening Eden — current handoff
 
+## 26 December 2026 · Real-photo teaching-first sequence · PR #84
+
+- **Latest owner decision:** showcase our own best *real* images (Benjy teaching, Benjy & Sofia, Regen Waves fieldwork, people planting, Moinhos and productive polycultures), then real Melides videos, then the **illustrative Regenerating Portugal** vision. Strong practical proof, short human copy, minimal churn. Preserve the 7-principle Interbeing Tree, price cards, original videos and all approved botanical art.
+- **Branch/PR:** `eden/consulting-gallery-process-2026-12-26`, [PR #84](https://github.com/eternallife11/Awakening-Eden-Library/pull/84). Main content commit `844f04a` (`work-with-benjy.html`), responsive CSS `9713edf` (`eden-work-gallery-2026.css`), new browser QA `4ad9051` (`tests/browser/work-benjy-real-story.spec.mjs`). Prior Interbeing Tree tests remain.
+- **Final section order in draft:** Benjy teaching hero + first contact buttons → original Benjy/Sofia tree-planting photo + shortened Who We Love note → four original photographed examples (Regen Waves mulched swale, young orchard planting, Moinhos regeneration, pumpkin/tomato/flower polyculture) → existing Melides original films → existing Regenerating Portugal film → existing illustrated long-horizon concept (clearly labelled **not yet built**) → existing broader gallery, five-step process / Interbeing Tree, offer cards and CTAs.
+- **Actual image assets:** `assets/partners/regen-waves_sofia-mulched-swale-row-{800,1600}.webp`, `assets/photos/living-story/young-orchard-planting-{640,1280}.webp`, `assets/work-with-benjy/projects/06-moinhos-orchard-regeneration-later-stage.webp`, `assets/projects-benjy-created/benjy-pumpkin-tomato-flower-polyculture-{960w,full}.webp`. Images were verified as repository paths; selection was by existing asset naming and subject, not a new binary visual inspection. No newly generated image, no new software/spending.
+- **Static correctness:** the unique founder/film/vision section IDs appear exactly once; their HTML source order is as requested; full section/figure tags balance. New Playwright tests assert rendered order at widths 360 and 1440, image loading, real-asset paths, seven principles, price texts, no horizontal overflow.
+- **QA:** GitHub exact-head private preview and public build/browser checks were queued after these commits. **Do not assume passed** without checking latest run; inspect mobile screenshots for hierarchy, portrait crop, video play, CTA reachability and long scroll before final acceptance.
+- **Scope protection:** Other open overlapping earlier versions #63/#69/#78 and Partners #85 are not merged or overwritten. Their useful Eden Designer invitation / owner-approved detailed implementation rates must be reconciled separately, not by rolling back new real-proof work.
+- **Release:** current workflow is a separate manual owner-triggered `Deploy production to awakeningeden.org` after approved merge, not unconditional auto-deploy. Do not merge or publish this visual reordering without Benjy/Sofia's exact-head preview approval.
+- **Next:** (1) check exact-head CI and preview, (2) fix any responsive/video/image QA blockers, (3) second visual review, (4) reconcile non-overlapping previous approved details, (5) obtain release approval and verify production after any owner-triggered deploy.
+
+
 ## 26 December 2026 · Interbeing Tree on Work with Benjy · PR #84 update
 
 - Owner: Benjy requested comparison with the older integrated consulting builds and adding the **original Interbeing Tree** to Work with Benjy, representing the exact Seven Living Principles without generating any replacement art.
