@@ -36,3 +36,31 @@
   .ae-final-invite .ae-process-actions>a { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .ae-easy-process *, .ae-final-invite * { scroll-behavior: auto !important; } }
+
+/* Original Interbeing Tree · values as a living companion to our practical work. */
+.ae-interbeing-feature {
+  display:grid; grid-template-columns:minmax(0, .7fr) minmax(0, 1.3fr);
+  gap:clamp(1rem,3vw,2.2rem); align-items:center;
+  padding:clamp(1rem,2.4vw,1.8rem); margin:1.75rem 0 1.35rem;
+  background:#fffdf6; border:1px solid #dcdac7; border-radius:1rem;
+}
+.ae-interbeing-feature__art { min-width:0; margin:0; text-align:center; }
+.ae-interbeing-feature__art a { display:block; max-width:18rem; margin-inline:auto; border-radius:.6rem; }
+.ae-interbeing-feature__art a:focus-visible { outline:3px solid #935c3e; outline-offset:4px; }
+.ae-interbeing-feature__art img { display:block; width:100%; height:auto; object-fit:contain; }
+.ae-interbeing-feature__art figcaption { color:#546952; font-size:.87rem; line-height:1.45; margin:.4rem auto 0; max-width:19rem; }
+.ae-interbeing-feature__copy { min-width:0; }
+.ae-interbeing-feature__copy .eyebrow { margin:0 0 .45rem; }
+.ae-interbeing-feature__copy h3 { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(1.7rem,2.6vw,2.45rem); line-height:1.15; color:#284b38; margin:0 0 .65rem; }
+.ae-interbeing-feature__copy>p:not(.eyebrow) { margin:0 0 .7rem; line-height:1.55; }
+.ae-interbeing-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem 1.15rem; list-style:decimal; list-style-position:outside; margin:1rem 0 1.25rem; padding-left:1.4rem; }
+.ae-interbeing-principles li { font-size:.91rem; line-height:1.42; padding-left:.12rem; }
+.ae-interbeing-feature__link { color:#255944; font-weight:700; text-underline-offset:.2em; }
+@media(max-width:56rem) {
+  .ae-interbeing-feature { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  .ae-interbeing-feature__art { max-width:14rem; margin:auto; }
+}
+@media(max-width:40rem) {
+  .ae-interbeing-principles { grid-template-columns:minmax(0,1fr); gap:.3rem; }
+  .ae-interbeing-feature__art { max-width:12rem; }
+}
