@@ -46,3 +46,23 @@ test('Paid guides appear as a first look only, with no price or checkout', async
     await expect(page.locator('a[href="/start-here#coming-soon"]')).toHaveCount(1);
   }
 });
+
+
+test('gift-back actions link directly to the existing PayPal recipient and explain optional mission support', async ({ page }) => {
+  await page.goto('/start-here', { waitUntil: 'domcontentloaded' });
+
+  const giftButtons = page.locator('a.button--gift');
+  await expect(giftButtons).toHaveCount(2);
+  for (const gift of await giftButtons.all()) {
+    await expect(gift).toHaveAttribute('href', 'https://www.paypal.me/BSauber');
+    await expect(gift).toHaveAttribute('target', '_blank');
+    await expect(gift).toHaveAttribute('rel', /noopener/);
+  }
+
+  const mission = page.locator('#gift-back .gift-back-message');
+  await expect(mission).toContainText('regenerative empowerment');
+  await expect(mission).toContainText('syntropic agroforestry');
+  await expect(mission).toContainText('interbeing');
+  await expect(mission).toContainText('New Earth village');
+  await expect(mission).toContainText('This guide is always free');
+});
