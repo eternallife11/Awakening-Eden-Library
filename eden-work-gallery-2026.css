@@ -64,3 +64,120 @@
   .ae-interbeing-principles { grid-template-columns:minmax(0,1fr); gap:.3rem; }
   .ae-interbeing-feature__art { max-width:12rem; }
 }
+
+/* Real people / real planting / real films / then illustrative vision · owner order 26 Dec. */
+/* Work with Benjy spans the same hero grid without replacing its existing service cards. */
+.work-vnext .vnext-hero__grid > .ae-founder-spotlight,
+.work-vnext .vnext-hero__grid > .ae-field-proof { min-width:0; width:100%; }
+.work-vnext .vnext-hero__grid > .ae-founder-spotlight {
+  padding:clamp(1.25rem,3vw,2.5rem); margin:1.1rem 0 0;
+  background:#f7f2e7; border:1px solid #e0d9c2; border-radius:1.4rem;
+}
+.work-vnext .vnext-hero__grid > .ae-founder-spotlight .eden-who-we-love__inner {
+  width:100%; max-width:none; padding:0; margin:0 auto;
+}
+.work-vnext .vnext-hero__grid > .ae-founder-spotlight .eden-who-we-love__words p {
+  line-height:1.58;
+}
+.work-vnext .vnext-hero__grid > .ae-founder-spotlight .eden-who-we-love__hand {
+  font-size:clamp(1.26rem,2.2vw,1.8rem);
+}
+.ae-field-proof {
+  margin:0; padding:clamp(1.2rem,3vw,2.3rem);
+  border:1px solid #d5dac5; border-radius:1.2rem; background:#fffdf6;
+}
+.ae-field-proof__head { margin-bottom:1.2rem; }
+.ae-field-proof__head h2 {
+  font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(2rem,3.8vw,3.1rem);
+  line-height:1.11; color:#264a37; margin:.4rem 0 .6rem;
+}
+.ae-field-proof__head>p:not(.eyebrow) { margin:0; max-width:67ch; line-height:1.55; color:#4e594d; }
+.ae-field-proof__grid {
+  display:grid; grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(11rem,1fr)); gap:.8rem;
+}
+.ae-field-proof__card { min-width:0; margin:0; background:#f9f7ef; border:1px solid #e6e1d3; border-radius:.9rem; overflow:hidden; }
+.ae-field-proof__card a { display:block; height:calc(100% - 3.8rem); min-height:10.5rem; overflow:hidden; }
+.ae-field-proof__card a:focus-visible { outline:3px solid #906c44; outline-offset:-4px; }
+.ae-field-proof__card img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .24s ease; }
+.ae-field-proof__card a:hover img { transform:scale(1.015); }
+.ae-field-proof__card figcaption { display:grid; align-content:center; gap:.1rem; min-height:3.8rem; padding:.45rem .8rem; color:#365742; }
+.ae-field-proof__card figcaption strong { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.25rem; line-height:1.1; }
+.ae-field-proof__card figcaption span { font-size:.82rem; line-height:1.3; }
+.ae-field-proof__card--lead { grid-column:1; grid-row:1 / 3; }
+.ae-field-proof__card:nth-child(2) { grid-column:2; grid-row:1; }
+.ae-field-proof__card:nth-child(3) { grid-column:3; grid-row:1; }
+.ae-field-proof__card:nth-child(4) { grid-column:2 / 4; grid-row:2; }
+.ae-field-proof__more { margin:1.2rem 0 0; }
+.ae-field-proof__more a { color:#285743; text-underline-offset:.2em; font-weight:700; }
+.eden-price-overview > .ae-real-film-heading { margin:1.6rem 0 .65rem; }
+.eden-price-overview > .ae-real-film-heading p { max-width:60ch; line-height:1.55; color:#405c4b; }
+.eden-price-overview > .eden-pastwork { margin:0 auto clamp(1.5rem,3vw,2.6rem); width:100%; }
+.eden-price-overview > .eden-watch { margin:0 auto clamp(1.3rem,3vw,2.4rem); padding:clamp(1.2rem,3vw,2rem) 0; }
+.eden-price-overview > .eden-watch .container { width:100%; }
+.eden-price-overview > .ae-vision-sequence { margin:0 auto clamp(1.8rem,4vw,3rem); max-width:76rem; }
+.eden-price-overview .ae-vision-sequence .vnext-hero__landscape { margin:0; width:100%; }
+.eden-price-overview > .early-design-gallery { margin-top:1.1rem; }
+@media (min-width:60.01rem) {
+  .work-vnext .vnext-hero__grid {
+    grid-template-areas:
+      "copy photo"
+      "founders founders"
+      "proof proof"
+      "prices prices"
+      "acts acts"
+      "micro micro"
+      "offer quote";
+    align-items:start;
+  }
+  .work-vnext .vnext-hero__grid > .ae-founder-spotlight { grid-area:founders; }
+  .work-vnext .vnext-hero__grid > .ae-field-proof { grid-area:proof; }
+  .work-vnext .vnext-hero__grid > .eden-price-overview { grid-area:prices; }
+}
+@media (min-width:42.01rem) and (max-width:60rem) {
+  .work-vnext .vnext-hero__grid {
+    grid-template-areas: "copy" "photo" "founders" "proof" "prices" "cta";
+    grid-template-columns:minmax(0,1fr);
+  }
+  .work-vnext .vnext-hero__grid > .ae-founder-spotlight { grid-area:founders; }
+  .work-vnext .vnext-hero__grid > .ae-field-proof { grid-area:proof; }
+  .work-vnext .vnext-hero__grid > .eden-price-overview { grid-area:prices; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__cta { grid-area:cta; }
+}
+@media (max-width:66rem) {
+  .ae-field-proof__grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; }
+  .ae-field-proof__card--lead { grid-column:1 / -1; grid-row:auto; }
+  .ae-field-proof__card:nth-child(2), .ae-field-proof__card:nth-child(3) { grid-column:auto; grid-row:auto; }
+  .ae-field-proof__card:nth-child(4) { grid-column:1 / -1; grid-row:auto; }
+  .ae-field-proof__card a { height:clamp(11rem,23vw,19rem); min-height:0; }
+  .ae-field-proof__card--lead a { height:clamp(15rem,38vw,22rem); }
+}
+@media (max-width:42rem) {
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy .eyebrow { order:1; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy h1 { order:2; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy .hero-positioning { order:3; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy .vnext-hero__promise { order:4; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy .vnext-hero__lead { order:5; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__copy .hero-first-steps { order:6; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__photo { order:7; }
+  .work-vnext .vnext-hero__grid > .ae-founder-spotlight { order:8; }
+  .work-vnext .vnext-hero__grid > .ae-field-proof { order:9; }
+  .work-vnext .vnext-hero__grid > .eden-price-overview { order:10; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__cta .vnext-hero__actions { order:11; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__cta .vnext-hero__micro { order:12; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__cta .vnext-hero__offer { order:13; }
+  .work-vnext .vnext-hero__grid > .vnext-hero__cta .vnext-hero__quote { order:14; }
+  .work-vnext .vnext-hero__grid > .ae-founder-spotlight { margin-top:.4rem; padding:1rem .75rem; }
+  .ae-field-proof { padding:1rem .65rem; }
+  .ae-field-proof__head { padding-inline:.25rem; }
+  .ae-field-proof__grid { gap:.6rem; }
+  .ae-field-proof__card a { height:clamp(9.2rem,37vw,14rem); }
+  .ae-field-proof__card--lead a { height:clamp(13rem,60vw,21rem); }
+  .ae-field-proof__card:nth-child(4) a { height:clamp(11rem,48vw,19rem); }
+  .ae-field-proof__card figcaption { min-height:4rem; padding:.45rem .55rem; }
+  .ae-field-proof__card figcaption strong { font-size:1.13rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ae-field-proof__card img { transition:none; }
+  .ae-field-proof__card a:hover img { transform:none; }
+}
