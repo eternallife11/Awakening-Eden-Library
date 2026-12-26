@@ -59,6 +59,14 @@ test('gift-back actions link directly to the existing PayPal recipient and expla
     await expect(gift).toHaveAttribute('rel', /noopener/);
   }
 
+  // Owner-supplied second way to gift, alongside the existing PayPal link.
+  const revolutButtons = page.locator('a[href="https://revolut.me/benjy_inspirit"]');
+  await expect(revolutButtons).toHaveCount(2);
+  for (const gift of await revolutButtons.all()) {
+    await expect(gift).toHaveAttribute('target', '_blank');
+    await expect(gift).toHaveAttribute('rel', /noopener/);
+  }
+
   const mission = page.locator('#gift-back .gift-back-message');
   await expect(mission).toContainText('regenerative empowerment');
   await expect(mission).toContainText('syntropic agroforestry');
