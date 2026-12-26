@@ -207,8 +207,19 @@ test('homepage exposes the final opening journey and approved visual choices', a
 test('Work with Benjy makes the practical offer and evidence clear', async ({ page }) => {
   await page.goto('/work-with-benjy', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Regenerating Portugal' })).toBeVisible();
   await expect(page.locator('.vnext-hero')).toContainText('We follow the water');
+  await expect(page.locator('.hero-positioning')).toContainText('From overwhelm to a clear plan. From a plan to a thriving landscape.');
+  const firstSteps = page.locator('#get-clarity');
+  await expect(firstSteps).toBeVisible();
+  await expect(firstSteps.getByRole('heading', {name:'Get clarity & guidance'})).toBeVisible();
+  await expect(firstSteps.getByRole('link',{name:/€150 · Land walk/})).toHaveAttribute('href','#begin-on-the-land');
+  await expect(firstSteps.getByRole('link',{name:/€111 · Online session/})).toHaveAttribute('href','#online-consulting');
+  await expect(firstSteps.getByRole('link',{name:'WhatsApp Benjy'})).toHaveAttribute('href',/^https:\/\/wa\.me\/351920067347/);
+  await expect(firstSteps.getByRole('link',{name:/Land intake form/})).toHaveAttribute('href','#land-vision');
+  expect(await firstSteps.locator('a').count()).toBe(4);
+  expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('get-clarity');
+  expect(await page.evaluate(() => document.querySelector('#get-clarity').getBoundingClientRect().top < document.querySelector('#design-inspiration').getBoundingClientRect().top)).toBe(true);
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
@@ -217,12 +228,26 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   const journey = page.locator('#start-here');
   await expect(journey.getByRole('heading', {name: 'Choose your journey'})).toBeVisible();
   for (const outcome of await journey.locator('.eden-price-overview__outcome').all()) await expect(outcome).toBeVisible();
-  await journey.locator('summary').first().click();
+  await journey.locator('.eden-price-overview__card summary').first().click();
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
-  for (const price of ['€111', '€150', '€450–€650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
+  for (const price of ['€111', '€150', '€250–650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', '€450–€650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
-  await expect(page.locator('.vnext-hero img')).toHaveCount(3);
+  for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  // Preserve all three original hero images, and verify the owner-approved opening gallery.
+  await expect(page.locator('.vnext-hero img:not(#design-inspiration img)')).toHaveCount(3);
+  const gallery = page.locator('#design-inspiration');
+  await expect(gallery).toBeVisible();
+  const galleryImages = gallery.locator('.gallery-feature img, .gallery-beds img');
+  await expect(galleryImages).toHaveCount(5);
+  const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-food-forest-concept-v2.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
+  expect(await galleryImages.evaluateAll(images => images.map(img => img.getAttribute('src').split('/').pop()))).toEqual(expectedArt);
+  for (const image of await galleryImages.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(img => img.decode());
+  }
+  const galleryIsBeforeFilms = await page.evaluate(() => Boolean(document.querySelector('#design-inspiration').compareDocumentPosition(document.querySelector('#from-the-land')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  expect(galleryIsBeforeFilms).toBe(true);
+  await expect(gallery.getByRole('link', { name: /Find your first step/ })).toHaveAttribute('href', '#eden-price-overview-title');
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);
@@ -242,8 +267,15 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
   await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
-  const photos = await page.locator('main figure img').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  const photos = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
   expect(new Set(photos).size).toBe(photos.length);
+  const openingPhotos = await galleryImages.evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+  expect(new Set(openingPhotos).size).toBe(5);
+  // Only the two deliberately repeated teaching visuals may overlap the existing portfolio.
+  expect(openingPhotos.filter(src => photos.includes(src)).sort()).toEqual([
+    'assets/partners/board_we-mimic-the-forest-800.webp',
+    'assets/work-with-benjy/recent/contour-food-forest-concept-v2.webp'
+  ].sort());
   await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
   await expect(page.locator('#workshops')).toContainText('Learn it with your hands in the soil');
   await expect(page.getByRole('link', { name: 'Explore the Living Library' })).toHaveAttribute('href', '/living-library');
@@ -280,7 +312,7 @@ test('Old collaboration route leads to one clear service page', async ({ page })
   const response = await page.goto('/work-with-us', { waitUntil: 'domcontentloaded' });
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/work-with-benjy\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'From overwhelm to a clear plan. From a plan to a thriving landscape.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Regenerating Portugal' })).toBeVisible();
   await page.goto('/village-homes', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('body')).toContainText('future village');
 });
@@ -368,8 +400,15 @@ test('future pathways are honest, connected and lightly surfaced', async ({ page
   await expect(paths.getByRole('link', { name: /Village research garden/ })).toHaveAttribute('href', '/village-research');
 
   await page.goto('/eden-designer', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Prototype pathway · human-reviewed', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Explore the current prototype' })).toHaveAttribute('target', '_blank');
+  await expect(page.getByText('Public beta · free · please help us test it', { exact: true })).toBeVisible();
+  const beta = page.getByRole('link', { name: 'Try the Eden Designer beta' });
+  await expect(beta).toHaveAttribute('href', 'https://designer.awakeningeden.org/');
+  await expect(beta).toHaveAttribute('target', '_blank');
+  await expect(page.locator('#help-us-test')).toContainText('Please help us test and improve it.');
+  for (const guide of ['winter', 'rain', 'roads']) {
+    await expect(page.locator(`#help-us-test a[href="https://designer.awakeningeden.org/#/guides/${guide}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('a[href*="emergentagent"]')).toHaveCount(0);
   await expect(page.getByText('Clarity without false certainty.', { exact: true })).toBeVisible();
 
   await page.goto('/village-vision', { waitUntil: 'domcontentloaded' });
@@ -390,69 +429,221 @@ test('Work with Benjy exposes implementation guidance at its direct anchor', asy
 });
 
 test('partnership page exposes the referral pathway and current service ladder', async ({ page }) => {
-  await page.goto('/partners', { waitUntil: 'domcontentloaded' });
+  await page.goto('/partners?ref=Maria%20Silva');
+  await expect(page.locator('h1')).toHaveText('What could your land become?');
+  await expect(page.locator('.quinta-intro')).toContainText('15–30 minute');
+  await expect(page.locator('#walk')).toContainText('hour’s drive');
+  await expect(page.locator('#online')).toContainText('Introductory winter price');
+  await expect(page.locator('#services')).not.toContainText('€450');
+  for (const price of ['€250–650', '€1,500', '€45–55', '€25–35']) {
+    await expect(page.locator('#deeper-support')).toContainText(price);
+  }
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Regenerative projects. Stronger together.' })).toBeVisible();
-  await expect(page.getByText('You help people find or create the right rural property. I help them understand what the land can become—and what to do first.', { exact: true })).toBeVisible();
-
-  const pathway = page.locator('#pathway');
-  await expect(pathway.getByRole('heading', { name: 'A human referral pathway, without the pressure.' })).toBeVisible();
-  await expect(pathway.getByText('Introduce us—with permission', { exact: true })).toBeVisible();
-  await expect(pathway.getByText('Start with clarity', { exact: true })).toBeVisible();
-
-  const services = page.locator('#services');
-  await expect(services.getByRole('heading', { level: 3, name: 'Land Clarity & Action Session' })).toBeVisible();
-  await expect(services.locator('.vnext-offer__price')).toContainText('€111');
-  await expect(services.getByRole('heading', { level: 3, name: 'Focused Roadmap' })).toBeVisible();
-  await expect(services.getByText('€450–€650', { exact: false })).toBeVisible();
-  await expect(services.getByRole('heading', { level: 3, name: 'Holistic Regenerative Concept Masterplan' })).toBeVisible();
-  await expect(services.getByText('From €1,500', { exact: false })).toBeVisible();
-
-  await expect(page.getByRole('heading', { name: 'Natural fences + timber details' })).toBeVisible();
-  await expect(page.getByText('Illustrative learning board · not a surveyed site plan', { exact: true })).toBeVisible();
-  await expect(page.locator('.partners-photo-sprig')).toHaveAttribute('src', 'assets/ornaments/photo-sprig-olive-rosemary.svg');
-  await expect(page.locator('.partners-pathway__roots')).toHaveAttribute('src', 'assets/ornaments/photo-root-fungi-water.svg');
-  await expect(page.locator('.partners-final__divider')).toHaveAttribute('src', 'assets/dividers/heart-hummingbird-vine-divider.svg');
-  await expect(page.locator('header .brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
-  await expect(page.locator('footer .footer-brand img')).toHaveAttribute('src', 'assets/brand/awakening-eden-mark-painted-192.webp');
-  await expect(page.getByRole('link', { name: 'WhatsApp Benjy · Explore a Partnership' }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Email Awakening Eden' })).toBeVisible();
-
-  await settleLazyImages(page);
-  const editorialImages = page.locator('.partners-work-card > img, .partners-final__photo');
-  await expect(editorialImages).toHaveCount(4);
-  const editorialImageBoxes = await editorialImages.evaluateAll((images) => images.map((image) => {
-    const bounds = image.getBoundingClientRect();
-    return {
-      width: bounds.width,
-      height: bounds.height,
-      naturalWidth: image.naturalWidth,
-      naturalHeight: image.naturalHeight
-    };
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  const offers = schema['@graph'].find(entry => entry['@type'] === 'Service').offers;
+  expect(offers).toHaveLength(3);
+  expect(offers[2].priceSpecification).toMatchObject({ minPrice: 250, maxPrice: 650, priceCurrency: 'EUR' });
+  for (const [index, id, price] of [[0, 'walk', '150'], [1, 'online', '111']]) {
+    expect(offers[index]).toMatchObject({ price, priceCurrency: 'EUR', url: 'https://awakeningeden.org/partners#' + id });
+    await expect(page.locator('#' + id + ' h3')).toContainText('€' + price);
+    await expect(page.locator('#' + id + ' a[data-land-contact]')).toContainText('€' + price);
+  }
+  const contact = new URL(await page.locator('.quinta-intro [data-land-contact]').getAttribute('href'));
+  expect(contact.pathname).toBe('/351920067347');
+  expect(contact.searchParams.get('text')).toContain('Who referred you? Maria Silva');
+  await page.getByRole('link', { name: /Refer a client/ }).click();
+  await expect(page).toHaveURL(/#agents$/);
+  await expect(page.locator('#agents li')).toHaveCount(4);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async text => { window.copied = text; } }
   }));
-  for (const [index, box] of editorialImageBoxes.entries()) {
-    expect(box.width, `Partnership editorial image ${index + 1} must occupy a visible-width frame`).toBeGreaterThan(200);
-    expect(box.height, `Partnership editorial image ${index + 1} must occupy a visible-height frame`).toBeGreaterThan(180);
-    expect(box.naturalWidth, `Partnership editorial image ${index + 1} must decode at a real width`).toBeGreaterThan(0);
-    expect(box.naturalHeight, `Partnership editorial image ${index + 1} must decode at a real height`).toBeGreaterThan(0);
+  for (const lang of ['en', 'pt']) {
+    await page.locator('[data-copy="message-' + lang + '"]').click();
+    const message = await page.evaluate(() => window.copied);
+    expect(message).toContain(lang === 'pt' ? '150 €' : '€150');
+    expect(message).toContain(lang === 'pt' ? '111 €' : '€111');
+    expect(message).toContain((lang === 'pt' ? '/partners-pt' : '/partners') + '?ref=Maria+Silva');
+  }
+  await expect(page.locator('#questions summary')).toHaveCount(7);
+  await expect(page.locator('#questions a[href="#deeper-support"]')).toHaveText('land management and project coordination');
+  const question = page.locator('#questions summary').first();
+  await question.press('Enter');
+  await expect(page.locator('#questions details[open]')).toHaveCount(1);
+  await question.press('Enter');
+  await expect(page.locator('#questions details[open]')).toHaveCount(0);
+  const films = page.locator('#see-the-work');
+  await expect(films.locator('.field-films figure, .more-films figure')).toHaveCount(5);
+  await expect(films.locator('video[preload="none"]:not([muted])[playsinline][poster]')).toHaveCount(4);
+  expect(await films.locator('figure:has(video)').evaluateAll(cards => cards.map(card => card.id)))
+    .toEqual(['melides', 'lesson-mulch', 'lesson-mini-swales', 'lesson-living-soil']);
+  await expect(films.locator('details')).toHaveCount(0);
+  await expect(page.locator('#family-quinta .land-story__steps > li')).toHaveCount(4);
+  await expect(page.locator('#family-quinta')).toContainText('water still races along the compacted machine tracks');
+  await expect(page.locator('#family-quinta details')).toHaveCount(0);
+  await expect(page.locator('#outcomes figure > figcaption')).toHaveCount(3);
+  const sticky = page.locator('.mobile-contact');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(sticky).toBeHidden();
+  if ((page.viewportSize()?.width ?? 1440) <= 768) {
+    await page.locator('#family-quinta').scrollIntoViewIfNeeded();
+    await expect(sticky).toBeVisible();
+  }
+  await expect(page.locator('footer')).toHaveCount(1);
+  await expect(page.locator('.botanical-divider img')).toHaveAttribute('srcset', /02-benji.*720w, .*02-benji.*1440w/);
+  await expect(page.locator('#family-quinta h2')).toHaveText('A Family Quinta, Brought Back to Life');
+  await expect(page.locator('main')).not.toContainText(/Adam|Sandra|Luísa/);
+  await expect(page.locator('main img[src*="luisa-sim"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/work-with-benjy');
+  await expect(page.locator('.eden-price-overview__price').nth(0)).toHaveText('€111');
+  await expect(page.locator('.eden-price-overview__price').nth(1)).toHaveText('€150');
+});
+
+test('partners preserve language, referral and section, with a full teaching portrait', async ({ page }) => {
+  await page.goto('/partners?ref=Ana%20Silva#agents');
+  await page.locator('.languages [lang="pt-PT"]').click();
+  await expect(page).toHaveURL(/partners-pt\?ref=Ana\+Silva#agents$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT');
+  await expect(page.locator('h1')).toHaveText('O que pode nascer no seu terreno?');
+  await expect(page.locator('.languages [aria-current]')).toHaveText('Português');
+  await expect(page.locator('#walk img')).toHaveCSS('object-fit', 'contain');
+  await expect(page.locator('#online img')).toHaveCSS('object-fit', 'contain');
+  const message = new URL(await page.locator('#walk [data-land-contact]').getAttribute('href')).searchParams.get('text');
+  expect(message).toContain('150 €');
+  expect(message).toContain('Quem recomendou? Ana Silva');
+  await expect(page.locator('#message-pt')).toContainText('/partners-pt?ref=Ana+Silva');
+  await expect(page.locator('#collaborate')).toContainText('agosto');
+  await page.locator('.languages [lang="en"]').click();
+  await expect(page).toHaveURL(/partners\?ref=Ana\+Silva#agents$/);
+  await page.goto('/partners-pt');
+  await expect(page.locator('#walk [data-land-contact]')).not.toHaveAttribute('href', /Quem/);
+  for (const label of await page.locator('.languages a').all()) {
+    await expect(label).toHaveCSS('white-space', 'nowrap');
+  }
+  await expect(page.locator('#gardens img:visible')).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('partners and Work with Benjy display the forest cross-section and enlarge illustrations', async ({ page }) => {
+  for (const path of ['/partners', '/partners-pt', '/work-with-benjy']) {
+    await page.goto(path);
+    const pt = path === '/partners-pt';
+    const work = path === '/work-with-benjy';
+    const price = page.locator(work ? '#focused-roadmap' : '#deeper-support summary');
+    await expect(price).toContainText(pt ? '250–650 €' : '€250–650');
+    await expect(page.locator('main')).not.toContainText('€450');
+    await expect(page.locator('main img[src*="board_we-mimic"]')).toHaveCount(work ? 2 : 1);
+    if (work) {
+      await expect(page.locator('#design-inspiration img[src*="board_we-mimic"]')).toBeVisible();
+      await expect(page.locator('#design-inspiration .gallery-beds img')).toHaveCount(3);
+      await expect(page.locator('#we-mimic-the-forest img')).toBeVisible();
+    }
+    if (!work) {
+      await expect(page.locator('.quinta-intro #we-mimic-the-forest img')).toBeVisible();
+      await expect(page.locator('.quinta-intro #gardens img:visible')).toHaveCount(3);
+    }
+    const dialog = page.getByRole('dialog');
+    if (!work) {
+      // Reopen before the previous native close event has been delivered.
+      const src = await page.locator('#gardens a.enlarge').evaluateAll(async ([first, second]) => {
+        first.click();
+        const viewer = document.querySelector('dialog.board-lightbox');
+        const closed = new Promise(resolve => viewer.addEventListener('close', resolve, { once: true }));
+        viewer.close();
+        second.click();
+        await closed;
+        return viewer.querySelector('img')?.src;
+      });
+      expect(src).toContain('garden-round-1600.webp');
+      await page.keyboard.press('Escape');
+    }
+    const previews = page.locator('#we-mimic-the-forest a.enlarge, #gardens a.enlarge');
+    await expect(previews).toHaveCount(work ? 1 : 4);
+    for (const preview of await previews.all()) {
+      await preview.press('Enter');
+      await expect(dialog).toBeVisible();
+      const full = dialog.locator('img');
+      await expect(full).toHaveAttribute('src', new URL(await preview.getAttribute('href'), page.url()).href);
+      await full.evaluate(image => image.decode());
+      await expect(dialog.getByRole('button', { name: pt ? 'Fechar' : 'Close' })).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(preview).toBeFocused();
+    }
   }
 });
 
-test('partnership and Work with Benjy pages do not repeat meaningful imagery', async ({ page }) => {
-  const collectMeaningfulImages = async (route) => {
-    await page.goto(route, { waitUntil: 'domcontentloaded' });
-    return page.locator('main img[src]').evaluateAll((images) => images
-      .map((image) => image.getAttribute('src'))
-      .filter((source) => source && !source.includes('/brand/') && !source.includes('/ornaments/') && !source.includes('/dividers/')));
-  };
+test('partners and Work with Benjy show the contour site and proposed planting separately', async ({ page }) => {
+  for (const path of ['/partners', '/partners-pt', '/work-with-benjy']) {
+    await page.goto(path);
+    const study = page.locator('#contour-forest');
+    await expect(study.locator('img')).toHaveCount(2);
+    await expect(study.locator('figcaption').first()).toHaveText(/Site photograph|Fotografia/);
+    await expect(study.locator('figcaption').last()).toHaveText(/Illustration|Ilustração/);
+    await expect(study.locator('a img')).toHaveAttribute('src', /contour-food-forest-concept-v2/);
+    await study.locator('a img').scrollIntoViewIfNeeded();
+    await study.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  }
+});
 
-  const workImages = await collectMeaningfulImages('/work-with-benjy');
-  const partnerImages = await collectMeaningfulImages('/partners');
-  const repeatedOnPartnerPage = partnerImages.filter((source, index) => partnerImages.indexOf(source) !== index);
-  const sharedAcrossWorkPages = partnerImages.filter((source) => workImages.includes(source));
+test('partner media and QR handouts resolve and each story uses distinct images', async ({ page, request }) => {
+  await page.goto('/partners');
+  for (const link of await page.locator('#agents [download]').all()) {
+    const response = await request.get('/' + await link.getAttribute('href'));
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toMatch(/application\/pdf|image\/jpeg/);
+  }
+  const sources = await page.locator('main img').evaluateAll(images => images.map(image => image.src));
+  expect(new Set(sources).size).toBe(sources.length);
+  await page.evaluate(() => Promise.all([...document.images].map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
+});
 
-  expect(repeatedOnPartnerPage, 'Partnership page repeats a meaningful image').toEqual([]);
-  expect(sharedAcrossWorkPages, 'Partnership and Work with Benjy reuse meaningful imagery').toEqual([]);
+test('new garden gallery preserves prices and separates concepts from real work', async ({ page }) => {
+  const expected = ["assets/partners/garden-syntropic-market-concept-1200.webp","assets/partners/garden-living-sanctuary-concept-1200.webp","assets/work-with-us/gallery/casa-oasis-garden-detail.jpg","assets/projects-benjy-created/benjy-finished-deep-raised-bed-960w.webp","assets/work-with-us/gallery/moinhos-citrus-gardens.jpg","assets/projects-benjy-created/benjy-thriving-mulched-kitchen-garden-960w.webp"];
+  for (const path of ['/work-with-benjy', '/partners', '/partners-pt']) {
+    await page.goto(path);
+    const work = path === '/work-with-benjy';
+    const pt = path === '/partners-pt';
+    const gallery = page.locator('#garden-evidence');
+    await expect(gallery).toHaveCount(1);
+    await expect(gallery).toBeVisible();
+    await expect(gallery.locator('.garden-concepts img')).toHaveCount(2);
+    await expect(gallery.locator('.garden-real img')).toHaveCount(4);
+    await expect(gallery.locator('.garden-concepts')).toContainText(pt ? 'Conceito ilustrado' : 'Illustrated concept');
+    await expect(gallery.locator('.garden-real')).toContainText(pt ? 'Projeto real' : 'Real project');
+    const sources = await gallery.locator('img').evaluateAll(images => images.map(img => img.getAttribute('src')));
+    expect(sources).toEqual(expected);
+    expect(new Set(sources).size).toBe(6);
+    for (const image of await gallery.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+      expect(await image.getAttribute('alt')).toBeTruthy();
+    }
+    for (const [i, link] of (await gallery.locator('figure a').all()).entries()) {
+      await expect(link).toHaveAttribute('href', expected[i]);
+      await expect(link).toHaveAttribute('target', '_blank');
+    }
+    const order = await page.evaluate(({work}) => {
+      const gallery = document.querySelector('#garden-evidence');
+      const after = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (work) {
+        const opening = document.querySelector('#design-inspiration');
+        return opening.contains(gallery)
+          && after(opening.querySelector('.gallery-beds'), gallery)
+          && after(gallery, opening.querySelector('.gallery-next'))
+          && ['#from-the-land', '#eden-price-overview-title', '#services'].every(sel => after(gallery, document.querySelector(sel)));
+      }
+      return ['#services', '#see-the-work'].every(sel => after(document.querySelector(sel), gallery));
+    }, {work});
+    expect(order).toBe(true);
+    if (work) {
+      const originals = await page.locator('main figure img:not(#design-inspiration img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
+      expect(sources.filter(src => originals.includes(src)).sort()).toEqual(expected.slice(2).sort());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });
 
 test('public PDFs remain reachable', async ({ request }) => {
@@ -538,17 +729,55 @@ test('Start Here keeps field evidence distinct from design concepts and exposes 
   await expect(page.locator('.eden-orchard-comparison')).toContainText('not a survey or engineering drawing');
   await expect(page.locator('.eden-grow-with-us').getByRole('link', { name: /Explore Regenerative Land Support/ })).toHaveAttribute('href', '/work-with-benjy');
   await expect(page.locator('.land-invite').getByRole('link', { name: /Work with Benjy/ })).toHaveAttribute('href', '/work-with-benjy');
-  await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#welcome');
+  await expect(page.getByRole('link', { name: /Read the guide online/ }).first()).toHaveAttribute('href', '#contents');
   await expect(page.locator('.guide-begins')).toContainText('The online guide begins here');
+  await expect(page.locator('.opening-letter')).toContainText('It is our journey and our offering');
+  await expect(page.locator('.opening-letter').getByRole('heading', {name:'Our story: From hustle and separation to interbeing'})).toBeVisible();
+  await expect(page.locator('.opening-letter')).toContainText('PR and communications');
+  await expect(page.locator('.opening-letter')).toContainText('industrial mechanic');
+  await expect(page.locator('.opening-letter')).toContainText('Ulysses butterflies');
+  await expect(page.locator('.opening-letter').getByRole('heading', {name:'With gratitude: the roots beneath this guide'})).toBeVisible();
   await expect(page.locator('.interbeing-contrast li')).toHaveCount(12);
   await expect(page.getByRole('link', { name: /Meet Sofia · Yoga/ })).toHaveAttribute('href', '/sofia');
-  for (const board of ['13-living-orchard-relationships-v2', '12-biomass-loop-v2', '10-living-soil-sponge-water-v2', '09-regenerative-engine-v2']) {
+  for (const board of ['13-living-orchard-relationships-v2', '09-regenerative-engine-v2']) {
     for (const variant of ['', '-portrait']) {
       const diagram = await request.get(`/assets/educational-boards/${board}${variant}.svg`);
       expect(diagram.status()).toBe(200);
       expect(diagram.headers()['content-type']).toContain('image/svg+xml');
     }
   }
+  // Two retired diagrams remain on disk for rollback but must not render on this guide.
+  for (const retired of ['10-living-soil-sponge-water-v2', '12-biomass-loop-v2']) {
+    await expect(page.locator(`img[src*="${retired}"], source[srcset*="${retired}"]`)).toHaveCount(0);
+  }
+  for (const [file, width, height] of [
+    ['guide-water-one-rain-two-landscapes-v2.webp', 1440, 811],
+    ['guide-power-of-pruning-and-biomass.webp', 1440, 810]
+  ]) {
+    const route = `/assets/guide-one/${file}`;
+    const response = await request.get(route);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/webp');
+    const image = page.locator(`img[src="assets/guide-one/${file}"]`);
+    await expect(image).toHaveCount(1);
+    const details = page.locator('details.board-details').filter({ has: image });
+    await details.locator('summary').click();
+    await expect(details).toHaveAttribute('open', '');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([width, height]);
+    await expect(image).toHaveCSS('object-fit', 'contain');
+    const trigger = details.locator('.board-zoom').filter({ has: image });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    await trigger.click();
+    await expect(page.locator('.board-lightbox')).toBeVisible();
+    await expect(page.locator('.board-lightbox img')).toHaveAttribute('src', new RegExp(file.replace('.', '\\.')));
+    await page.locator('.board-lightbox__close').click();
+    await expect(page.locator('.board-lightbox')).not.toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await details.locator('summary').click();
+  }
+  await expect(page.locator('.board-details').filter({ hasText: 'what a percentage point of water really means' })).toContainText('30,000');
+  await expect(page.locator('.board-details').filter({ hasText: 'the power of selective pruning and biomass' })).toContainText('In Mediterranean summers, biomass is also fuel');
   // Phones receive the portrait board, so labels stay readable without sideways scrolling.
   if ((page.viewportSize()?.width ?? 1440) <= 640) {
     const board = page.locator('.eden-orchard-comparison img');

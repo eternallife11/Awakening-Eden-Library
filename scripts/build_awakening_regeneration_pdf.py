@@ -26,7 +26,9 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "Awakening-Regeneration-Guide.pdf"
+# Builds the archived July 2026 edition. The current PDF has its own content master in
+# docs/awakening-eden/content-sources/awakening-regeneration/.
+OUT = ROOT / "Awakening-Regeneration-Guide-Edition-1-July-2026.pdf"
 PAGE_W, PAGE_H = A4
 
 FOREST = colors.HexColor("#344734")
