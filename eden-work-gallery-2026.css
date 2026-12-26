@@ -1,0 +1,38 @@
+/* Awakening Eden: small, additive visual + process improvements to Work with Benjy. */
+.early-design-gallery .ae-gallery-heading { margin: 1.15rem 0 1.2rem; }
+.early-design-gallery .ae-gallery-heading h3 { margin-bottom: .15rem; }
+.early-design-gallery .ae-gallery-heading p { margin: 0; color: #536457; line-height: 1.5; }
+.early-design-gallery .ae-gallery-concepts-title { margin: clamp(2rem,4vw,3rem) 0 1rem; }
+.early-design-gallery .garden-real { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.55rem,1.8vw,1.2rem); margin: 0 0 2.2rem; }
+.early-design-gallery .garden-real figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #d5d4bd; border-radius: .8rem; background: #fffdf6; }
+.early-design-gallery .garden-real a { display: block; }
+.early-design-gallery .garden-real img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.early-design-gallery .garden-real figcaption { padding: .65rem .8rem .85rem; font-size: .9rem; line-height: 1.4; color: #355444; }
+.vnext-hero .hero-first-steps__links .ae-text-email { display: inline-flex; align-items: center; padding: .6rem .5rem; color: #284c3a; text-underline-offset: .2em; font-weight: 650; }
+.ae-easy-process { margin: clamp(2.2rem,5vw,4rem) 0; padding: clamp(1.25rem,3vw,2.4rem); border-radius: 1.25rem; border: 1px solid #c9d0b4; background: #f5f4e9; color: #294536; }
+.ae-easy-process h2,.ae-final-invite h2 { font-family: "Cormorant Garamond",Georgia,serif; font-size: clamp(2rem,3.8vw,3rem); line-height: 1.13; margin: .25rem 0 1rem; color: #284b38; }
+.ae-process-intro { max-width: 49rem; line-height: 1.55; }
+.ae-process-steps { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .75rem; }
+.ae-process-steps li { min-width: 0; background: #fffef9; border: 1px solid #e1ddc6; border-radius: .95rem; padding: 1rem .85rem; }
+.ae-process-num { display: block; color: #72815d; font-weight: 700; font-size: .83rem; letter-spacing: .12em; }
+.ae-process-steps h3 { font-family: "Cormorant Garamond",Georgia,serif; font-size: clamp(1.4rem,2vw,1.75rem); line-height: 1.12; color: #284b38; margin: .45rem 0; }
+.ae-process-steps p { margin: 0; line-height: 1.48; font-size: .94rem; }
+.ae-process-belief { border-top: 1px solid #d4d7c6; padding: 1rem 0 0; }
+.ae-process-belief p { margin: 0 0 .45rem; line-height: 1.55; }
+.ae-process-belief-links { display: flex; flex-wrap: wrap; gap: .35rem .7rem; }
+.ae-process-belief-links a,.ae-process-actions>a:not(.button) { color: #245641; text-underline-offset: .18em; font-weight: 650; }
+.ae-process-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1.25rem; }
+.ae-final-invite { background: #e7ecdc; text-align: center; padding: clamp(2.5rem,5vw,5rem) 0; }
+.ae-final-invite__inner { max-width: 52rem; margin: auto; }
+.ae-final-invite__inner>p { max-width: 43rem; margin: .7rem auto; line-height: 1.65; }
+.ae-final-invite .ae-process-actions { justify-content: center; }
+.ae-final-invite .ae-final-invite__note { font-size: .9rem; color: #506253; margin-top: 1.2rem; }
+@media(max-width:66rem) { .ae-process-steps { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:46rem) {
+  .early-design-gallery .garden-real { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ae-process-steps { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+  .ae-process-steps li { padding: .9rem 1rem; }
+  .ae-process-steps h3 { font-size: 1.6rem; }
+  .ae-final-invite .ae-process-actions>a { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ae-easy-process *, .ae-final-invite * { scroll-behavior: auto !important; } }
