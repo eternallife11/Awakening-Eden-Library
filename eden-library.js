@@ -46,6 +46,10 @@
       });
     }
 
+    document.querySelectorAll('.film-category').forEach((group) => {
+      const groupCards = Array.from(group.querySelectorAll('.resource-card'));
+      if (groupCards.length) group.hidden = Boolean(query) && !groupCards.some(card => !card.hidden);
+    });
     sections.forEach((section) => {
       const sectionCards = Array.from(section.querySelectorAll('.resource-card'));
       if (!sectionCards.length) return;
@@ -84,3 +88,18 @@
 
   apply();
 })();
+
+// An official linked thumbnail may be blocked or unavailable: retain the existing safe fallback.
+document.querySelectorAll('img[data-film-fallback]').forEach((img) => {
+  const fallback = () => {
+    if (!img.dataset.filmFallback) return;
+    const card = img.closest('.film-card-photo');
+    img.src = img.dataset.filmFallback;
+    img.alt = img.dataset.filmFallbackAlt || 'Illustrative film reference image';
+    delete img.dataset.filmFallback;
+    const credit = card?.querySelector('.film-fallback-credit');
+    if (credit) credit.hidden = false;
+  };
+  img.addEventListener('error', fallback, {once:true});
+  if (img.complete && !img.naturalWidth) fallback();
+});
