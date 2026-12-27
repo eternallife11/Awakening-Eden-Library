@@ -1,5 +1,10 @@
 # Awakening Eden — current handoff
 
+## 27 December 2026 · The Economics of Eating (private review candidate)
+
+- Added Local Futures' 18-minute film with Helena Norberg-Hodge, by Jake Marquez and Maren Morgan, immediately after Groundswell; linked from the beginner film pathway. The official film page itself uses the same YouTube thumbnail; we reference that publisher-hosted preview (no copied artwork, film, or audio) and keep the existing labeled illustration fallback. Direct official sources: https://www.localfutures.org/films/the-economics-of-eating/ and https://www.youtube.com/watch?v=2WdGvF9zXf8. Further source: https://www.fao.org/interactive/state-of-food-and-agriculture/en/ on true food costs. No claims of universal subsidies or unverified intent.
+- The existing design/order, search, guide and other cards are intact. Browser test covers new film ordering, links and search, preserving existing assertions. No production merge or deployment; review exact preview and CI before publication.
+
 ## 27 December 2026 · Work with Benjy — real gardens first (review candidate)
 
 - Benjy’s newest 16:25–16:27 direction: keep Regenerating Portugal as the Work With Benjy headline, the teaching photo and real drone inset; warm clear €150 land walk/vision talk and €111 online clarity & empowerment, intake form and optional free 15–30 minute call. Real project photos first, then films (mulch lesson higher), then smaller labelled concept illustrations. Partner page is the visual reference and its layout/sequence should remain intact. No price change or new offers.
