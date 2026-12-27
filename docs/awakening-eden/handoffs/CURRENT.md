@@ -1,5 +1,12 @@
 # Awakening Eden — current handoff
 
+## 27 December 2026 · Work with Benjy — real gardens first (review candidate)
+
+- Benjy’s newest 16:25–16:27 direction: keep Regenerating Portugal as the Work With Benjy headline, the teaching photo and real drone inset; warm clear €150 land walk/vision talk and €111 online clarity & empowerment, intake form and optional free 15–30 minute call. Real project photos first, then films (mulch lesson higher), then smaller labelled concept illustrations. Partner page is the visual reference and its layout/sequence should remain intact. No price change or new offers.
+- Work opening gallery uses nine already-public authentic photographs, including partner-page orange-tree work, pumpkin/flower polyculture, Cairns, Melides mulch, Moinhos citrus, Benjy's garden, Casa Oasis, mulched planting islands and rustic timber beds. Original images and other portfolio/story sections remain available. Real proof and concepts separated; keep compact painted concept art after films, not before. Regenerating Portugal video now follows the field videos, before the concept art. No new generative images, no re-encoding or new media.
+- Partner EN/PT: keep its approved headline, natural-photo first composition, illustrations, teaching-image price card and films unchanged; add only unobtrusive price links in intro and truthful Portuguese-learning description. No layout changes, translations otherwise preserved.
+- Candidate based on main 523e1b07d73e53f9032d0d2ed91e833276ba2d7d. Work page, partner EN/PT, focused browser assertions and handoff only. Separate open drafts #83 and #87 remain unchanged; coordinate shared handoff/test file conflicts before integration. Living Library production deployment run 52132470751 verified live; no production release of this new candidate yet. Tests and desktop/mobile exact-head visual review required before owner approval.
+
 ## 27 December 2026 · Living Library regeneration cinema + community foundations — draft
 
 - Isolated branch from main `9fb1c08070dc771ce836fece5a9e66e1cb1a8eee`. Current production and existing four pathways, founders, free guide CTAs, all existing resource shelves and owner-approved art are intact. No other pages, offers or production deployment changed.
