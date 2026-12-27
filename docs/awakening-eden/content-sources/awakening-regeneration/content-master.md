@@ -142,6 +142,26 @@ Roots and soil life bind small grains into crumbs. Between the crumbs are spaces
 
 **First step.** Take one handful of bare soil and one from under a tree. Smell them. Crumble them. Which one feels more alive?
 
+## Grow your own fertility · from sand to clay
+<!-- id: grow-your-own-fertility | part: Seeing with New Eyes | kind: chapter | art: guide1_E | alt: Living soil community beneath an olive tree. -->
+
+Over and over, from sandy soils to heavy clay, we come back to living cover, biomass and soil organic matter. Organic matter can help sand hold nutrients and water, and clay build stable structure and spaces for air and water.[^13] {E}
+
+If a restrictive compacted layer is confirmed, one careful loosening can help establish roots: a broadfork in a small garden or targeted deep rip lines with experienced site-specific guidance on larger land. Never rip by default or work wet soil. Follow with living roots and cover, and prevent re-compaction.[^14] {E}
+
+Feed the soil with clean prunings, leaves, straw, wood chips and suitable woody edges. Add mature compost or well-rotted manure when needed; clean, nutrient-charged biochar is optional and should be tested.[^15] {E} No material? Grow it: choose cover crops and support/biomass plants for your season, water, space and fire context. From the smallest organic garden to an orchard or farm, grow more of your own fertility. {P}
+
+**The benefits of biomass and mulch.** {E}[^16]
+
+- Sponge effect: reduce evaporation, soften rain impact, help water infiltrate and store in healthier soil.
+- Microclimate: moderate soil temperature and protect roots from heat, wind and drying.
+- Soil food web: fungi, bacteria, earthworms and other decomposers turn residues into nutrients and organic matter; living roots nourish symbiotic partners.
+- Soil structure: stable crumbs, pores, aeration and root pathways; less surface crust and erosion.
+- More allies: ground beetles, spiders and other predators may help control some pests; mulch can shelter slugs too.[^17][^18]
+- Resilience: suppress some weeds, support healthier roots and recycle homegrown fertility, reducing dependence on purchased inputs over time.
+
+**First step.** Cover one patch of soil or sow a suitable living cover this season. Keep trunks and stems clear, test inputs, use mature compost/manure safely and protect fire-safe setbacks. Manage living cover's competition for water as summer approaches.
+
 ## Water first
 <!-- id: water | part: Seeing with New Eyes | kind: chapter | art: rain-on-three-slopes | art2: guide1_H | alt: Where does the rain go? Three slopes in the same storm. Bare: water runs off. Mulched: water slows. Living: water sinks in. | alt2: The Mediterranean green bridge: one olive grove through autumn rains, green winter cover, spring flowers and a mulched, low and fire-safe summer. -->
 
@@ -328,6 +348,13 @@ We are students before we are teachers. Thank you to the growers, scientists and
 11. Lerman and others (2018). To mow or to mow less. *Biological Conservation* 221. [US Forest Service](https://research.fs.usda.gov/treesearch/55816)
 12. Despacho n.º 675/2026, article 14, Diário da República, 21 January 2026. [Text, via Câmara Municipal de Ílhavo](https://www.cm-ilhavo.pt/cmilhavo2020/uploads/document/file/10066/despacho_675_2026.pdf)
 
-Rules and research change. Sources checked on 15 December 2026. Nothing here replaces local, site-specific or legal advice.
+13. Oregon State University Extension. Improving garden soils with organic matter. [Source](https://extension.oregonstate.edu/catalog/pub/ec-1561-improving-garden-soils-organic-matter)
+14. University of Minnesota Extension. Soil compaction; when corrective deep loosening may be useful. [Source](https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/soil-compaction)
+15. Utah State University Extension. What is biochar? Nutrient enrichment and context. [Source](https://extension.usu.edu/dirtdiggersdigest/what-is-biochar)
+16. USDA NRCS. Soil health management: cover, living roots, diversity and reduced disturbance. [Source](https://www.nrcs.usda.gov/conservation-basics/soil/soil-health/soil-health-management)
+17. UC Integrated Pest Management. Predaceous ground beetles and beneficial predator ecology. [Source](https://ipm.ucanr.edu/natural-enemies/predaceous-ground-beetles/)
+18. Penn State Extension. Slugs and their control: shelter and natural enemies. [Source](https://extension.psu.edu/slugs-and-their-control)
+
+Rules and research change. Sources checked on 15 December 2026; additional soil and mulch references checked 27 December 2026. Nothing here replaces local, site-specific or legal advice.
 
 **Credits.** Text: Benjamin Sauber and Sofia, Awakening Eden. Paintings: Awakening Eden Creative Studio, made with AI image tools under our direction. Photographs: Benjy and Sofia's own work. Writing and layout were supported by AI.
