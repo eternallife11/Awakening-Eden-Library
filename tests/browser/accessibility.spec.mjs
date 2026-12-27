@@ -8,6 +8,7 @@ const importantRoutes = [
   ['work-with-us', '/work-with-us'],
   ['work-with-benjy', '/work-with-benjy'],
   ['partners', '/partners'],
+  ['partners-pt', '/partners-pt'],
   ['regenerate-together', '/regenerate-together']
 ];
 

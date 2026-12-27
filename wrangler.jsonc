@@ -37,6 +37,6 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     // Static assets remain asset-first. Only this API endpoint reaches Worker code first.
-    "run_worker_first": ["/api/enquiry"]
+    "run_worker_first": ["/api/enquiry", "/assets/video/*"]
   }
 }

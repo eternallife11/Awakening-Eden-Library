@@ -77,11 +77,6 @@ Symbolic or spiritual interpretations must be presented as worldview, poetry or 
 
 Retain the current painted botanical system:
 - `assets/corners/botanical-corner-*.webp`
-- `assets/dividers/botanical-divider-*.webp`
-- `assets/dividers/heart-hummingbird-vine-divider.svg`
-- `assets/dividers/lotus-roots-botanical-divider.svg`
-- `assets/dividers/moon-seed-botanical-divider.svg`
-- `assets/dividers/flowing-suns-living-codes-divider-*`
 - current photo ornaments for land, people, roots, fungi and water.
 
 Use major portals rarely and with purpose. Real photography remains the trust layer.
@@ -139,3 +134,14 @@ The CI visual-lock guard is part of the permanent protection against regressions
 Every visual and page decision should ask:
 
 Is it true? Is it practical? Does it serve life? Does it regenerate? Is it beautiful without becoming confusing or heavy? Does it leave people, communities and ecosystems more capable, connected and alive?
+
+## Painted chapter dividers · 21 December 2026
+
+Use each painting at most once per page, only at a change of chapter. Both 720 and 1440 px WebP versions live in `assets/dividers/`.
+
+- A · `01-awakening-eden-universal-tree-of-life` for guides, regeneration, Start Here and village life.
+- B · `02-benji-celtic-living-land-hummingbird` for land, Benjy, Journey and partners.
+- C · `03-sofia-moon-garden-butterfly` for Heart, Thriving, Journal and reflection.
+- D · `04-living-library-garden-book` for Living Library and deeper reading.
+
+Keep `celtic-tree-of-life.webp` only where already used, once per page. Retain the files for `botanical-divider-01.webp` through `botanical-divider-06.webp`, `heart-hummingbird-vine-divider.svg`, `lotus-roots-botanical-divider.svg` and `moon-seed-botanical-divider.svg` in the repository. All nine are retired from public pages. Leave `flowing-suns-living-codes-divider-*` unused.

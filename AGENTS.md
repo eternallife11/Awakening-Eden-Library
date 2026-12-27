@@ -40,7 +40,7 @@ Do not revive an older visual generation simply because its asset still exists.
 - Separate established evidence, practitioner observation, tradition and spiritual worldview when factual claims matter.
 - Avoid unsupported ecological, medical, frequency or sacred-geometry claims.
 - Work With Benjy should prioritize proof and outcomes before long process explanations.
-- Draft prices €95 / €225 remain private until Benjy explicitly approves publication.
+- Benjy confirmed on 21 December 2026: free 15–30 minute WhatsApp intro, €150 local land walk, €111 introductory winter online session, €250–650 focused design, masterplans from €1,500, €45–55/hour design and €25–35/hour implementation. Keep page copy and schema aligned. Benjy and Sofia approve publication.
 - Preserve the property-buyer referral funnel in the finish queue; do not invent new public offers without approval.
 
 ## Git and deployment safety
