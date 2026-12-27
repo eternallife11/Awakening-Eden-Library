@@ -418,6 +418,13 @@ test('future pathways are honest, connected and lightly surfaced', async ({ page
   await expect(page.getByText('Future vision · not yet a physical village', { exact: true })).toBeVisible();
   await expect(page.getByText(/No final village site, legal structure, planning permission/)).toBeVisible();
 
+  const precedent = page.locator('#village-homes-davis');
+  await expect(precedent.getByRole('heading', { name: 'What if a neighbourhood were a living garden?' })).toBeVisible();
+  await expect(precedent.getByRole('link', { name: /Watch Andrew Millison’s visit/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=sE80jDZBXp8');
+  await expect(precedent.getByRole('link', { name: 'Explore the original Village Homes' })).toHaveAttribute('href', 'https://www.villagehomesdavis.org/home');
+  await expect(precedent).toContainText('community market gardens');
+  await expect(precedent).toContainText('A precedent is a teacher, not a blueprint.');
+
   await page.goto('/village-research', { waitUntil: 'domcontentloaded' });
   await expect(page.getByText('Research scaffold · growing openly', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Seven shelves before a site or offer.' })).toBeVisible();
