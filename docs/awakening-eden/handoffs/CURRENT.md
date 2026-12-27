@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 27 December 2026 · Living Library regeneration cinema + community foundations — draft
+
+- Isolated branch from main `9fb1c08070dc771ce836fece5a9e66e1cb1a8eee`. Current production and existing four pathways, founders, free guide CTAs, all existing resource shelves and owner-approved art are intact. No other pages, offers or production deployment changed.
+- Cinema now immediately follows the starter guides and founders. Eight favourites: Kiss the Ground, Cowspiracy, The Biggest Little Farm, Farmer’s Footprint, Common Ground, Groundswell, How to Live on Earth, The Eternal Song; authentic linked official video thumbnails (no video/audio embed, no autoplay) and one film-promotion key-art asset. WaterBear and Films For Action have their own shelf; the original fallback images and their credits remain on network failures. A Farm for the Future retains labelled illustration, pending authorised actual image.
+- GEN, ERC (formerly restoration camps), TLC and other community directories are clearer; local-law resources and actual project examples added. Legal resources independent, no implied partnership or private law opt-out. Sacred Honor / ambiguous New Earth Village not endorsed or linked as Portuguese legal services.
+- Changed Living Library HTML/CSS/JS, `_headers` (allow only official linked YouTube image host; no frames or scripts), 3 image assets, focused browser assertions and handoff. Original image sources: How to Live on Earth official social toolkit https://howtoliveonearth.net/social-toolkit ; Singapore photo Pagodashophouse CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:Before_and_After_Aerial_View_of_Bishan_Park.jpg ; Nijmegen DaMatriX CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Spiegelwaal.jpg. Photos copied unmodified except film promotional key art resized. All other film images are linked provider previews, no rehost.
+- Validation: HTML parsed, unique IDs and local anchors checked, node syntax checked; 15 official image references and fallback paths, no new autoplay media. CI public build/desktop/mobile review and actual image loads pending. Next: verify preview and exact-head checks, Claude visual review, then Benjy/Sofia approval before any production merge. Never merge because tests alone pass.
+
 ## 22 December 2026 · Free guide story refinement · combined candidate
 
 - Work with Benjy #82 merged to main as `2923383f0c24b2db63dc6a4ede4c320f880ff97b` after exact-head preview and public build/browser QA passed. Production dispatch/verification is separate and not yet confirmed.
