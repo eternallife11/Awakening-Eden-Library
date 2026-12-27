@@ -269,6 +269,15 @@
     @media (max-width:360px) {
       .eden-garden-evidence .garden-concepts { grid-template-columns:minmax(0,1fr); }
     }
+    /* Keep the title and intro above the offers on small screens. Legacy
+       display:contents flattened the copy and put new unordered children first. */
+    @media (max-width:42rem) {
+      .work-vnext .vnext-hero__grid > .vnext-hero__copy { display:block; order:1; width:100%; }
+      .work-vnext .vnext-hero__grid > .vnext-hero__photo { order:2; }
+      .work-vnext .vnext-hero__grid > #start-here { order:3; }
+      .work-vnext .vnext-hero__grid > .vnext-hero__cta { order:4; }
+      .work-vnext .vnext-hero__grid > .vnext-hero__landscape { order:5; }
+    }
     .work-vnext .illustrated-ideas { max-width:51rem; margin:clamp(1.8rem,4vw,3rem) auto; }
     .illustrated-ideas .gallery-feature { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
     .illustrated-ideas .gallery-feature img { max-height:20rem; object-fit:contain; background:#fbf8ee; }

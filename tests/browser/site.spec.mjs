@@ -220,6 +220,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   expect(await firstSteps.locator('a').count()).toBe(4);
   expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('get-clarity');
   expect(await page.evaluate(() => document.querySelector('#get-clarity').getBoundingClientRect().top < document.querySelector('#design-inspiration').getBoundingClientRect().top)).toBe(true);
+  expect(await page.evaluate(() => document.querySelector('#work-hero-title').getBoundingClientRect().top < document.querySelector('.hero-positioning').getBoundingClientRect().top && document.querySelector('.hero-positioning').getBoundingClientRect().top < document.querySelector('#get-clarity').getBoundingClientRect().top)).toBe(true);
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
