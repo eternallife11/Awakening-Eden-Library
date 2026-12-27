@@ -1,5 +1,15 @@
 # Awakening Eden — current handoff
 
+## 27 December 2026 · Shared biomass and fertility teaching — free guide review candidate
+
+- Benjy requested a consistent biomass/soil organic matter teaching in both guides and the full positive mulch/biomass benefits, including beneficial predators. Free-guide /start-here Chapter Four now has a compact field note, cross-linked from syntropic thinking; sources and relevant archive-video framing updated, spoken transcript not edited. Current print content master has a standalone insert to render with the original artwork during the next private PDF review. Existing public downloadable PDF not changed. No other guide content, price, artwork or video changed. Paid guide private project is separate from public repo.
+- Based on production merge 523e1b07d73e53f9032d0d2ed91e833276ba2d7d. Isolated draft, preserve #83 mission/gift-back candidate and recheck when integrating, no production approval for this guide change. Source links: OSU organic matter, UMN compaction, USU biochar, NRCS soil health, UC IPM ground beetles, PSU slugs. Site constraints are explicit; no universal deep ripping, pest control, inputs or water saving claim.
+- HTML unique IDs/anchors and source numbering checked; exact-head CI and preview still required.
+
+## 27 December 2026 · Living Library published
+
+- Benjy approved release after checks. #86 head da0ed2f7b933fd60fb6b2ee883f682e95f354ae8 passed both CI and preview; actual desktop/mobile inspection, 16 official image surfaces loaded, search and project images verified, no console errors/overflow. Merged as 523e1b07d73e53f9032d0d2ed91e833276ba2d7d. Manual deploy run #8 (52132470751) successful, live `/living-library` contains favourites, film platforms, village foundations and project gallery, all 6 primary routes and 3 new local images returned 200. No unapproved other PRs merged.
+
 ## 27 December 2026 · Living Library regeneration cinema + community foundations — draft
 
 - Isolated branch from main `9fb1c08070dc771ce836fece5a9e66e1cb1a8eee`. Current production and existing four pathways, founders, free guide CTAs, all existing resource shelves and owner-approved art are intact. No other pages, offers or production deployment changed.
