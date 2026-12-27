@@ -819,11 +819,17 @@ test('Living Library favoured films and communities are easy to find, with linke
   await page.goto('/living-library', {waitUntil:'domcontentloaded'});
   const favorites = page.locator('#films-favorites');
   await expect(favorites.getByRole('heading', {name:'Regenerative empowerment films'})).toBeVisible();
-  expect(await favorites.locator('h4').allTextContents()).toEqual(['Kiss the Ground','Cowspiracy','The Biggest Little Farm','Farmer’s Footprint: Regeneration – The Beginning','Common Ground','Groundswell (2026)','How to Live on Earth','The Eternal Song']);
+  expect(await favorites.locator('h4').allTextContents()).toEqual(['Kiss the Ground','Cowspiracy','The Biggest Little Farm','Farmer’s Footprint: Regeneration – The Beginning','Common Ground','Groundswell (2026)','The Economics of Eating','How to Live on Earth','The Eternal Song']);
   await expect(favorites.locator('#film-groundswell .film-preview-link')).toHaveAttribute('href','https://www.youtube.com/watch?v=yjd6Sylmukc');
+  await expect(favorites.locator('#film-economics-eating .film-preview-link')).toHaveAttribute('href','https://www.youtube.com/watch?v=2WdGvF9zXf8');
+  await expect(favorites.locator('#film-economics-eating .film-btn')).toHaveAttribute('href','https://www.localfutures.org/films/the-economics-of-eating/');
+  await expect(page.locator('.library-start__more a[href="#film-economics-eating"]')).toBeVisible();
   await expect(favorites.locator('#film-earth img')).toHaveAttribute('src', /how-to-live-on-earth-official.jpg/);
   await expect(page.locator('#films-platforms').getByRole('heading',{name:'Films For Action'})).toBeVisible();
   const search = page.getByRole('searchbox',{name:'Search Living Library resources'});
+  await search.fill('The Economics of Eating');
+  await expect(page.locator('#film-economics-eating')).toBeVisible();
+  await expect(page.locator('#film-eternal')).toBeHidden();
   await search.fill('The Eternal Song');
   await expect(page.locator('#film-eternal')).toBeVisible();
   await expect(page.locator('#films-earth')).toBeHidden();
