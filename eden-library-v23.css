@@ -1004,3 +1004,23 @@ body.page-library {
 .path-card[hidden], .path-grid[hidden], .library-finder[hidden] { display: none !important; }
 /* The topic bar now sits right under search: a little breathing room above it. */
 .library-front + .quicknav { margin-top: 0; }
+
+/* 2026-12-27: official-video previews link out, never autoplay. Existing fallbacks remain. */
+.film-card-photo--official { background: #182b21; }
+.film-preview-link { display:block; position:relative; isolation:isolate; color:inherit; }
+.film-card-photo--official img { aspect-ratio: 16 / 9; object-fit:cover; background: #182b21; }
+.film-preview-play { position:absolute; inset:auto auto 0.7rem 0.75rem; background:rgba(16,40,25,.92); color:#fffdf7; border-radius:50%; width:2.55rem; height:2.55rem; display:grid; place-items:center; font-size:1.04rem; border:1px solid rgba(255,253,247,.7); }
+.film-preview-link:focus-visible { outline:3px solid #e3b686; outline-offset:-4px; }
+.film-preview-label { display:block; padding:.46rem .85rem; background:#203d29; color:#fffdf7; font-size:.72rem; line-height:1.35; text-decoration:none; overflow-wrap:anywhere; }
+.film-preview-label:is(a):hover { text-decoration:underline; }
+.film-fallback-credit { color:#fffdf7; font-size:.72rem; padding:.35rem .85rem; }
+.film-fallback-credit .film-card-photo-credit { position:static; color:#fffdf7; padding:0; background:none; }
+.film-category--favorites .film-category__head .kicker { color:#e3b686; }
+.film-category--favorites .film-card { min-width:0; }
+.library-network-shelf .film-category__head p { color:rgb(255 253 247 / .84); }
+@media (max-width: 44rem) { .film-preview-label { padding:.55rem .8rem; } }
+
+.network-reference-photo { margin:0; }
+.network-reference-photo img { display:block; width:100%; height:auto; border-radius:.6rem; }
+.network-reference-photo figcaption { color:var(--umber); font-size:.72rem; line-height:1.35; margin:.4rem 0 .75rem; }
+.network-reference-photo figcaption a { color:var(--forest); text-decoration:underline; }
