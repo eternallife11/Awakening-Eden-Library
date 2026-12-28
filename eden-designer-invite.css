@@ -100,3 +100,23 @@
   .designer-invite__actions { justify-items: stretch; text-align: center; }
   .designer-invite__actions .button { white-space: normal; }
 }
+
+/* Guide pages (28 Dec): a compact, text-only invitation at the end of each guide.
+   Self-contained, because the guides do not load the site's button and container styles. */
+.designer-invite--guide { width: min(calc(100% - 2rem), 62rem); margin: 2.4rem auto; font-family: inherit; color: #2c3a2c; box-sizing: border-box; }
+/* eden-v22.css sets every h2 with !important; this scoped override keeps the card title calm. */
+.designer-invite.designer-invite--guide h2 { margin: 0.15rem 0 0.5rem; font-size: clamp(1.35rem, 3vw, 1.7rem) !important; line-height: 1.2 !important; letter-spacing: 0; color: #2f4a33; }
+.designer-invite--guide .designer-invite__paths { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.designer-invite--guide .designer-invite__paths li { line-height: 1.45; }
+.designer-invite--guide .designer-invite__paths strong { color: #2f4a33; }
+.designer-invite--guide .designer-invite__open {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.3rem;
+  border-radius: 999px; background: #2f5b35; color: #fffdf6; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.designer-invite--guide .designer-invite__open:hover, .designer-invite--guide .designer-invite__open:focus-visible { background: #24482a; }
+.designer-invite--guide .designer-invite__open:focus-visible { outline: 3px solid #e2b866; outline-offset: 3px; }
+.designer-invite--guide .designer-invite__more { color: #2f5b35; text-align: center; }
+@media (max-width: 720px) {
+  .designer-invite--guide { grid-template-columns: 1fr; }
+  .designer-invite--guide .designer-invite__open { white-space: normal; width: 100%; }
+}
