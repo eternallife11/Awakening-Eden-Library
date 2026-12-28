@@ -132,7 +132,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(page.locator('.hero-promise')).toContainText('already taking root within thousands of beautiful hearts like yours.');
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-doorways, .home-land-invite, .home-welcome, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-welcome, .home-doorways, .designer-invite, .home-land-invite, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
   const welcome = page.locator('.home-welcome');
