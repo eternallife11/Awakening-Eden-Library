@@ -1,5 +1,12 @@
 # Awakening Eden — current handoff
 
+## 28 December 2026 · Support our mission and work · draft #83
+
+- Updated the existing gift draft from 376be14 on top of main ac5fa63. PayPal and the previously approved Revolut link are both in the guide and homepage. The four PayPal presets explicitly request EUR. Reading and downloading the guide are free and independent of gifting.
+- Linked the welcome film from the homepage and guide contents. Corrected the small phone header and chapter grid. Kept the artwork, film, letter, PDF and all seven principles. The paid guides remain previews.
+- Checked the local production build, zero-cost and visual guards, artwork, 20 focused Chromium checks and layouts at 320, 360, 390 and 1440 px. No payment made. No production deployment. Check the latest PR preview and CI before release.
+- Next steps for the owners: check the recipient and currency in both apps, verify that each account is suitable for the intended gifts, review mobile and desktop, then approve any production release separately. Keep product sales separate. No store or wallet link added.
+
 ## 27 December 2026 · The Economics of Eating (private review candidate)
 
 - Added Local Futures' 18-minute film with Helena Norberg-Hodge, by Jake Marquez and Maren Morgan, immediately after Groundswell; linked from the beginner film pathway. The official film page itself uses the same YouTube thumbnail; we reference that publisher-hosted preview (no copied artwork, film, or audio) and keep the existing labeled illustration fallback. Direct official sources: https://www.localfutures.org/films/the-economics-of-eating/ and https://www.youtube.com/watch?v=2WdGvF9zXf8. Further source: https://www.fao.org/interactive/state-of-food-and-agriculture/en/ on true food costs. No claims of universal subsidies or unverified intent.

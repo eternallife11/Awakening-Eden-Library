@@ -111,3 +111,8 @@
 
 .guide-intro-video__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #2a1f14; box-shadow: 0 14px 40px rgba(40, 28, 16, .18); }
 .guide-intro-video__credit { margin: .6rem 0 0; font-size: .82rem; opacity: .72; text-align: center; }
+
+/* Keep long chapter titles readable on compact phones. */
+@media (max-width: 22rem) {
+  .chapter-nav--book ol { grid-template-columns: minmax(0, 1fr); }
+}

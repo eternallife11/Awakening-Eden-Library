@@ -25,3 +25,9 @@
 .harmonics-mix__grid label[for=harmonics-mood],.harmonics-mix__grid .harmonics-mix__check{grid-column:1/-1}
 .harmonics-mix__grid select{width:100%;max-width:100%;min-height:44px;text-overflow:ellipsis}
 @media (max-width:30rem){.harmonics-mix__grid{grid-template-columns:1fr}}
+
+/* Keep the accessible play/pause button clear of the wordmark on narrow phones. */
+@media (max-width: 24rem) {
+  body.final-home-polish .harmonics-toggle--header .harmonics-toggle__label { display: none !important; }
+  body.final-home-polish .harmonics-toggle--header { flex: 0 0 44px; padding: 0; }
+}
