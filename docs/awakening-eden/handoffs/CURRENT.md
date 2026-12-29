@@ -1,5 +1,10 @@
 # Awakening Eden — current handoff
 
+## 27 December 2026 · Village Homes Davis living precedent (review candidate)
+
+- Owner requested the California Village Homes inspiration in our Village Vision. Added a concise precedent section after the big why, before Village Homes services: shared edible landscapes, the Corbetts' 1970s design, rainwater management, passive-solar homes and Andrew Millison's documentary. Direct author and thumbnail verified through YouTube oEmbed; link only to his public film, do not rehost it. Official project https://www.villagehomesdavis.org/home; UC Davis https://arts.ucdavis.edu/events/village-homes-radical-plan; Millison https://www.youtube.com/watch?v=sE80jDZBXp8.
+- Proposed Portugal vision: site-specific water systems, syntropic food forests/market gardens, fertility and biomass, compact homes and generous commons, with affordability, drought, wildfire, local permissions and governance constraints. No claimed affiliation or existing Eden village. Existing public page layout, vision and prices unchanged; browser tests added. Preview/CI and owner approval required before merge/deploy. Previous Economics of Eating PR #89 was approved, merged and production run 52157674723 verified live; other old drafts not merged.
+
 ## 27 December 2026 · The Economics of Eating (private review candidate)
 
 - Added Local Futures' 18-minute film with Helena Norberg-Hodge, by Jake Marquez and Maren Morgan, immediately after Groundswell; linked from the beginner film pathway. The official film page itself uses the same YouTube thumbnail; we reference that publisher-hosted preview (no copied artwork, film, or audio) and keep the existing labeled illustration fallback. Direct official sources: https://www.localfutures.org/films/the-economics-of-eating/ and https://www.youtube.com/watch?v=2WdGvF9zXf8. Further source: https://www.fao.org/interactive/state-of-food-and-agriculture/en/ on true food costs. No claims of universal subsidies or unverified intent.
