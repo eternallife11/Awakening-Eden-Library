@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 29 December 2026 · WhatsApp requests for €111 and €150, and a section for eco-home builders (draft, not live)
+
+- Benjy, 29 Dec 22:13 and 22:16: clear WhatsApp buttons with a short editable message for the €111 session and €150 walk on Work with Benjy and Partners; say the price rises after January to €60 an hour or €250. Partner page should be ready to show to eco-home companies.
+- Branch `claude/online-session-whatsapp-dec29` from main `7905d30`. Work page, partners EN/PT, two stylesheets, tests. New `#home-builders` section names no company and claims no existing partnership.
+- Price note reads "€111 until 31 January 2027. After that, €60 an hour or €250 for the full session." To confirm with Benjy: what the €250 covers. Prices need changing on 1 February 2027.
+- Tests: 224 passed on desktop and phone sizes before three last spacing and link-style touches; 14 enquiry worker tests passed. WhatsApp itself not opened on a real phone.
+- Overlaps with #78, #84, #85 and #91. Merging publishes; wait for Benjy and Sofia's yes.
+
 ## 27 December 2026 · The Economics of Eating (private review candidate)
 
 - Added Local Futures' 18-minute film with Helena Norberg-Hodge, by Jake Marquez and Maren Morgan, immediately after Groundswell; linked from the beginner film pathway. The official film page itself uses the same YouTube thumbnail; we reference that publisher-hosted preview (no copied artwork, film, or audio) and keep the existing labeled illustration fallback. Direct official sources: https://www.localfutures.org/films/the-economics-of-eating/ and https://www.youtube.com/watch?v=2WdGvF9zXf8. Further source: https://www.fao.org/interactive/state-of-food-and-agriculture/en/ on true food costs. No claims of universal subsidies or unverified intent.

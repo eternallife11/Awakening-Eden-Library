@@ -268,6 +268,17 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services')).toContainText('75-minute video call');
   await expect(page.locator('#services')).toContainText('€111');
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
+  const sessionRequests = page.getByRole('link', { name: 'Request your €111 session on WhatsApp' });
+  await expect(sessionRequests).toHaveCount(2);
+  for (const link of await sessionRequests.all()) {
+    const url = new URL(await link.getAttribute('href'));
+    expect(url.pathname).toBe('/351920067347');
+    expect(url.searchParams.get('text')).toContain('I would love to book the €111 online session');
+  }
+  const walkRequests = page.getByRole('link', { name: 'Request your €150 land walk on WhatsApp' });
+  await expect(walkRequests).toHaveCount(2);
+  for (const link of await walkRequests.all()) expect(new URL(await link.getAttribute('href')).searchParams.get('text')).toContain('I would love to book the €150 land walk');
+  for (const area of ['#start-here', '#online-consulting']) await expect(page.locator(area)).toContainText('After that, €60 an hour or €250 for the full session.');
   await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
   const photos = await page.locator('main figure img:not(#design-inspiration img):not(#illustrated-ideas img):not(#garden-evidence img)').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
@@ -457,6 +468,8 @@ test('partnership page exposes the referral pathway and current service ladder',
   await page.getByRole('link', { name: /Refer a client/ }).click();
   await expect(page).toHaveURL(/#agents$/);
   await expect(page.locator('#agents li')).toHaveCount(4);
+  await expect(page.locator('#home-builders li')).toHaveCount(4);
+  await expect(page.locator('#home-builders a[data-land-contact]')).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347\?text=/);
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: async text => { window.copied = text; } }
   }));
