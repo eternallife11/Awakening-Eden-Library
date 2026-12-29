@@ -1,5 +1,11 @@
 # Awakening Eden — current handoff
 
+## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
+
+- The live land form does not deliver enquiries: it prepares an email draft the visitor must send. After the last step it now offers **Send on WhatsApp** first, prefilled with the visitor's answers, then the email draft and copy. The WhatsApp text leaves out email and phone. No price, layout or service change; no new service or cost.
+- Video `uploadDate` values now carry the publication time and timezone (#74 merge). The mini-swales caption no longer says weeds never compete with trees; it adds cutting back before the dry months.
+- Merging to `main` publishes through Cloudflare Workers Builds. Merge only after Benjy or Sofia approve the preview.
+
 ## 27 December 2026 · The Economics of Eating (private review candidate)
 
 - Added Local Futures' 18-minute film with Helena Norberg-Hodge, by Jake Marquez and Maren Morgan, immediately after Groundswell; linked from the beginner film pathway. The official film page itself uses the same YouTube thumbnail; we reference that publisher-hosted preview (no copied artwork, film, or audio) and keep the existing labeled illustration fallback. Direct official sources: https://www.localfutures.org/films/the-economics-of-eating/ and https://www.youtube.com/watch?v=2WdGvF9zXf8. Further source: https://www.fao.org/interactive/state-of-food-and-agriculture/en/ on true food costs. No claims of universal subsidies or unverified intent.

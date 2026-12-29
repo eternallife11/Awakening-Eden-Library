@@ -44,12 +44,18 @@ test('Eden Land Questionnaire gives visitors a clear, protected three-step path'
     await form.getByLabel('How should Benjy reply?').selectOption('Email');
     await form.locator('[name="contact-consent"]').check();
     await form.getByRole('button', {name: 'Prepare my enquiry'}).click();
-    await expect(form.locator('[data-enquiry-status]')).toContainText('It has not been sent');
+    await expect(form.locator('[data-enquiry-status]')).toContainText('It has not been sent yet');
     await expect(form.getByLabel('Your enquiry — ready to copy or send')).toHaveValue(/Coimbra, Portugal/);
     await expect(form.getByLabel('Your enquiry — ready to copy or send')).toHaveValue(/cool, productive, water-wise garden/);
     const email = await form.getByRole('link', {name: 'Open email draft'}).getAttribute('href');
     expect(email).toMatch(/^mailto:regenerativeeden@gmail\.com\?/);
     expect(decodeURIComponent(email)).toContain('review@example.com');
+    const chat = new URL(await form.getByRole('link', {name: 'Send on WhatsApp'}).getAttribute('href'));
+    expect(chat.origin + chat.pathname).toBe('https://wa.me/351920067347');
+    expect(chat.searchParams.get('text')).toContain('Coimbra, Portugal');
+    expect(chat.searchParams.get('text')).toContain('cool, productive, water-wise garden');
+    expect(chat.searchParams.get('text')).not.toContain('review@example.com');
+    expect(chat.searchParams.get('text')).not.toContain('Not provided');
     expect(submissions).toEqual([]);
     await expect(page).toHaveURL(/work-with-benjy(?:#land-vision)?$/);
   }
