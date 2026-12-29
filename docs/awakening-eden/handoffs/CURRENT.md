@@ -6,7 +6,13 @@
 - Branch `claude/online-session-whatsapp-dec29` from main `7905d30`. Work page, partners EN/PT, two stylesheets, tests. New `#home-builders` section names no company and claims no existing partnership.
 - Price note reads "€111 until 31 January 2027. After that, €60 an hour or €250 for the full session." To confirm with Benjy: what the €250 covers. Prices need changing on 1 February 2027.
 - Tests: 224 passed on desktop and phone sizes before three last spacing and link-style touches; 14 enquiry worker tests passed. WhatsApp itself not opened on a real phone.
-- Overlaps with #78, #84, #85 and #91. Merging publishes; wait for Benjy and Sofia's yes.
+- #91 was merged on 29 Dec and is included here. Overlaps with #78, #84 and #85. Merging publishes; wait for Benjy and Sofia's yes.
+
+## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
+
+- The live land form does not deliver enquiries: it prepares an email draft the visitor must send. After the last step it now offers **Send on WhatsApp** first, prefilled with the visitor's answers, then the email draft and copy. The WhatsApp text leaves out email and phone. No price, layout or service change; no new service or cost.
+- Video `uploadDate` values now carry the publication time and timezone (#74 merge). The mini-swales caption no longer says weeds never compete with trees; it adds cutting back before the dry months.
+- Merging to `main` publishes through Cloudflare Workers Builds. Merge only after Benjy or Sofia approve the preview.
 
 ## 27 December 2026 · The Economics of Eating (private review candidate)
 

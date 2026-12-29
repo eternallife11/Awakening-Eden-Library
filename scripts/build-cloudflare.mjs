@@ -298,7 +298,7 @@ async function prepareCloudflareEnquiryForm() {
       .replace('action="/work-with-benjy/thank-you"', 'action="/work-with-benjy#land-vision"')
       .replace(consentNeedle, '          <p class="enquiry-status" data-enquiry-status role="status" aria-live="polite" hidden></p>\n          <button class="button button--primary form-submit" type="submit">Prepare my enquiry <span aria-hidden="true">→</span></button>')
       .replace('Take 2–3 minutes. You do not need', 'Take 2–3 minutes to prepare an email you can review and send from your own email app. Nothing is sent automatically. You do not need')
-      .replace(bodyNeedle, '  <script src="eden-enquiry.js?v=2026-10-25" defer></script>\n</body>');
+      .replace(bodyNeedle, '  <script src="eden-enquiry.js?v=2026-12-29" defer></script>\n</body>');
     await writeFile(formPath, prepared);
     return false;
   }
