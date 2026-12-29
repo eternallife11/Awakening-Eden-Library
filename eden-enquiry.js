@@ -87,6 +87,13 @@
         ];
         const data = new FormData(form);
         const body = fields.map(([key, label]) => `${label}: ${data.get(key) || 'Not provided'}`).join('\n\n');
+        // WhatsApp already shows Benjy the sender's number, so the message leaves out
+        // email and phone, and skips anything the visitor did not fill in.
+        const chatText = ['Hi Benjy, here is my land story from awakeningeden.org:']
+          .concat(fields
+            .filter(([key]) => !['email', 'whatsapp-or-phone', 'preferred-contact'].includes(key) && data.get(key))
+            .map(([key, label]) => `${label}: ${data.get(key)}`))
+          .join('\n\n');
         form.querySelector('[data-enquiry-draft-preview]')?.remove();
         const panel = document.createElement('div');
         panel.dataset.enquiryDraftPreview = '';
@@ -99,9 +106,15 @@
         draft.rows = 12;
         draft.value = body;
         const guidance = document.createElement('p');
-        guidance.textContent = `Nothing has been sent yet. Open your email app, review the draft and press Send. You can also copy the text into an email to ${draftRecipient}.`;
+        guidance.textContent = `One last tap: nothing has been sent yet. Send your story to Benjy on WhatsApp, or by email to ${draftRecipient}. You can read it through before you press Send.`;
+        const chat = document.createElement('a');
+        chat.className = 'button button--whatsapp';
+        chat.textContent = 'Send on WhatsApp';
+        chat.target = '_blank';
+        chat.rel = 'noopener noreferrer';
+        chat.href = `https://wa.me/351920067347?text=${encodeURIComponent(chatText)}`;
         const link = document.createElement('a');
-        link.className = 'button button--primary';
+        link.className = 'button button--secondary';
         link.textContent = 'Open email draft';
         link.href = `mailto:${draftRecipient}?subject=${encodeURIComponent('My Awakening Eden land story')}&body=${encodeURIComponent(body)}`;
         const copy = document.createElement('button');
@@ -118,10 +131,13 @@
             showStatus(status, 'Your enquiry is selected. Copy it and paste it into your email.', 'ready');
           }
         });
-        panel.append(label, draft, guidance, link, copy);
+        const actions = document.createElement('div');
+        actions.className = 'button-row';
+        actions.append(chat, link, copy);
+        panel.append(guidance, actions, label, draft);
         submit.closest('fieldset').append(panel);
-        showStatus(status, 'Your email draft is ready. It has not been sent.', 'ready');
-        draft.focus({ preventScroll: true });
+        showStatus(status, 'Your land story is ready. It has not been sent yet.', 'ready');
+        chat.focus({ preventScroll: true });
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
