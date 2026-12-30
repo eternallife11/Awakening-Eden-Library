@@ -213,17 +213,19 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   const firstSteps = page.locator('#get-clarity');
   await expect(firstSteps).toBeVisible();
   await expect(firstSteps.getByRole('heading', {name:'Get clarity & guidance'})).toBeVisible();
-  await expect(firstSteps.getByRole('link',{name:/€150 · Land walk/})).toHaveAttribute('href','#begin-on-the-land');
-  await expect(firstSteps.getByRole('link',{name:/€111 · Online clarity & empowerment/})).toHaveAttribute('href','#online-consulting');
   await expect(firstSteps.getByRole('link',{name:'WhatsApp Benjy'})).toHaveAttribute('href',/^https:\/\/wa\.me\/351920067347/);
   await expect(firstSteps.getByRole('link',{name:/Land intake form/})).toHaveAttribute('href','#land-vision');
-  expect(await firstSteps.locator('a').count()).toBe(4);
   expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('who-we-love');
-  // Owner order, 30 Dec: visitors meet Benjy and Sofia before the prices.
-  expect(await page.evaluate(() => document.querySelector('#who-we-love').nextElementSibling.id)).toBe('get-clarity');
   await expect(page.locator('#who-we-love')).toContainText('We love to work with regenerative earth stewards');
-  expect(await page.evaluate(() => document.querySelector('#get-clarity').getBoundingClientRect().top < document.querySelector('#design-inspiration').getBoundingClientRect().top)).toBe(true);
-  expect(await page.evaluate(() => document.querySelector('#work-hero-title').getBoundingClientRect().top < document.querySelector('.hero-positioning').getBoundingClientRect().top && document.querySelector('.hero-positioning').getBoundingClientRect().top < document.querySelector('#get-clarity').getBoundingClientRect().top)).toBe(true);
+  const opening = page.locator('.vnext-hero');
+  for (const price of ['€111', '€150']) {
+    expect((await opening.innerText()).split(price).length - 1).toBe(1);
+  }
+  expect(await page.evaluate(() => {
+    const top = sel => document.querySelector(sel).getBoundingClientRect().top;
+    return ['#work-hero-title', '.hero-positioning', '#who-we-love', '#garden-evidence', '#illustrated-ideas', '#eden-price-overview-title', '#get-clarity']
+      .every((sel, i, order) => !i || top(sel) > top(order[i-1]));
+  })).toBe(true);
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
   await expect(page.locator('.vnext-hero').getByRole('link', { name: /message me on WhatsApp/i })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
   // One set of price cards: each painted card answers "is it for me / what do I take home", with the approved prices.
@@ -236,7 +238,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(journey.getByRole('link', {name: 'Explore the online consultation'})).toBeVisible();
   for (const price of ['€111', '€150', '€250–650', '€1,500']) await expect(page.locator('#start-here')).toContainText(price);
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
-  for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
+  for (const price of ['€250–650', '€1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
   await expect(page.locator('.vnext-hero img:not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
@@ -253,7 +255,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   expect(galleryIsBeforeFilms).toBe(true);
   expect(await page.evaluate(() => ['#design-inspiration','#from-the-land','#watch','#illustrated-ideas'].every((sel,i,arr)=>i===0||Boolean(document.querySelector(arr[i-1]).compareDocumentPosition(document.querySelector(sel)) & Node.DOCUMENT_POSITION_FOLLOWING)))).toBe(true);
   await expect(firstSteps).toContainText('free 15–30 minute introductory call');
-  await expect(gallery.getByRole('link', { name: /Find your first step/ })).toHaveAttribute('href', '#eden-price-overview-title');
+  await expect(gallery.getByRole('link', { name: /See prices and ways/ })).toHaveAttribute('href', '#eden-price-overview-title');
   await expect(page.locator('.vnext-hero')).toContainText('Benjy sharing a practical lesson on growing with woody biomass');
   const portfolio = page.locator('#quick-project-portfolio .ae-project-portfolio__card');
   await expect(portfolio).toHaveCount(3);
@@ -269,7 +271,9 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#how-i-can-help')).toContainText('Paths, fences & beautiful outdoor spaces');
   await expect(page.locator('#services .vnext-offer')).toHaveCount(5);
   await expect(page.locator('#services')).toContainText('75-minute video call');
-  await expect(page.locator('#services')).toContainText('€111');
+  await expect(page.locator('#services')).not.toContainText(/€111|€150/);
+  await expect(page.locator('#start-here a[href="#begin-on-the-land"]')).toHaveCount(1);
+  await expect(page.locator('#start-here a[href="#online-consulting"]')).toHaveCount(1);
   await expect(page.locator('.eden-offer-outcomes')).toHaveCount(5);
   await page.locator('#services [data-enquiry-service="Whole-Property Regenerative Design + Action Plan"]').click();
   await expect(page.locator('#enquiry-service')).toHaveValue('Whole-Property Regenerative Design + Action Plan');
@@ -647,7 +651,7 @@ test('real project gallery and illustrative concepts respect the owner-approved 
         return opening.contains(gallery)
           && after(gallery, opening.querySelector('.gallery-next'))
           && after(document.querySelector('#who-we-love'), document.querySelector('#get-clarity'))
-          && after(document.querySelector('#eden-price-overview-title'), gallery)
+          && after(gallery, document.querySelector('#eden-price-overview-title'))
           && after(gallery, document.querySelector('#garden-outcomes'))
           && ['#from-the-land', '#watch', '#illustrated-ideas', '#services'].every(sel => after(gallery, document.querySelector(sel)))
           && after(document.querySelector('#from-the-land'),document.querySelector('#illustrated-ideas'))
