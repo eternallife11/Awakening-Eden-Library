@@ -12,10 +12,33 @@ test('former collective service URLs redirect to the single land-services destin
   }
 });
 
+test('homepage grows one tree through five outcomes and keeps the letter in one disclosure', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const outcomes = page.locator('.home-outcome');
+  await expect(outcomes.locator('h3')).toHaveText(['Healthy, living soil', 'Living water', 'Abundant, nourishing food', 'Thriving ecosystems', 'Connected, healthy, happy people']);
+  await expect(outcomes.first().locator('.home-outcome__body')).toBeVisible();
+  // Any order, by keyboard as well as by touch.
+  await outcomes.nth(3).locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(outcomes.nth(3).locator('.home-outcome__track')).toBeVisible();
+  const stage = page.locator('.home-outcomes__stage');
+  if (await stage.isVisible()) {
+    await expect(stage.locator('.grow-ecosystems')).toHaveCSS('opacity', '1');
+    await expect(stage.locator('.grow-people')).toHaveCSS('opacity', '0');
+  }
+  const letter = page.locator('#to-the-brave-hearts');
+  await expect(letter.locator('.home-invitation__closing')).toBeHidden();
+  await letter.locator('summary').click();
+  await expect(letter).toContainText('already taking root within thousands of beautiful hearts like yours.');
+  await expect(letter.locator('.home-invitation__closing')).toBeVisible();
+  await expect(page.getByText('One family of life. Regenerating together.')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('homepage doors and navigation provide four distinct destinations', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.home-opening-paths')).toHaveCount(0);
-  await expect(page.getByRole('link', {name:'Start with our core guide'})).toHaveAttribute('href','/start-here');
+  await expect(page.getByRole('link', {name:'Start with our free guide'})).toHaveAttribute('href','/start-here');
   await expect(page.locator('.home-hero-doorways .door-card')).toHaveCount(4);
   expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/living-library', '/start-here', '/work-with-benjy', '/sofia']);
   await expect(page.locator('.primary-nav a[href="/work-with-us"]')).toHaveCount(0);

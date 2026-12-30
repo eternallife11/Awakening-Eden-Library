@@ -1,5 +1,11 @@
 # Awakening Eden — current handoff
 
+## 30 December 2026 · Homepage opening · Regenerative Interbeing (review candidate, Claude)
+
+- New order: painting, one sentence and two buttons, Regenerative Interbeing, five outcomes with one growing tree, Benjy & Sofia, the letter in one disclosure, four doorways, land support, Eden Designer. Everything after that is unchanged, except the closing line in the mission section.
+- `eden-home-interbeing.css` only; the tree follows the open `<details>`, so there is no new script. The earlier intro sentences now live inside the letter.
+- Separate from #94 and #95. Merging to `main` publishes. Owner approval of the preview comes first.
+
 ## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
 
 - The live land form does not deliver enquiries: it prepares an email draft the visitor must send. After the last step it now offers **Send on WhatsApp** first, prefilled with the visitor's answers, then the email draft and copy. The WhatsApp text leaves out email and phone. No price, layout or service change; no new service or cost.
