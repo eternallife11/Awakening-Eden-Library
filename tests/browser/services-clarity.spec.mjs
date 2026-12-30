@@ -33,10 +33,10 @@ test('homepage grows one tree through five outcomes', async ({ page }) => {
 test('homepage doors and navigation provide four distinct destinations', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.home-opening-paths')).toHaveCount(0);
-  await expect(page.locator('.home-opening__shortcuts .home-core-guide')).toHaveAttribute('href','/start-here');
-  await expect(page.locator('.home-opening__shortcuts .home-core-guide')).toContainText('Read our core guide');
-  await expect(page.locator('.home-hero-doorways .door-card')).toHaveCount(4);
-  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/start-here', '/living-library', '/work-with-benjy', '/sofia']);
+  await expect(page.locator('.home-hero-doorways .home-core-guide')).toHaveAttribute('href','/start-here');
+  await expect(page.locator('.home-hero-doorways .home-core-guide')).toContainText('Read our guide');
+  await expect(page.locator('.home-hero-doorways .door-card')).toHaveCount(6);
+  expect(await page.locator('.home-hero-doorways .door-card').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(['/start-here', '/living-library', '/work-with-benjy', '/sofia', '/village-vision', '/partners']);
   await expect(page.locator('.primary-nav a[href="/work-with-us"]')).toHaveCount(0);
   await expect(page.locator('.primary-nav a[href="/work-with-benjy"] > span')).toHaveText('Work with Benjy');
   const menu = page.locator('[data-menu-button]');

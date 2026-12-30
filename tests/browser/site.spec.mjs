@@ -133,13 +133,12 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(page.locator('.home-intro')).toContainText('We help people and projects restore soil, hold water');
   await expect(page.locator('.home-intro')).toContainText('Remembering our true nature.');
   await expect(page.locator('#to-the-brave-hearts')).toContainText('the wolves and the eagles');
-  await expect(page.locator('.home-opening__shortcuts').getByRole('link', {name:'Explore the Living Library'})).toHaveAttribute('href','/living-library');
   const philosophy = page.locator('#regenerative-interbeing');
   await expect(philosophy.getByRole('heading', {level:2})).toHaveText('We are life creating the conditions for more life to thrive.');
   await expect(philosophy.locator('a[href="/regenerate-together"]')).toBeVisible();
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-core-guide, .home-invitation, .home-intro, .home-welcome, .home-doorways, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-doorways, .home-invitation, .home-welcome, .home-intro, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
   await expect(page.locator('main img[src$="-divider.svg"]')).toHaveCount(0);
@@ -151,9 +150,9 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(page.locator('img[src$="benjy-sofia-tree-planting-1280.webp"]')).toHaveCount(1);
   const openingActions = page.locator('.home-hero-doorways');
   await expect(openingActions.getByRole('heading', {name:'Choose the doorway that calls you.'})).toBeVisible();
-  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('Our free core guide');
+  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('principles of regenerative living, farming and agroforestry');
   await expect(openingActions.locator('a[href="/work-with-benjy"]')).toContainText('Online and on-land consulting');
-  await expect(openingActions.locator('a.door-card')).toHaveCount(4);
+  await expect(openingActions.locator('a.door-card')).toHaveCount(6);
 
   await expect(page.getByRole('heading', { level: 2, name: 'We are Benjy & Sofia.' })).toBeVisible();
   await expect(page.locator('.hero-manifesto')).toContainText('A more beautiful future begins when inner care becomes visible');
@@ -175,7 +174,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(circle).toContainText('still dreaming, planting and walking toward the land');
 
   const fourDoors = page.locator('.grow-section--oct03 .door-card');
-  await expect(fourDoors).toHaveCount(4);
+  await expect(fourDoors).toHaveCount(6);
   await expect(fourDoors.nth(0)).toHaveAttribute('href', '/start-here');
   await expect(fourDoors.nth(1)).toHaveAttribute('href', '/living-library');
   await expect(fourDoors.nth(2)).toHaveAttribute('href', '/work-with-benjy');
