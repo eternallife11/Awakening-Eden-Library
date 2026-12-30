@@ -231,3 +231,26 @@ div.botanical-divider > img[src^="assets/dividers/0"] {
   width: 100%;
   height: auto;
 }
+
+/* Keep the painted seed emblem inside a round profile frame. */
+img[src$="awakening-eden-mark-painted-192.webp"] {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* The lettering sits high in the square. A narrow paper inset lowers
+   the art by half the inset while keeping the round frame and layout. */
+img[src$="awakening-eden-mark-painted-192.webp"] {
+  box-sizing: border-box;
+  background-color: #ffce81;
+  border-top: 0.25rem solid transparent;
+}
+@media (max-width: 46rem) {
+  img[src$="awakening-eden-mark-painted-192.webp"] {
+    border-top-width: 0.1875rem;
+  }
+  body.final-home-polish .brand img[src$="awakening-eden-mark-painted-192.webp"] {
+    border-top-width: 0.125rem;
+  }
+}

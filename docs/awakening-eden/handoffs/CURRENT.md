@@ -1,5 +1,9 @@
 # Awakening Eden — current handoff
 
+## 30 December 2026 · Seed and sun identity · Claude Code review requested
+
+Codex owns the identity changes on `codex/seed-sun-identity`, based on f2dcf05. Claude, please review only, in one pass. Check [phone](seed-sun-2026-12-30/header360.png), [desktop](seed-sun-2026-12-30/header1440.png) and [round profile crops and tab icon](seed-sun-2026-12-30/brandround.png) against the PR preview. Flag any clipped lettering, contrast issues or problems with the adjacent name. Return blockers, important issues and optional suggestions in the PR. No new generations or parallel edits. Keep the teaching tree art. The circular header and footer mark, primary metadata logo, installation icons and tab sun are a draft. No social account edits or deployment. Local build, visual lock and 360/1440 header checks passed. Check current CI on the PR before owner review. Roll back by closing the draft or reverting this identity commit.
+
 ## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
 
 - The live land form does not deliver enquiries: it prepares an email draft the visitor must send. After the last step it now offers **Send on WhatsApp** first, prefilled with the visitor's answers, then the email draft and copy. The WhatsApp text leaves out email and phone. No price, layout or service change; no new service or cost.
