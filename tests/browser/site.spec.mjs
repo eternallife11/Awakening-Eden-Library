@@ -129,14 +129,17 @@ test('homepage exposes the final opening journey and approved visual choices', a
 
   await expect(page.getByRole('heading', { level: 1, name: 'Awakening Eden' })).toBeVisible();
   await expect(page.locator('.home-together')).toHaveText('We love regenerating land, life & relationship.');
-  await expect(page.locator('.hero-promise')).toContainText('We help people restore soil, hold rainwater and grow nourishing food');
-  await expect(page.locator('.home-opening__shortcuts').getByRole('link', {name:'Work with Benjy'})).toHaveAttribute('href','/work-with-benjy');
+  await expect(page.locator('.hero-promise')).toContainText('already taking root within thousands of beautiful hearts like yours.');
+  await expect(page.locator('.home-intro')).toContainText('We help people and projects restore soil, hold water');
+  await expect(page.locator('.home-intro')).toContainText('Remembering our true nature.');
+  await expect(page.locator('#to-the-brave-hearts')).toContainText('the wolves and the eagles');
+  await expect(page.locator('.home-opening__shortcuts').getByRole('link', {name:'Explore the Living Library'})).toHaveAttribute('href','/living-library');
   const philosophy = page.locator('#regenerative-interbeing');
   await expect(philosophy.getByRole('heading', {level:2})).toHaveText('We are life creating the conditions for more life to thrive.');
   await expect(philosophy.locator('a[href="/regenerate-together"]')).toBeVisible();
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-interbeing, .home-outcomes, .home-welcome, .home-letter, .home-doorways, .home-land-invite, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-core-guide, .home-invitation, .home-intro, .home-welcome, .home-doorways, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
   await expect(page.locator('main img[src$="-divider.svg"]')).toHaveCount(0);
@@ -159,7 +162,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
     return selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY);
   });
   expect(openingOrder).toEqual([...openingOrder].sort((a, b) => a - b));
-  // The opening links straight to Benjy; the land-support invitation explains the offer.
+  // The doorway leads to Benjy; the land-support invitation explains the offer.
   await expect(page.locator('.home-land-invite').getByRole('link', {name:'Work with Benjy'})).toHaveAttribute('href','/work-with-benjy');
   await expect(page.locator('#hero-land-invitation')).toHaveCount(0);
   await expect(page.locator('.founders-welcome__portrait')).toHaveCount(0);
@@ -173,8 +176,8 @@ test('homepage exposes the final opening journey and approved visual choices', a
 
   const fourDoors = page.locator('.grow-section--oct03 .door-card');
   await expect(fourDoors).toHaveCount(4);
-  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/living-library');
-  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/start-here');
+  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/start-here');
+  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/living-library');
   await expect(fourDoors.nth(2)).toHaveAttribute('href', '/work-with-benjy');
   const lotusPositions = await page.locator('.door-card__lotus').evaluateAll(images => images.map(image => {
     const art = image.parentElement.getBoundingClientRect();
@@ -816,10 +819,10 @@ test('Homepage introduces Benjy’s land support near the beginning with one cle
   // The five topics are supporting text, not links to sections that do not exist.
   await expect(invite.locator('.home-land-invite__topics li')).toHaveCount(5);
   await expect(invite.locator('.home-land-invite__topics a')).toHaveCount(0);
-  // It sits before the Circle of Belonging painting, near the top of the page.
+  // The village vision comes first now; the land invitation follows the five outcomes.
   const inviteTop = await invite.evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
-  const circleTop = await page.locator('.home-circle-header').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
-  expect(inviteTop).toBeLessThan(circleTop);
+  const outcomesTop = await page.locator('.home-outcomes').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  expect(inviteTop).toBeGreaterThan(outcomesTop);
 });
 
 

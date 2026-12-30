@@ -8,10 +8,6 @@ body.final-home-polish { --ink: #1f3f2b; --clay: #a2543a; --leaf: #6d8b5b; }
 body.final-home-polish .container.narrow { width: min(calc(100% - 2 * var(--gutter)), var(--reading)); }
 
 /* ---------- First invitation ---------- */
-body.final-home-polish .home-opening .home-intro { max-width: 52rem; margin: clamp(1.4rem, 3vw, 2.4rem) auto 0; text-align: center; }
-body.final-home-polish .home-opening .home-together { margin: 0 0 .5rem; }
-body.final-home-polish .home-opening__copy .home-intro .hero-promise { max-width: 31ch; margin: 0 auto .9rem; color: var(--ink); font-weight: 600; font-size: clamp(1.55rem, 2.9vw, 2.45rem); line-height: 1.16; text-wrap: balance; }
-body.final-home-polish .home-opening__copy .home-intro .hero-blueprint { max-width: 48ch; font-size: 1.1rem; line-height: 1.6; text-wrap: balance; }
 body.final-home-polish .home-opening .home-opening__shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1.6rem auto 0; }
 body.final-home-polish .home-opening .home-opening__shortcuts .button { min-height: 3.4rem; margin: 0; padding-inline: 1.7rem; }
 body.final-home-polish .home-opening .home-work-link { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); }
@@ -72,15 +68,6 @@ body.final-home-polish .home-outcome h3 { margin: 0; color: var(--ink); font: 60
 
 /* ---------- Founders, letter, land support, closing ---------- */
 body.final-home-polish .home-opening .home-welcome { margin-block: clamp(3.6rem, 8vw, 7rem) clamp(1.6rem, 3vw, 2.4rem); }
-.home-opening .home-welcome__copy .home-intro__quote { margin: 1.2rem 0; text-align: inherit; }
-body.final-home-polish .home-opening details.home-letter { max-width: 46rem; margin: 0 auto; padding: 0; border: 0; background: none; box-shadow: none; }
-.home-letter summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .2rem 1rem; min-height: 3.2rem; padding: .7rem 1rem; cursor: pointer; list-style: none; }
-.home-letter summary::-webkit-details-marker { display: none; }
-.home-letter summary:focus-visible { outline: 3px solid #a7654f; outline-offset: 3px; border-radius: .6rem; }
-.home-opening .home-letter summary .home-invitation__greeting { margin: 0; }
-.home-letter__hint { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
-.home-letter[open] .home-letter__hint { display: none; }
-.home-letter[open] { padding-bottom: 1.5rem; }
 body.final-home-polish .home-opening .home-hero-doorways { margin-top: clamp(2.6rem, 6vw, 5rem); }
 .home-opening .home-land-invite__copy > p.home-land-invite__journey:not(.home-land-invite__kicker) { margin-bottom: .8rem; color: var(--ink); font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.25 "Cormorant Garamond", Georgia, serif; text-wrap: pretty; }
 .home-opening .home-land-invite__prices { justify-self: center; font-weight: 700; }
@@ -101,18 +88,11 @@ body.final-home-polish .home-interbeing .home-interbeing__close { text-wrap: bal
   body.final-home-polish .hero--welcome { padding-top: 1.3rem; }
   body.final-home-polish .home-opening__copy h1 { font-size: clamp(2.3rem, 12.6vw, 3.6rem); white-space: nowrap; }
   body.final-home-polish .home-new-earth-art { margin-top: 1rem; }
-  body.final-home-polish .home-opening .home-intro { margin-top: 1rem; }
-  body.final-home-polish .home-opening .home-together { margin-bottom: .3rem; }
   body.final-home-polish .home-opening .home-opening__shortcuts { margin-top: 1.1rem; }
 }
 
 /* The full-grown tree drawing is trimmed at its left edge; let the leaves fade out softly. */
 .home-outcomes img[src*="growth-stage-07"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
-@media (min-width: 60rem) {
-  /* Name and whole painting together in the first view. */
-  body.final-home-polish .hero--welcome { padding-top: 2.2rem; }
-  body.final-home-polish .home-new-earth-art { width: min(100%, 64rem, calc((100vh - 23rem) * 2)); min-width: min(100%, 48rem); margin-top: 1.4rem; }
-}
 @media (max-width: 23rem) {
   body.final-home-polish .harmonics-toggle__label small, body.final-home-polish .brand-words small { display: none; }
   body.final-home-polish .brand-words strong { font-size: .76rem; letter-spacing: .02em; }
@@ -141,3 +121,33 @@ body.final-home-polish .home-outcome__name .handwritten { color: #96492f; font-s
   .home-outcome[open] summary img { transform: scale(1.14); }
 }
 @media (min-width: 56rem) { .home-outcome summary { min-height: 5.2rem; } .home-outcomes__stage { height: 34rem; } .home-outcomes__stage .grow-people { height: 33rem; } .home-outcomes__stage .grow-ecosystems { height: 29rem; } }
+
+/* ---------- The whole welcome again: painting, two clear first steps, letter, words we live by ---------- */
+body.final-home-polish .home-opening__copy .home-tagline { max-width: 32ch; margin: clamp(1.2rem, 3vw, 2rem) auto 0; color: var(--ink); font-size: clamp(1.5rem, 2.7vw, 2.2rem); text-wrap: balance; }
+body.final-home-polish .home-opening .home-invitation { margin-top: clamp(3rem, 6vw, 5rem); }
+.home-opening .home-intro { width: min(100%, 48rem); margin-block: clamp(2.6rem, 5vw, 4rem) 0; }
+body.final-home-polish .home-opening__copy .home-intro .hero-blueprint { max-width: 40rem; font-size: 1.1rem; line-height: 1.68; text-wrap: pretty; }
+body.final-home-polish .home-opening__copy .home-intro .hero-blueprint + .hero-blueprint { margin-top: 1rem; }
+body.final-home-polish .home-opening .home-welcome { margin-block: clamp(2.8rem, 6vw, 5rem) 0; }
+body.final-home-polish .home-opening .home-circle-header { margin-top: clamp(3rem, 6vw, 5rem); }
+body.final-home-polish .home-circle-header .home-lotus-belief summary { min-height: 2.75rem; padding: .45rem 0; cursor: pointer; color: #ecda9e; font: 600 1.3rem/1.3 "Cormorant Garamond", Georgia, serif; }
+body.final-home-polish .home-circle-header .home-lotus-belief { width: 100%; padding: .3rem 1.2rem; }
+body.final-home-polish .home-circle-header .home-lotus-belief p { margin: .2rem 0 .9rem; }
+.home-circle-header__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.8rem; }
+.home-circle-header__links a { padding: .5rem 0; }
+.home-opening .home-land-invite { margin-top: clamp(2.6rem, 6vw, 4.5rem); }
+
+/* Doorways: larger words, an unmistakable first door, one door per row on phones. */
+.door-card__start { display: block; margin-bottom: .3rem; color: #8a4a2e; font: 700 .82rem/1.3 "Source Sans 3", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+body.final-home-polish .home-opening .home-doorways .door-card__lead { color: #4d4632; font: 400 1rem/1.5 "Source Sans 3", sans-serif; }
+body.final-home-polish .home-opening .home-doorways .door-card__cta { min-height: 2.75rem; display: grid; place-items: center; text-align: center; line-height: 1.15; }
+body.final-home-polish .home-opening .home-doorways .door-card--first .door-card__cta { border-color: #d9b45f; background: linear-gradient(135deg, #fbeab9, #eccb82); color: #26402c; }
+@media (max-width: 38rem) {
+  body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card { display: grid; grid-template-columns: 39% minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: .9rem; min-height: 0; padding: 1rem .9rem 1.1rem .7rem; text-align: left; }
+  body.final-home-polish .home-opening .home-doorways .door-card__art { grid-row: 1 / -1; align-self: center; margin: 0; }
+  body.final-home-polish .home-opening .home-doorways .door-card h3 { align-self: end; margin: .3rem 0 .35rem; font-size: 1.42rem; text-align: left; }
+  body.final-home-polish .home-opening .home-doorways .door-card__lead { margin: 0 0 .7rem; font-size: .96rem; line-height: 1.42; text-align: left; }
+  body.final-home-polish .home-opening .home-doorways .door-card__cta { grid-column: 2; justify-self: start; margin: 0; padding: .35rem 1rem; font-size: 1.05rem; }
+  body.final-home-polish .home-opening .home-doorways .door-card__lotus--library { top: 81.3%; }
+}
