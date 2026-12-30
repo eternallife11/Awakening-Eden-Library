@@ -3,6 +3,7 @@
 ## 30 December 2026 · Hand-sketched welcome (review candidate, Claude)
 
 - Benjy's new visual direction after feedback that pages looked like AI flyers: natural ink-and-watercolour sketches on open paper. His quinta sketch now opens Work with Benjy, Partners and Parceiros, above the existing openings. Text and buttons are live HTML; the flyer lettering was removed from the drawing. Existing headings, photos, prices and films are unchanged.
+- Work with Benjy (Benjy, 30 Dec midday): the welcome also has a WhatsApp button, and on phones and tablets the photo of him teaching follows it directly. Benjy and Sofia's photo and one-line invitation now sit above the prices; the later section keeps its four photos. The gardens gallery stays where it is.
 - Shared style: `eden-sketch-welcome.css`, images in `assets/sketch/`. The source is 1199 px wide; replace it with the clean original without lettering when available.
 - Merging to `main` publishes. Owner approval of the preview comes first.
 

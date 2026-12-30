@@ -218,7 +218,10 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(firstSteps.getByRole('link',{name:'WhatsApp Benjy'})).toHaveAttribute('href',/^https:\/\/wa\.me\/351920067347/);
   await expect(firstSteps.getByRole('link',{name:/Land intake form/})).toHaveAttribute('href','#land-vision');
   expect(await firstSteps.locator('a').count()).toBe(4);
-  expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('get-clarity');
+  expect(await page.evaluate(() => document.querySelector('.vnext-hero__copy .vnext-hero__lead').nextElementSibling.id)).toBe('who-we-love');
+  // Owner order, 30 Dec: visitors meet Benjy and Sofia before the prices.
+  expect(await page.evaluate(() => document.querySelector('#who-we-love').nextElementSibling.id)).toBe('get-clarity');
+  await expect(page.locator('#who-we-love')).toContainText('We love to work with regenerative earth stewards');
   expect(await page.evaluate(() => document.querySelector('#get-clarity').getBoundingClientRect().top < document.querySelector('#design-inspiration').getBoundingClientRect().top)).toBe(true);
   expect(await page.evaluate(() => document.querySelector('#work-hero-title').getBoundingClientRect().top < document.querySelector('.hero-positioning').getBoundingClientRect().top && document.querySelector('.hero-positioning').getBoundingClientRect().top < document.querySelector('#get-clarity').getBoundingClientRect().top)).toBe(true);
   await expect(page.locator('.vnext-hero').getByRole('link', { name: 'Tell me about your land' })).toHaveAttribute('href', '#land-vision');
@@ -235,7 +238,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
-  await expect(page.locator('.vnext-hero img:not(.sketch-welcome img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
+  await expect(page.locator('.vnext-hero img:not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
   const galleryImages = page.locator('#illustrated-ideas .gallery-feature img, #illustrated-ideas .gallery-beds img');
@@ -859,3 +862,14 @@ for (const [route, title] of [
     expect(box.overflow).toBeLessThanOrEqual(1);
   });
 }
+
+test('Work with Benjy offers WhatsApp in the welcome, and phones show Benjy teaching next', async ({ page }) => {
+  await page.goto('/work-with-benjy', { waitUntil: 'load' });
+  await expect(page.locator('.sketch-welcome').getByRole('link', { name: 'WhatsApp Benjy' })).toHaveAttribute('href', /^https:\/\/wa\.me\/351920067347/);
+  if ((page.viewportSize()?.width ?? 1440) <= 768) {
+    expect(await page.evaluate(() => {
+      const top = (sel) => document.querySelector(sel).getBoundingClientRect().top;
+      return top('.sketch-welcome') < top('.vnext-hero__photo') && top('.vnext-hero__photo') < top('#work-hero-title');
+    })).toBe(true);
+  }
+});
