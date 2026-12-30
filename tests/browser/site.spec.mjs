@@ -639,6 +639,7 @@ test('real project gallery and illustrative concepts respect the owner-approved 
       expect(new Set(sources).size).toBe(expected.length);
       for (const image of await container.locator('img').all()) {
         await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
         await image.evaluate(img => img.decode());
         expect(await image.getAttribute('alt')).toBeTruthy();
       }
