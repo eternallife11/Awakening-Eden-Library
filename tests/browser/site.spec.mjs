@@ -136,8 +136,11 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(philosophy.locator('a[href="/regenerate-together"]')).toBeVisible();
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-interbeing, .home-outcomes, .home-welcome, .home-letter, .home-doorways, .home-land-invite, .designer-invite, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-interbeing, .home-outcomes, .home-welcome, .home-letter, .home-doorways, .home-land-invite, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
+
+  await expect(page.locator('main img[src$="-divider.svg"]')).toHaveCount(0);
+  await expect(page.locator('.home-interbeing .painted-divider img')).toHaveAttribute('src', /celtic-tree-of-life\.webp/);
 
   const welcome = page.locator('.home-welcome');
   await expect(welcome.locator('img')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
@@ -402,7 +405,8 @@ test('Living Library field-guide routes open their intended guide pages', async 
 test('future pathways are honest, connected and lightly surfaced', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const paths = page.locator('.future-paths');
-  await expect(paths.getByRole('link', { name: /Eden Designer/ })).toHaveAttribute('href', '/eden-designer');
+  // The Eden Designer rests off the homepage until Benjy says it is ready.
+  await expect(page.locator('main a[href*="designer"]')).toHaveCount(0);
   await expect(paths.getByRole('link', { name: /Affordable regenerative village vision/ })).toHaveAttribute('href', '/village-vision');
   await expect(paths.getByRole('link', { name: /Village research garden/ })).toHaveAttribute('href', '/village-research');
 

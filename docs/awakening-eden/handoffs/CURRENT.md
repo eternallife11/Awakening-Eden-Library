@@ -2,6 +2,7 @@
 
 ## 30 December 2026 · Homepage opening · Regenerative Interbeing (review candidate, Claude)
 
+- Later the same evening (Benjy): the painted colibri tree opens the philosophy, and seed, water and roots replaces the painting with a faint Flower of Life. Eden Designer removed until it is ready. More poetic outcome wording and larger drawings. The divider rule is now in CLAUDE.md.
 - New order: painting, one sentence and two buttons, Regenerative Interbeing, five outcomes with one growing tree, Benjy & Sofia, the letter in one disclosure, four doorways, land support, Eden Designer. Everything after that is unchanged, except the closing line in the mission section.
 - `eden-home-interbeing.css` only; the tree follows the open `<details>`, so there is no new script. The earlier intro sentences now live inside the letter.
 - Separate from #94 and #95. Merging to `main` publishes. Owner approval of the preview comes first.

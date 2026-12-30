@@ -20,7 +20,6 @@ body.final-home-polish .home-opening .home-work-link:focus-visible { outline: 3p
 
 /* ---------- Regenerative Interbeing ---------- */
 .home-interbeing { max-width: 58rem; margin: clamp(3.6rem, 8vw, 7rem) auto 0; text-align: center; }
-.home-interbeing__divider { display: block; width: min(80%, 25rem); height: auto; margin: 0 auto clamp(1.4rem, 3vw, 2.2rem); }
 .home-interbeing__kicker { margin: 0 0 1.1rem; color: #8a5632; font-weight: 700; font-size: .92rem; letter-spacing: .17em; text-transform: uppercase; }
 body.final-home-polish .home-interbeing h2 { max-width: 17ch; margin: 0 auto clamp(1.5rem, 3vw, 2.3rem); color: var(--ink); font: 600 clamp(2.7rem, 7vw, 5.4rem)/.98 "Cormorant Garamond", Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
 .home-interbeing > p:not([class]) { max-width: 38rem; margin: 0 auto 1.1rem; color: #3f4f3a; font-size: 1.12rem; line-height: 1.7; text-wrap: pretty; }
@@ -118,3 +117,27 @@ body.final-home-polish .home-interbeing .home-interbeing__close { text-wrap: bal
   body.final-home-polish .harmonics-toggle__label small, body.final-home-polish .brand-words small { display: none; }
   body.final-home-polish .brand-words strong { font-size: .76rem; letter-spacing: .02em; }
 }
+
+/* Painted chapter divider: our own hand-painted art, never line icons. Each painting once per page. */
+.painted-divider { width: min(100%, 54rem); margin: 0 auto clamp(1.2rem, 3vw, 2.2rem); pointer-events: none; }
+.painted-divider img { display: block; width: 100%; height: auto; }
+.home-interbeing .painted-divider { width: min(100vw, 62rem); margin-inline: 50%; transform: translateX(-50%); }
+@media (max-width: 38rem) { .home-interbeing { margin-top: 2.6rem; } }
+/* Text keeps the page margin on phones in the story and shared-vision chapters. */
+@media (max-width: 58rem) {
+  body.final-home-polish .container.story-grid, body.final-home-polish .container.founders-welcome__grid { width: calc(100% - 2 * var(--gutter)); }
+}
+body.final-home-polish .founders-welcome .botanical-divider { margin-top: clamp(2rem, 4vw, 3.4rem); }
+
+/* Each outcome carries one handwritten line, and the seed and trees have more presence. */
+.home-outcome__name { display: grid; gap: .15rem; }
+body.final-home-polish .home-outcome__name .handwritten { color: #96492f; font-size: clamp(1.25rem, 2vw, 1.45rem); line-height: 1.15; }
+@media (max-width: 55.99rem) {
+  .home-outcome summary { grid-template-columns: 5.6rem minmax(0, 1fr) 1.2rem; min-height: 6.6rem; padding: .8rem 0; }
+  .home-outcome summary img { height: 4.6rem; }
+  #outcome-soil summary img { height: 3.6rem; }
+  #outcome-ecosystems summary img { height: 5.2rem; }
+  #outcome-people summary img { height: 5.6rem; }
+  .home-outcome[open] summary img { transform: scale(1.14); }
+}
+@media (min-width: 56rem) { .home-outcome summary { min-height: 5.2rem; } .home-outcomes__stage { height: 34rem; } .home-outcomes__stage .grow-people { height: 33rem; } .home-outcomes__stage .grow-ecosystems { height: 29rem; } }
