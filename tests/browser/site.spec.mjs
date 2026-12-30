@@ -454,6 +454,8 @@ test('partnership page exposes the referral pathway and current service ladder',
   const contact = new URL(await page.locator('.quinta-intro [data-land-contact]').getAttribute('href'));
   expect(contact.pathname).toBe('/351920067347');
   expect(contact.searchParams.get('text')).toContain('Who referred you? Maria Silva');
+  const welcomeContact = new URL(await page.locator('.sketch-welcome [data-land-contact]').getAttribute('href'));
+  expect(welcomeContact.searchParams.get('text')).toContain('Who referred you? Maria Silva');
   await page.getByRole('link', { name: /Refer a client/ }).click();
   await expect(page).toHaveURL(/#agents$/);
   await expect(page.locator('#agents li')).toHaveCount(4);

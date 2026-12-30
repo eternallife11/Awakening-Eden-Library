@@ -33,7 +33,9 @@
   if (hero && stickyContact && 'IntersectionObserver' in window) {
     const positionObserver = new IntersectionObserver(([entry]) => {
       stickyContact.toggleAttribute('data-sticky-visible', entry.boundingClientRect.bottom <= 0);
-    });
+      // The sketched welcome sits above this section, so a jump to the top can leave
+      // it below the fold. The tall bottom margin makes that change register too.
+    }, { rootMargin: '0px 0px 100000px 0px' });
     positionObserver.observe(hero);
 
     // Leave the detailed contour illustration clear of the floating contact.
