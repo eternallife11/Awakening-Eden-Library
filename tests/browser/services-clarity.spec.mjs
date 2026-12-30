@@ -48,6 +48,8 @@ test('all five service choices reach the existing form with the right service se
   await expect(choices).toHaveCount(5);
   for (let i = 0; i < 5; i++) {
     const value = await choices.nth(i).getAttribute('data-enquiry-service');
+    // Each service is folded; open it first, as a visitor would.
+    await page.locator('#services details.field-fold').nth(i).locator('> summary').click();
     await choices.nth(i).click();
     await expect(page.locator('[name="service-interest"]')).toHaveValue(value);
   }
