@@ -1,5 +1,12 @@
 # Awakening Eden — current handoff
 
+## 30 December 2026 · Work with Benjy finish (review candidate, #95, Claude)
+
+- Benjy asked Claude to take over #95. Four outcomes are now five under "Regenerative Interbeing", growing from seed to tree, with one measuring disclosure. New layer: `eden-work-finish.css`.
+- On computers the valley painting is full width with one caption under each panel. Two garden photos shown twice were removed from the later gallery. The FAQ now describes the form correctly. One enquiry form on the page; prices and terms unchanged.
+- The enquiry test pointed at a link name that no longer existed; it now follows the real link inside the folded service.
+- Before release: owner yes, and owner confirmation that the quinta sketch may be used publicly. #93 comes first, then #95. Do not merge #92 over this page.
+
 ## 30 December 2026 · Hand-sketched welcome (review candidate, Claude)
 
 - Benjy's new visual direction after feedback that pages looked like AI flyers: natural ink-and-watercolour sketches on open paper. His quinta sketch now opens Work with Benjy, Partners and Parceiros, above the existing openings. Text and buttons are live HTML; the flyer lettering was removed from the drawing. Existing headings, photos, prices and films are unchanged.

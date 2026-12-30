@@ -211,8 +211,11 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('.vnext-hero')).toContainText('We follow the water');
   await expect(page.locator('.hero-positioning')).toContainText('From overwhelm to a clear plan. From a plan to co-creating a thriving landscape. Creating your Eden.');
   const outcomes = page.locator('.vnext-hero__landscape + .living-outcomes');
-  await expect(outcomes.getByRole('heading')).toContainText('life creating the conditions for more life');
-  await expect(outcomes.locator('li img')).toHaveCount(4);
+  await expect(outcomes.getByRole('heading')).toHaveText('Regenerative Interbeing');
+  await expect(outcomes.locator('.roots-heart')).toHaveText('We are life creating the conditions for more life to thrive.');
+  await expect(outcomes.locator('li')).toHaveText(['Healthy, living soil', 'Living water', 'Abundant, nourishing food', 'Thriving ecosystems', 'Connected, healthy, happy people']);
+  await expect(outcomes.locator('li img')).toHaveCount(5);
+  await expect(page.locator('main form')).toHaveCount(1);
   await outcomes.locator('summary').click();
   await expect(outcomes.locator('dd').last()).toBeVisible();
   await outcomes.locator('summary').click();
