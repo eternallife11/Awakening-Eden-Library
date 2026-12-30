@@ -41,7 +41,6 @@
       "name": "Awakening Eden",
       "url": "https://awakeningeden.org/",
       "email": "regenerativeeden@gmail.com",
-      "telephone": "+351920067347",
       "founder": [
         {
           "@id": "https://awakeningeden.org/work-with-benjy#benjy"
@@ -216,13 +215,30 @@
   <style>
 
     .work-vnext .hero-positioning { font:650 clamp(1.4rem,2.5vw,2.1rem)/1.18 "Cormorant Garamond",Georgia,serif; color:#244332; margin: .5rem 0 1rem; }
-    /* Keep the field gallery directly below the introduction at desktop widths. */
+    /* Keep the teaching image and quote together at every width. */
     @media (min-width:60.01rem) {
       .work-vnext .vnext-hero > .vnext-hero__grid {
-        grid-template-areas: "copy photo" "copy quote" "prices prices" "acts acts" "micro micro" "land land" "offer offer";
+        grid-template-areas: "copy photo" "prices prices" "acts acts" "micro micro" "land land" "offer offer";
       }
     }
-    #start-here, #eden-price-overview-title { scroll-margin-top: 7rem; }
+    #start-here, #get-clarity, #eden-price-overview-title { scroll-margin-top: 7rem; }
+    .work-vnext .vnext-hero__photo--pair figcaption { padding: clamp(2.2rem,4vw,3rem) .6rem 1rem; text-align:left; }
+    .work-vnext .vnext-hero__photo .vnext-hero__quote { margin:0 auto; padding-left:1rem; }
+    .work-vnext .vnext-hero__photo .vnext-hero__quote p { line-height:1.28; text-wrap:pretty; }
+    .work-vnext .vnext-hero .meet-us { margin:clamp(2rem,4vw,3.8rem) 0 1rem; gap:1.8rem; }
+    .work-vnext #start-here { margin:clamp(1.6rem,4vw,3rem) auto clamp(3.5rem,7vw,6rem); max-width:67rem; }
+    #start-here h2 { font-size:clamp(2.15rem,4vw,3.25rem); }
+    #start-here .eden-price-overview__grid { margin:2rem 0; gap:clamp(1rem,2vw,1.65rem); grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+    #start-here .eden-price-overview__card { display:grid; grid-template-columns: minmax(0,1fr); align-content:start; align-items:center; gap:1rem; padding:clamp(1rem,2vw,1.6rem); box-shadow:none; }
+    #start-here .package-sketch { width:100%; height:auto; max-height:12rem; object-fit:contain; mix-blend-mode:multiply; }
+    #start-here .eden-price-overview__card:last-child { grid-column:1/-1; grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+    #start-here .eden-price-overview__outcome { line-height:1.55; }
+    #start-here .hero-first-steps__links { margin-top:1rem; gap:1rem; }
+    #start-here .hero-first-steps__links .button--primary { color:#fffdf6; background:#2f4a24; text-decoration:none; }
+    @media (max-width:44rem) {
+      #start-here .eden-price-overview__grid, #start-here .eden-price-overview__card:last-child { grid-template-columns:minmax(0,1fr); }
+      #start-here .package-sketch { max-height:9rem; }
+    }
     .hero-first-steps { margin:clamp(1.15rem,2vw,1.65rem) 0 0; color:#244332; }
     .hero-first-steps h2 { font:650 clamp(1.35rem,2.2vw,1.75rem)/1.2 "Cormorant Garamond",Georgia,serif; margin:0 0 .65rem; }
     .hero-first-steps__invitation { margin:.8rem 0 .2rem; font-size:.94rem; line-height:1.45; }
@@ -330,16 +346,105 @@
             <img src="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp" srcset="assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-640.webp 640w, assets/work-with-benjy/final-proof/benjy-sofia-tree-planting-1280.webp 1200w" sizes="(min-width: 60rem) 20rem, 92vw" width="1200" height="900" alt="Benjy and Sofia smiling beside a newly planted young tree in a mulched woodland garden" decoding="async">
             <div>
               <h2 id="who-we-love-title">We are Benjy &amp; Sofia</h2>
-              <p>We love to work with regenerative earth stewards and people ready for positive impact and radical regeneration on every level.</p>
+              <p>We love working with regenerative stewards, people ready for positive impact and radical regeneration on every level.</p>
             </div>
           </div>
         </div>
         <figure class="vnext-hero__photo vnext-hero__photo--pair reveal reveal--late">
           <div class="vnext-hero__pair"><img src="assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp" srcset="assets/photos/living-story/benjy-teaching-hugelkultur-640.webp 640w, assets/photos/living-story/benjy-teaching-hugelkultur-1280.webp 1280w" sizes="(min-width: 60rem) 30rem, 92vw" width="960" height="1280" alt="Benjy teaching beside a hugelkultur diagram, with a cat in his arms" fetchpriority="high" decoding="async">
           <img class="vnext-hero__inset" src="assets/work-with-benjy/design-journeys/adam-sandra/real/drone-hills-640.webp" srcset="assets/work-with-benjy/design-journeys/adam-sandra/real/drone-hills-640.webp 640w, assets/work-with-benjy/design-journeys/adam-sandra/real/drone-hills-960.webp 960w" sizes="(min-width: 60rem) 14rem, 42vw" width="960" height="720" alt="Real drone photo of a land we are regenerating now: freshly shaped contour lines and tracks among forested hills" decoding="async"></div>
-          <figcaption>Benjy sharing a practical lesson on growing with woody biomass · inset: a real drone view of a land we are regenerating now.</figcaption>
+          <figcaption>
+            <blockquote class="vnext-hero__quote">
+              <p>“We are the architects of the future, co-creating the New Earth, one living ecosystem at a time.”</p>
+              <footer>Benjy</footer>
+            </blockquote>
+          </figcaption>
         </figure>
         <div class="eden-price-overview work-examples">
+          <section id="start-here" aria-labelledby="eden-price-overview-title">
+            <div class="hero-first-steps" id="get-clarity">
+              <h2 id="eden-price-overview-title">Get clarity &amp; guidance</h2>
+              <p>We love helping you co-create thriving ecosystems, from a kitchen garden or food forest to a whole quinta.</p>
+              <p><a href="#services">Jump to the full packages and what’s included ↓</a></p>
+              <div class="eden-price-overview__grid">
+                <article class="eden-price-overview__card">
+                  <img class="package-sketch" src="assets/work-with-benjy/editorial/online-clarity-laptop-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <span class="eden-price-overview__kicker">Worldwide · 75 minutes</span>
+                    <h3>Online clarity session</h3>
+                    <span class="eden-price-overview__price">€111</span>
+                    <p class="eden-price-overview__outcome">Send photos and a map before we meet. You’ll receive a concept sketch and three to five written priorities after our call.</p>
+                    <details>
+                      <summary>How it works</summary>
+                      <p>Introductory price. Includes one follow-up round within seven days.</p>
+                      <a href="#online-consulting">Explore the online consultation</a>
+                    </details>
+                  </div>
+                </article>
+                <article class="eden-price-overview__card">
+                  <img class="package-sketch" src="assets/work-with-benjy/editorial/land-walk-boots-notebook-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <span class="eden-price-overview__kicker">Central Portugal · 60–90 minutes</span>
+                    <h3>Land walk &amp; vision talk</h3>
+                    <span class="eden-price-overview__price">€150</span>
+                    <p class="eden-price-overview__outcome">Walk the land with us to see where rain travels and what’s already thriving. Take home a basic sketch and a short action plan.</p>
+                    <details>
+                      <summary>How it works</summary>
+                      <p>We agree travel beforehand and talk through your next steps on a follow-up call.</p>
+                      <a href="#begin-on-the-land">Explore the land visit</a>
+                    </details>
+                  </div>
+                </article>
+                <article class="eden-price-overview__card">
+                  <img class="package-sketch" src="assets/work-with-benjy/editorial/focused-roadmap-notebook-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <span class="eden-price-overview__kicker">One area of your land</span>
+                    <h3>Focused design</h3>
+                    <span class="eden-price-overview__price">€250–650</span>
+                    <p class="eden-price-overview__outcome">Choose one priority, such as a food forest, a kitchen garden or a track that washes out. Get a design and a plan for the first 90 days.</p>
+                    <details>
+                      <summary>How it works</summary>
+                      <p>We agree the fee before you book, based on the area, complexity and level of detail. We review the design together.</p>
+                      <a href="#focused-roadmap">Explore the focused design</a>
+                    </details>
+                  </div>
+                </article>
+                <article class="eden-price-overview__card">
+                  <img class="package-sketch" src="assets/work-with-benjy/editorial/whole-property-quinta-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <span class="eden-price-overview__kicker">Your whole quinta</span>
+                    <h3>Whole-property masterplan</h3>
+                    <span class="eden-price-overview__price">From €1,500</span>
+                    <p class="eden-price-overview__outcome">See how water, paths, buildings, gardens and tree systems fit together on one map, with a plan for what to do first and what can wait.</p>
+                    <details>
+                      <summary>How it works</summary>
+                      <p>We agree the scope and fee after a conversation about the land and your goals.</p>
+                      <a href="#whole-property-masterplan">Explore the masterplan</a>
+                    </details>
+                  </div>
+                </article>
+                <article class="eden-price-overview__card">
+                  <img class="package-sketch" src="assets/work-with-benjy/editorial/field-book-garden-table-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+                  <div>
+                    <span class="eden-price-overview__kicker">From planning to planting</span>
+                    <h3>Project management &amp; implementation</h3>
+                    <span class="eden-price-overview__price">Custom quote</span>
+                    <p class="eden-price-overview__outcome">We can manage the project, coordinate contractors and machinery, and work alongside you to prepare the soil, plant and care for the land.</p>
+                    <details>
+                      <summary>How it works</summary>
+                      <p>Choose support for one stage or the whole project. We agree responsibilities, timing and costs before work begins.</p>
+                      <a href="#implementation">Explore hands-on support</a>
+                    </details>
+                  </div>
+                </article>
+              </div>
+              <p id="budget-invitation" class="hero-first-steps__invitation">Unsure where to start? Tell us about your land and budget. We offer a free 15–30 minute introductory call.</p>
+            <div class="hero-first-steps__links">
+              <a class="button button--primary" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a>
+              <a class="button button--secondary" href="#land-vision">Land intake form · Answer a few questions for clarity</a>
+            </div>
+          </div>
+          </section>
           <div class="early-design-gallery" id="design-inspiration" aria-labelledby="design-inspiration-title">
             <p class="eyebrow">Real gardens · food forests · living landscapes</p>
             <h2 id="design-inspiration-title">What could your land become?</h2>
@@ -364,7 +469,7 @@
               <p><strong>Nutrients building up.</strong> We spread fallen leaves and prunings under the trees. As they break down, they feed soil life and return nutrients to the growing plants.</p>
               <p><strong>Life growing life.</strong> Herbs flower between young trees, feeding pollinators. As the canopy grows, it shelters the next layer of plants.</p>
             </div>
-            <p class="gallery-next"><a href="#eden-price-overview-title">See prices and ways to work together ↓</a></p>
+            <p class="gallery-next"><a href="#eden-price-overview-title">See prices and ways to work together ↑</a></p>
           </div>
           <div class="eden-pastwork" id="from-the-land" aria-labelledby="from-the-land-title">
             <p class="eyebrow">See how we work · past projects &amp; inspiration 🌱💪🌎</p>
@@ -401,59 +506,6 @@
               </div>
 
           </div>
-          <section id="start-here" aria-labelledby="eden-price-overview-title">
-          <h2 id="eden-price-overview-title">Choose your journey</h2>
-          <p class="eden-price-overview__intro">Your land, your dream, your pace. Choose what feels right for your vision, your goals and your context. Every path begins with listening, and any first step can grow into the whole.</p>
-          <div class="eden-price-overview__grid">
-            <article class="eden-price-overview__card">
-              <span class="eden-price-overview__kicker">Online · worldwide · introductory price</span>
-              <h3>Online clarity &amp; empowerment</h3>
-              <span class="eden-price-overview__price">€111</span>
-              <p class="eden-price-overview__outcome">Bring your questions. You’ll leave with a roadmap you can follow yourself or use as the starting point for our work together.</p>
-              <details>
-                <summary>How it works</summary>
-                <p>I’ll look through your photos and map before our 75-minute call. Afterwards, I’ll send a concept sketch and three to five written priorities.</p>
-                <a href="#online-consulting">Explore the online consultation</a>
-              </details>
-            </article>
-            <article class="eden-price-overview__card">
-              <span class="eden-price-overview__kicker">On site · Central Portugal</span>
-              <h3>Land walk &amp; vision talk</h3>
-              <span class="eden-price-overview__price">€150</span>
-              <p class="eden-price-overview__outcome">We talk about what you imagine for your land, then walk it with those hopes in mind. You’ll receive a concept sketch and a short plan of what to do first.</p>
-              <details>
-                <summary>How it works</summary>
-                <p>We can walk together, or Sofia and I can visit and talk it through with you afterwards. We look at where rain goes, what’s growing well and what needs care.</p>
-                <a href="#begin-on-the-land">Explore the land visit</a>
-              </details>
-            </article>
-            <article class="eden-price-overview__card">
-              <span class="eden-price-overview__kicker">One area of your land</span>
-              <h3>Focused design</h3>
-              <span class="eden-price-overview__price">€250–650</span>
-              <p class="eden-price-overview__outcome">Choose one part of your land, perhaps an orchard, a garden or a track that washes out. You’ll get a design for that area and a plan for the first 90 days.</p>
-              <details>
-                <summary>How it works</summary>
-                <p>We agree the fee before you book, based on the size of the area, the work involved and the detail you need. We’ll go through the plan together on a review call.</p>
-                <a href="#focused-roadmap">Explore the focused design</a>
-              </details>
-            </article>
-          </div>
-          <p class="eden-price-overview__more">Planning the whole property? <a href="#whole-property-masterplan">Explore the complete masterplan from €1,500</a>.</p>
-          <aside class="eden-budget-invitation" id="budget-invitation" aria-labelledby="budget-invitation-title">
-            <h3 id="budget-invitation-title">We're here to help first.</h3>
-            <p>If a focused design is beyond your budget, tell us what you can spend and what matters most on your land. We’ll help you choose a useful first step.</p>
-            <a href="https://wa.me/351920067347">💬 WhatsApp +351 920 067 347</a>
-          </aside>
-          <div class="hero-first-steps" id="get-clarity" aria-labelledby="get-clarity-title">
-            <h2 id="get-clarity-title">Get clarity &amp; guidance</h2>
-            <p class="hero-first-steps__invitation">Tell us about your land in the short intake form. We can have a free 15–30 minute introductory call, or begin with the online session if you’re ready. Choose what feels right for you.</p>
-            <div class="hero-first-steps__links">
-              <a class="button button--primary" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a>
-              <a class="button button--secondary" href="#land-vision">Land intake form · Answer a few questions for clarity</a>
-            </div>
-          </div>
-          </section>
         </div>
         <div class="vnext-hero__cta reveal">
           <div class="button-row vnext-hero__actions">
@@ -476,7 +528,6 @@
             </ul>
             <p class="vnext-hero__grow">Let’s grow together.</p>
           </div>
-          <blockquote class="vnext-hero__quote"><p>“We are the architects of the future: co-creating the New Earth, one living ecosystem at a time.”</p><footer>Benjy</footer></blockquote>
         </div>
         <figure class="vnext-hero__landscape reveal">
           <a href="assets/work-with-benjy/design-journeys/adam-sandra/today-3-months-1-year-1755.webp" target="_blank" rel="noopener" aria-label="Enlarge: Regenerating Portugal, from the land today to around one year"><img src="assets/work-with-benjy/design-journeys/adam-sandra/today-3-months-1-year-1755.webp" srcset="assets/work-with-benjy/design-journeys/adam-sandra/today-3-months-1-year-960.webp 960w, assets/work-with-benjy/design-journeys/adam-sandra/today-3-months-1-year-1755.webp 1755w" sizes="(min-width: 76rem) 72rem, 94vw" width="1755" height="896" alt="Regenerating Portugal: three painted aerial views of the same valley, bare contoured land today, green cover and ponds after around three months, and after around one year ponds, orchard, gardens, a longhouse and grazing animals" loading="lazy" decoding="async"></a>
