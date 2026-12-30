@@ -217,7 +217,7 @@
     /* Keep the teaching image and quote together at every width. */
     @media (min-width:60.01rem) {
       .work-vnext .vnext-hero > .vnext-hero__grid {
-        grid-template-areas:"copy photo" "copy land" "prices prices";
+        grid-template-areas:"copy photo" "copy land" "roots roots" "prices prices";
       }
     }
     #start-here, #get-clarity, #eden-price-overview-title { scroll-margin-top: 7rem; }
@@ -295,6 +295,24 @@
     .fieldstrip figcaption {position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#112b21eb);color:white;padding:2.4rem .8rem .75rem;font-size:clamp(.9rem,1.3vw,1.1rem);line-height:1.25;text-align:left;pointer-events:none}
     .work-vnext .sprout {display:block;margin:clamp(1.7rem,3vw,2.7rem) auto;width:min(87%,25rem)}
     .work-vnext .vnext-hero__landscape {margin:1rem 0 0;padding:0;box-shadow:none;background:none;border:0}
+
+    .work-vnext .vnext-hero .living-outcomes {
+      grid-area:roots; order:1; width:100%; max-width:60rem; justify-self:center;
+      padding:clamp(.65rem,2vw,1.8rem) 0; color:#234331; text-align:center;
+    }
+    .living-outcomes h2 {max-width:29ch; margin:0 auto; color:#264431; text-wrap:balance;
+      font:600 clamp(1.7rem,3vw,2.7rem)/1.08 "Cormorant Garamond",Georgia,serif}
+    .living-outcomes .roots-intro {max-width:53ch; margin:.8rem auto 0; font-size:1rem; line-height:1.45; text-wrap:pretty}
+    .living-outcomes ul {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem .5rem; padding:0; margin:1.25rem 0 1rem; list-style:none}
+    .living-outcomes li {margin:0; padding:0; color:#28482e; font:600 clamp(1.15rem,2vw,1.55rem)/1.12 "Cormorant Garamond",Georgia,serif; text-wrap:balance}
+    .living-outcomes li img {display:block; width:100%; height:clamp(4.4rem,8vw,6rem); object-fit:contain; margin:0 auto .35rem; mix-blend-mode:multiply}
+    .living-outcomes details {max-width:39rem; margin:0 auto; font-size:1rem; line-height:1.45}
+    .living-outcomes summary {padding:.7rem 0; cursor:pointer; font-weight:600; color:#32553d; text-decoration:underline; text-underline-offset:.2em}
+    .living-outcomes details p {text-align:left; margin:.5rem 0 1rem}
+    .living-outcomes dl {margin:0; text-align:left}
+    .living-outcomes dt {font-weight:700}
+    .living-outcomes dd {margin:0 0 .8rem}
+    @media(max-width:40rem) { .living-outcomes ul {grid-template-columns:repeat(2,minmax(0,1fr))} }
     .work-vnext .vnext-hero__landscape .valley-story {text-align:left;padding:.95rem .3rem 0}
     .valley-story p {margin:.55rem 0;font:inherit;color:inherit}
     .valley-story strong {color:#264c39}
@@ -366,7 +384,7 @@
       <p class="sketch-welcome__hand">Working with nature. Growing possibilities.</p>
       <p class="sketch-welcome__title">Bringing your land back to life.</p>
       <img src="assets/sketch/quinta-pond-sketch-720.webp" srcset="assets/sketch/quinta-pond-sketch-720.webp 720w, assets/sketch/quinta-pond-sketch-1199.webp 1199w" sizes="(max-width: 40rem) 100vw, 62rem" width="1199" height="594" alt="Ink and watercolour sketch of a quinta with an old olive tree, stone walls, a pond and a farmhouse among the hills" fetchpriority="high" decoding="async">
-      <p class="sketch-welcome__text">We design gardens, food forests and water retention systems across Portugal.</p>
+      <p class="sketch-welcome__text">Across Portugal, we design gardens and food forests that restore soil, hold rainwater and grow healthy food in abundant ecosystems.</p>
       <p class="sketch-welcome__action"><a class="button" href="#get-clarity">Services &amp; packages <span aria-hidden="true">→</span></a> <a class="button sketch-welcome__chat" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a> <a class="button sketch-welcome__chat" href="/partners">Partnerships &amp; collaboration</a></p>
 
       <div class="field-sound">
@@ -409,6 +427,30 @@
             <a href="#adam-real-land">See the land and our first works →</a>
           </figcaption>
         </figure>
+        <section class="living-outcomes" aria-labelledby="living-outcomes-title">
+          <h2 id="living-outcomes-title">At Awakening Eden, we are life creating the conditions for more life.</h2>
+          <p class="roots-intro">We grow with organic methods, without synthetic pesticides or fertilisers.</p>
+          <ul role="list">
+            <li><img src="assets/growth/growth-stage-02.webp" alt="" loading="lazy" decoding="async">Living soil</li>
+            <li><img src="assets/growth/growth-stage-04.webp" alt="" loading="lazy" decoding="async">Water held in the soil</li>
+            <li><img src="assets/growth/growth-stage-06.webp" alt="" loading="lazy" decoding="async">Healthy harvests</li>
+            <li><img src="assets/growth/growth-stage-08.webp" alt="" loading="lazy" decoding="async">People growing together</li>
+          </ul>
+          <details>
+            <summary>How can we measure change?</summary>
+            <p>Start with a record of the land today. Choose what matters to you and repeat the same observations each season.</p>
+            <dl>
+              <dt>Is bare soil becoming covered?</dt>
+              <dd>Photograph the same patch from above and estimate the percentage covered by plants or mulch.</dd>
+              <dt>Does the soil stay moist for longer?</dt>
+              <dd>Compare soil moisture at the same depth and spots, the same number of days after similar rainfall.</dd>
+              <dt>What reaches the table?</dt>
+              <dd>Weigh the harvest in kilos and count how many different crops you pick each month.</dd>
+              <dt>Who comes back to grow together?</dt>
+              <dd>Record shared planting days and returning participants. Ask people what they learned and whom they met.</dd>
+            </dl>
+          </details>
+        </section>
         <div class="eden-price-overview work-examples">
           <div class="fieldstrip" role="group" aria-label="Three real gardens in Portugal">
                 <figure><a href="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp" target="_blank" rel="noopener" aria-label="Enlarge: Benjy working the soil under an orange tree at Moinhos"><img src="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp" srcset="assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-640.webp 640w, assets/work-with-benjy/projects/moinhos-process/benjy-working-orange-tree-1280.webp 759w" sizes="(min-width: 761px) 30vw, 46vw" width="640" height="851" alt="Benjy working the soil under an orange tree at Moinhos" loading="lazy" decoding="async"></a><figcaption>Under the orange tree · Moinhos</figcaption></figure>

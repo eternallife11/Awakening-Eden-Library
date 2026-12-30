@@ -210,6 +210,12 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.getByRole('heading', { level: 1, name: 'Regenerating Portugal' })).toBeVisible();
   await expect(page.locator('.vnext-hero')).toContainText('We follow the water');
   await expect(page.locator('.hero-positioning')).toContainText('From overwhelm to a clear plan. From a plan to co-creating a thriving landscape. Creating your Eden.');
+  const outcomes = page.locator('.vnext-hero__landscape + .living-outcomes');
+  await expect(outcomes.getByRole('heading')).toContainText('life creating the conditions for more life');
+  await expect(outcomes.locator('li img')).toHaveCount(4);
+  await outcomes.locator('summary').click();
+  await expect(outcomes.locator('dd').last()).toBeVisible();
+  await outcomes.locator('summary').click();
   const firstSteps = page.locator('#get-clarity');
   await expect(firstSteps).toBeVisible();
   await expect(firstSteps.getByRole('heading', {name:'Get clarity & guidance'})).toBeVisible();
@@ -243,7 +249,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€250–650', '€1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
-  await expect(page.locator('.vnext-hero img:not(.package-sketch):not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img):not(.fieldstrip img)')).toHaveCount(3);
+  await expect(page.locator('.vnext-hero img:not(.package-sketch):not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img):not(.fieldstrip img):not(.living-outcomes img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
   const galleryImages = page.locator('#illustrated-ideas .gallery-feature img, #illustrated-ideas .gallery-beds img');
