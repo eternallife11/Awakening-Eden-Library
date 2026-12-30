@@ -307,7 +307,31 @@
     .illustrated-ideas .gallery-feature img { max-height:20rem; object-fit:contain; background:#fbf8ee; }
     .illustrated-ideas .garden-concepts { margin-top:.8rem; }
     @media (max-width:760px) { .illustrated-ideas .gallery-feature { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; } .illustrated-ideas .gallery-feature img { max-height:13rem; } }
+.work-vnext .fieldstrip{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(7px,1vw,16px);height:clamp(255px,47vw,545px);margin:1rem auto 0}
+.fieldstrip article{margin:0;min-height:0;position:relative;overflow:hidden;border-radius:14px}
+.fieldstrip article:first-child{grid-row:span 2}
+.fieldstrip img{display:block;width:100%;height:100%;object-fit:cover}
+.fieldstrip span{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#112b21bd);color:white;padding:2.5rem 1rem .8rem;font-size:1.03rem;line-height:1.25}
+.work-vnext .sprout{display:block;margin:clamp(1.7rem,4vw,3.8rem) auto;width:min(90%,620px)}
+@media(max-width:600px){.fieldstrip span{font-size:.77rem;padding:1.5rem .5rem .45rem}.work-vnext .fieldstrip{grid-template-columns:1.3fr 1fr}}
+
+.work-vnext .fieldstrip {max-width:60rem}
+.fieldstrip article {padding:0;border:0}
+.fieldstrip span {text-align:left}
+.work-vnext .sketch-welcome__action {display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;max-width:none}
+.field-sound {display:flex;justify-content:center;align-items:center;gap:.6rem 1.4rem;flex-wrap:wrap;margin:1rem auto}
+.field-sound button,.field-sound a {font:500 1rem/1.5 "Source Sans 3",sans-serif;background:transparent;border:0;color:#36533c;padding:.5rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+#watch {padding:clamp(2rem,4vw,4rem) 0 0}
+#watch .container {width:100%}
+#watch .eden-watch__card span:first-of-type {width:max-content;max-width:96%}
+.work-vnext #get-clarity {scroll-margin-top:6rem}
+.work-vnext #design-inspiration:before {content:"";display:block;margin:2.5rem auto;width:min(90%,620px);aspect-ratio:9/1;background:url(eden-divider-bee.svg) center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .sprout.bloom .shoot {transform-origin:450px 65px;animation:seed-rise 1.5s cubic-bezier(.22,.7,.25,1) both}
+ @keyframes seed-rise {from{transform:scale(.3,0)}to{transform:scale(1)}}
+}
   </style>
+  <script defer src="eden-field.js"></script>
   <link rel="stylesheet" href="eden-sketch-welcome.css?v=2026-12-30c">
 </head>
 <body class="work-page work-vnext">
@@ -333,7 +357,13 @@
       <p class="sketch-welcome__title">Bringing your land back to life.</p>
       <img src="assets/sketch/quinta-pond-sketch-720.webp" srcset="assets/sketch/quinta-pond-sketch-720.webp 720w, assets/sketch/quinta-pond-sketch-1199.webp 1199w" sizes="(max-width: 40rem) 100vw, 62rem" width="1199" height="594" alt="Ink and watercolour sketch of a quinta with an old olive tree, stone walls, a pond and a farmhouse among the hills" fetchpriority="high" decoding="async">
       <p class="sketch-welcome__text">We help landowners in Portugal regenerate their land, restore water cycles and create abundant, productive landscapes through natural solutions.</p>
-      <p class="sketch-welcome__action"><a class="button" href="#land-vision">Let’s talk about your land <span aria-hidden="true">→</span></a> <a class="button sketch-welcome__chat" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a></p>
+      <p class="sketch-welcome__action"><a class="button" href="#get-clarity">Services &amp; packages <span aria-hidden="true">→</span></a> <a class="button sketch-welcome__chat" href="https://wa.me/351920067347?text=Hi%20Benjy%21%20I%27d%20love%20to%20tell%20you%20about%20my%20land%20or%20project.%20Can%20I%20send%20you%20a%20few%20photos%20or%20a%20map%20pin%3F" target="_blank" rel="noopener noreferrer">WhatsApp Benjy</a> <a class="button sketch-welcome__chat" href="/partners">Partnerships &amp; collaboration</a></p>
+
+      <div class="field-sound">
+        <audio id="field-handpan" loop preload="none" src="assets/audio/lemuria/handpan-melody-soundguy103.mp3"></audio>
+        <button type="button" id="field-play" hidden aria-pressed="false" aria-controls="field-handpan">Play soft handpan</button>
+        <a href="https://open.spotify.com/playlist/1EdXfG3DFGkjpBhiNAa4wi" target="_blank" rel="noopener noreferrer">Our Spotify playlist ↗</a>
+      </div>
     </div>
       <div class="container vnext-hero__grid">
         <div class="vnext-hero__copy reveal">
@@ -361,6 +391,43 @@
           </figcaption>
         </figure>
         <div class="eden-price-overview work-examples">
+<section class="section eden-watch" id="watch" aria-labelledby="watch-title"><div class="container" style="max-width:52rem;text-align:center">
+<p class="handwritten">A walk with Benjy · 90 seconds</p>
+<h2 id="watch-title">Where does the rain go?</h2>
+<p>In <em>Regenerating Portugal</em>, Benjy shows how we follow the rain across a hillside and use wood, mulch and layers of trees to help water stay in the soil.</p>
+<a class="eden-watch__card" href="https://youtube.com/shorts/M81szzjH8QI" target="_blank" rel="noopener noreferrer" style="position:relative;display:block;margin:1.25rem auto 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,59,44,.18)"><img src="assets/video/regenerating-portugal-video-1280.webp" srcset="assets/video/regenerating-portugal-video-640.webp 640w, assets/video/regenerating-portugal-video-1280.webp 1280w" sizes="(min-width: 56rem) 52rem, 94vw" width="1280" height="720" alt="Video cover: Benjy with arms open in a forest, beside a painted vision of bare land becoming a green, water-rich homestead" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,59,44,.88);color:#fff;border-radius:999px;padding:.8rem 1.4rem;font-weight:700">&#9654; Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></span></a>
+</div></section>
+
+          <div class="fieldstrip" role="group" aria-label="Moinhos Retreat, Algarve">
+            <article><img loading="lazy" src="assets/work-with-benjy/projects/06-moinhos-orchard-regeneration-later-stage.webp" alt="The orchard at Moinhos Retreat as the planting fills in"><span>Moinhos · Algarve</span></article>
+            <article><img loading="lazy" src="assets/work-with-benjy/projects/moinhos-process/02-trees-arrive-640.webp" alt="Young trees laid out before planting"><span>Trees arrive</span></article>
+            <article><img loading="lazy" src="assets/work-with-benjy/projects/moinhos-process/03-building-soil-biomass-640.webp" alt="Woody material spread across the terrace"><span>Feeding the soil</span></article>
+          </div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100" preserveAspectRatio="xMidYMid meet" class="sprout" aria-hidden="true">
+<defs>
+<linearGradient id="sdLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcbd"/><stop offset="1" stop-color="#9db482"/></linearGradient>
+<radialGradient id="sdSeed" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#cf8a5c"/><stop offset="1" stop-color="#a95f38"/></radialGradient>
+<g id="sdLeaf1">
+<path d="M0 0 C6.5 -5 6.5 -16 0 -24 C-6.5 -16 -6.5 -5 0 0 Z" fill="url(#sdLeaf)" stroke="#365c3b" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M0 -1 L0 -21" fill="none" stroke="#3f6544" stroke-width="0.9"/>
+<path d="M0 -8 C2 -9.4 3 -11 3.8 -13.6 M0 -13 C2 -14.4 3 -16 3.8 -18.6 M0 -8 C-2 -9.4 -3 -11 -3.8 -13.6 M0 -13 C-2 -14.4 -3 -16 -3.8 -18.6" fill="none" stroke="#5b7a4c" stroke-width="0.8"/>
+</g>
+</defs>
+<path d="M52 55 C190 30 315 30 418 53" fill="none" stroke="#6d8b5b" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M482 53 C585 30 710 30 848 55" fill="none" stroke="#6d8b5b" stroke-width="3.4" stroke-linecap="round"/>
+<use href="#sdLeaf1" transform="translate(150 45) rotate(-52) scale(0.86)"/>
+<use href="#sdLeaf1" transform="translate(230 36) rotate(-36) scale(0.78)"/>
+<use href="#sdLeaf1" transform="translate(750 45) rotate(52) scale(0.86)"/>
+<use href="#sdLeaf1" transform="translate(670 36) rotate(36) scale(0.78)"/>
+<circle cx="120" cy="50" r="3" fill="#d8b45e"/><circle cx="780" cy="50" r="3" fill="#d8b45e"/>
+<g class="shoot"><path d="M450 62 V36" fill="none" stroke="#6d8b5b" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M450 46 C440 45 433 40 428 30 M450 46 C460 45 467 40 472 30" fill="none" stroke="#6d8b5b" stroke-width="2" stroke-linecap="round"/>
+</g><ellipse cx="450" cy="66" rx="15" ry="8.5" fill="url(#sdSeed)" stroke="#7d4a2c" stroke-width="1.6"/>
+<path d="M443 63 C446 65 454 65 457 63" fill="none" stroke="#7d4a2c" stroke-width="1" opacity="0.6"/>
+<g class="shoot"><use href="#sdLeaf1" transform="translate(450 34) scale(0.92)"/>
+<use href="#sdLeaf1" transform="translate(431 30) rotate(-40) scale(0.8)"/>
+<use href="#sdLeaf1" transform="translate(469 30) rotate(40) scale(0.8)"/>
+</g></svg>
           <section id="start-here" aria-labelledby="eden-price-overview-title">
             <div class="hero-first-steps" id="get-clarity">
               <h2 id="eden-price-overview-title">Get clarity &amp; guidance</h2>
@@ -465,9 +532,9 @@
             </section>
             <div class="garden-outcomes" id="garden-outcomes">
               <h3>What we’re growing towards</h3>
-              <p><strong>Water held in the soil.</strong> Planted rows slow runoff. Mulch shades the ground so more moisture can stay around the roots.</p>
-              <p><strong>Nutrients building up.</strong> We spread fallen leaves and prunings under the trees. As they break down, they feed soil life and return nutrients to the growing plants.</p>
-              <p><strong>Life growing life.</strong> Herbs flower between young trees, feeding pollinators. As the canopy grows, it shelters the next layer of plants.</p>
+              <p><strong>Water held in the soil.</strong> Planted rows slow runoff. Mulch shades the ground so more moisture can stay around the roots. <a href="#lesson-mini-swales">See how we slow the rain →</a></p>
+              <p><strong>Nutrients building up.</strong> We spread fallen leaves and prunings under the trees. As they break down, they feed soil life and return nutrients to the growing plants. <a href="#lesson-mulch">Explore the mulch layer →</a></p>
+              <p><strong>Life growing life.</strong> Herbs flower between young trees, feeding pollinators. As the canopy grows, it shelters the next layer of plants. <a href="#illustrated-ideas">See the planting designs →</a></p>
             </div>
             <p class="gallery-next"><a href="#eden-price-overview-title">See prices and ways to work together ↑</a></p>
           </div>
@@ -478,12 +545,6 @@
             <div class="eden-pastwork__grid"><figure class="eden-pastwork__feature" id="melides"><video class="eden-pastwork__video eden-pastwork__video--tall" controls preload="none" playsinline width="1080" height="1920" poster="assets/video/melides-regenerative-terraces-poster.webp" aria-label="Melides, Portugal: regenerative terraces: film with Benjy, captions in the picture"><source src="assets/video/melides-regenerative-terraces-720p.mp4" type="video/mp4"></video><figcaption><strong>Melides, Portugal: regenerative terraces</strong> <span>2 min · The story: compacted clay to living terraces, south of Lisbon.</span></figcaption></figure><div class="eden-pastwork__lessons"><figure class="eden-pastwork__lesson" id="lesson-mulch"><video class="eden-pastwork__video" controls preload="none" playsinline width="1280" height="720" poster="assets/video/lesson-mulch-skin-of-the-earth-poster.webp" aria-label="Mulch: the skin of the earth: film with Benjy, captions in the picture"><source src="assets/video/lesson-mulch-skin-of-the-earth-720p.mp4" type="video/mp4"></video><figcaption><span class="eden-pastwork__kicker">Field lesson · 3 min</span><strong>Mulch: the skin of the earth</strong><span>Why bare soil dies in summer, and where to find free woodchip.</span></figcaption></figure><figure class="eden-pastwork__lesson" id="lesson-mini-swales"><video class="eden-pastwork__video" controls preload="none" playsinline width="1280" height="720" poster="assets/video/lesson-mini-swales-living-companions-poster.webp" aria-label="Mini swales &amp; living companions: film with Benjy, captions in the picture"><source src="assets/video/lesson-mini-swales-living-companions-720p.mp4" type="video/mp4"></video><figcaption><span class="eden-pastwork__kicker">Field lesson · 2½ min</span><strong>Mini swales &amp; living companions</strong><span>Slow and sink the water; let &quot;weeds&quot; become companions.</span></figcaption></figure><figure class="eden-pastwork__lesson" id="lesson-living-soil"><video class="eden-pastwork__video" controls preload="none" playsinline width="1280" height="720" poster="assets/video/lesson-compacted-clay-to-living-soil-poster.webp" aria-label="From compacted clay to living soil: film with Benjy, captions in the picture"><source src="assets/video/lesson-compacted-clay-to-living-soil-720p.mp4" type="video/mp4"></video><figcaption><span class="eden-pastwork__kicker">Field lesson · 3 min</span><strong>From compacted clay to living soil</strong><span>Donut mulching, green manure and biomass grown on site.</span></figcaption></figure></div></div>
             <details class="eden-pastwork__read"><summary>Read along with all four films</summary><h4>Melides, Portugal: regenerative terraces</h4><p>Hola, Fam. I&#x27;m Benjy. We&#x27;re here in Portugal south of Lisbon We have beautiful cork forests here. It&#x27;s a magical land. It&#x27;s always monoculture industrial mindset, and that&#x27;s what we&#x27;re here to change. We go from this to this and I want to teach you how and what I do. I lived seven years in Australia I learned all about permaculture regenerative farming, syntropic agroforestry here I created contour lines.</p><p>These are mini swales or mini trenches that are dark here they Are just that deep because it is very compacted clay soil but This helps when I&#x27;m irrigating and when it rains that the water gets slowed down and gets captured here And here we have already our green manure seeds growing weeds And grasses don&#x27;t steal from the tree. They are beneficial companions no tree wants to grow alone number one you Mulch your land wherever you are whatever you plant you mulch thick doughnut mulching around trees you Just mulch in a beautiful doughnut never mulch up the trunk we added a lot of green manure seeds alfalfa mustard daikon radish clovers phacelia and cereals to stabilize the soil to hold the soil from washing away and this is a powerful, powerful method to really bring nature, mimic the forest systems.</p><p>See what happens in the forest is animals are pooping, animals are dying, trees are falling and all this is building soil. We enhance the property value. We enhance the productivity of each plant and we&#x27;re creating diverse systems. We&#x27;re storing the water in the soil instead of having it run away and having to irrigate every day. We discover your visions, your needs, your goals and we always ask what does the land need.</p><p>I&#x27;m done fighting. I&#x27;m here for showing the solution and coming together with you and like -minded people to create your systems.</p><h4>Mini swales &amp; living companions</h4><p>All right fam. Hey again, Benjy here. Here I want to tell you how to slow down nutrients instead of have to wash them away and how to capture life in the soil instead of having it evaporate and die here I created contour lines. These are mini swales or mini trenches that are dark here they are just that deep because it is very compacted clay soil but this helps when I&#x27;m irrigating and when it rains that the water gets slowed down and gets captured here and here we have already our green manure seeds growing so in a week or two you will have this everything is covered with green manure beneficial plants and cereals and so these contour lines you can do on slopes so this is a slope where the land is falling very important big key in regenerative farming regenerative land management and for sure.</p><p>We&#x27;re also mulching because this is insanity you see the water running away washing all the way and farmers here saying we have to cut and plow between the trees because the plants steal the water and steal the nutrients, which is the most backwards thinking so weeds and grasses don&#x27;t steal from the tree. They are beneficial companions no tree wants to grow alone here alone. There is 20 to maybe 30 different plants and weeds growing every weed has a different purpose nothing in nature grows just for fun yes for beauty, but there&#x27;s always a purpose behind it different roots have different purposes for example mustard and daikon radish they&#x27;re natural plows they plow down into the clay soil and this is what we want to have here as well yeah, we open channels then we chop the grasses and the plants and then the channels and the plants and the roots die and then you have beautiful channels where the animals and the worms then eats the biomass the plants and the roots so really really important to think regeneratively think like an ecosystem and your plants and your trees and everything will be so much more healthy much love guys</p><h4>From compacted clay to living soil</h4><p>All right fM, hey it&#x27;s Benjy again and in this video I&#x27;m going to show you how to get from this Mediterranean compacted clay soil, rocky soil, building sites and thousands of years of monoculture farming and plowing into this under here, there&#x27;s mulch 5 to 10 centimeters and under there is also very compacted soil, but you see it&#x27;s already getting soft and beautiful life is returning to there here, this is what farmers in europe do especially Portugal the water is running off the nutrients are running off the water is washing out everything in its way, and this is why it is insane to keep going the industrial monoculture way so number one you mulch your land wherever you are whatever you plant you mulch thick doughnut mulching around trees you just mulch in a beautiful doughnut never mulch up the trunk and around veggies and plants here we planted a lot of seeds so we added a lot of green manure seeds alfalfa mustard daikon radish clovers phacelia and cereals to stabilize the soil to hold the soil from washing away now we&#x27;re in spring so this means the heat will come in one to two months and we want to cover the soil not only with mulch, but with biomass with plants and we maximize photosynthesis whilst we store carbon in the soil we create tunnels underground with the roots with symbiotic animals that work with the different plants together and this seed mixtures we have here is fixing nitrogen from the air into the soil with a symbiotic relationship again on the roots with animals and the plant and we create fast -growing cereals and biomass that we then cut down and then we have our own mulch on the site so from now on we don&#x27;t need to buy in anything we will grow fast -growing trees like tree lucerne pigeon pea carbon and then cut it down chop it and drop it and so we grow our biomass and our compost on the site instead of dead land and degraded land we create super fertile diverse beautiful abundant oasis of life much love</p><h4>Mulch: the skin of the earth</h4><p>All right, Earth fam, the Mediterranean reality is that this in summer gets up to 50 to 70 degrees. So imagine if you don&#x27;t have it covered, everything dies, the roots struggle, microbes die, fungi. Nothing is around your plants or trees anymore that is beneficial because everything evaporates. And 70, even sometimes 90 percent more watering needed if you have open soil. But if you have this, if you have beautiful mulch around your trees and even in syn tropics, we are putting a lot of logs on the edges, wood, biomass, charcoal and manures.</p><p>Manure is animal manure from cows and chickens. And this is a powerful, powerful method to really bring nature, mimic the forest systems. See what happens in the forest is animals are pooping, animals are dying, trees are falling and all this is building soil. And then the trees that need more humidity come later. So we always think in ecosystems, yeah. How you can get your mulch and if you have like in Portugal, you ask local municipalities, google community gardens, go to your local nursery and look for permaculture or organic soil supplies.</p><p>They often have wood chip, so you can ask for wood chips or you know, they have a lot of pine. Be careful, pine can be a bit acidic, but just look and talk to locals. Ask local community gardens, nurseries, talk to local permis. Look for a permaculture group, look for me. Yeah, connect with people like me, search like -minded people and create beautiful regenerative systems. That&#x27;s the way forward, otherwise there&#x27;s no way.</p><p>We cannot go the way we went and these industrial systems, we have to stop fighting against the people. We have to stop fighting against farmers that do these things the old way. We need to just show the right way, the regenerative way forward, the natural way and they will be inspired or they will just move on after a while and the younger people come through because fighting never helps.</p><p>I&#x27;m done fighting. I&#x27;m here for showing the solution and coming together with you and like -minded people to create your systems. Much love guys.</p></details>
           </div>
-<section class="section eden-watch" id="watch" aria-labelledby="watch-title"><div class="container" style="max-width:52rem;text-align:center">
-<p class="handwritten">Watch · about 90 seconds</p>
-<h2 id="watch-title">Regenerating Portugal: from bare soil back to Eden</h2>
-<p>How we read where the rain runs, slow and sink the water, fill trenches with biomass and plant syntropic layers that store sunlight in living soil.</p>
-<a class="eden-watch__card" href="https://youtube.com/shorts/M81szzjH8QI" target="_blank" rel="noopener noreferrer" style="position:relative;display:block;margin:1.25rem auto 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,59,44,.18)"><img src="assets/video/regenerating-portugal-video-1280.webp" srcset="assets/video/regenerating-portugal-video-640.webp 640w, assets/video/regenerating-portugal-video-1280.webp 1280w" sizes="(min-width: 56rem) 52rem, 94vw" width="1280" height="720" alt="Video cover: Benjy with arms open in a forest, beside a painted vision of bare land becoming a green, water-rich homestead" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,59,44,.88);color:#fff;border-radius:999px;padding:.8rem 1.4rem;font-weight:700">&#9654; Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></span></a>
-</div></section>
 
           <div class="early-design-gallery eden-garden-evidence illustrated-ideas" id="illustrated-ideas" aria-labelledby="illustrated-ideas-title">
             <p class="eyebrow">Design concepts · illustrations, not built projects</p>
@@ -815,7 +876,6 @@
 
         <div class="vnext-offer-stack">
           <article class="vnext-offer vnext-offer--flagship" id="online-consulting">
-            <figure class="eden-offer-illus"><img src="assets/work-with-benjy/editorial/online-clarity-laptop-1280.webp" srcset="assets/work-with-benjy/editorial/online-clarity-laptop-640.webp 640w, assets/work-with-benjy/editorial/online-clarity-laptop-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="854" alt="Painted scene of a laptop on a garden table showing a hand-drawn plan of a Mediterranean garden, with an open notebook, olives and lavender" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">Online · wherever you are · where most people begin</p>
@@ -859,7 +919,6 @@
           </article>
 
 <article class="vnext-offer" id="begin-on-the-land">
-  <figure class="eden-offer-illus"><img src="assets/work-with-benjy/editorial/land-walk-boots-notebook-1280.webp" srcset="assets/work-with-benjy/editorial/land-walk-boots-notebook-640.webp 640w, assets/work-with-benjy/editorial/land-walk-boots-notebook-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="854" alt="Painted scene of worn field boots, a jar and handful of soil and an open sketchbook beneath an old olive tree" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
   <div class="vnext-offer__top">
     <div><p class="vnext-offer__scope">In person · Central Portugal · local travel by agreement</p><h3>Begin on the Land</h3><p class="vnext-offer__for">Some things only become clear when we stand on the land: a damp corner, a dry slope, a wind-exposed ridge, a tree already thriving. We start with a first walk and a simple plan.</p></div>
     <p class="vnext-offer__price"><small>Initial land walk</small>60–90 min<span><a href="#eden-price-overview-title">See prices</a></span></p>
@@ -876,7 +935,6 @@
   </div>
 </article>
                     <article class="vnext-offer" id="focused-roadmap">
-            <figure class="eden-offer-illus"><img src="assets/work-with-benjy/editorial/focused-roadmap-notebook-1280.webp" srcset="assets/work-with-benjy/editorial/focused-roadmap-notebook-640.webp 640w, assets/work-with-benjy/editorial/focused-roadmap-notebook-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="854" alt="Painted open notebook showing a mulched orchard slope, a soil profile and the stages of a young planting growing into an orchard" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">One area or challenge · design scaled to your needs</p>
@@ -922,7 +980,6 @@
           </article>
 
           <article class="vnext-offer" id="whole-property-masterplan">
-            <figure class="eden-offer-illus"><img src="assets/work-with-benjy/editorial/whole-property-quinta-1280.webp" srcset="assets/work-with-benjy/editorial/whole-property-quinta-640.webp 640w, assets/work-with-benjy/editorial/whole-property-quinta-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="548" alt="Painted view of a stone farmhouse with terraces, kitchen garden, orchard, paths and a small pond among cork oaks and olive trees" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
             <div class="vnext-offer__top">
               <div>
                 <p class="vnext-offer__scope">Whole property · phased over years</p>
@@ -1165,7 +1222,6 @@
         <div><h3>A plan that fits.</h3><p>We look at water, soil, trees, access and the people who will care for the place. Often that means doing less, in a better order.</p><h3>At the pace of the place.</h3><p>Some things are worth doing now. Others need more observation or technical checks. We’ll say what we know and what still needs confirming.</p></div>
       </div>
     </div>
-    <figure class="eden-field-book"><img src="assets/work-with-benjy/editorial/field-book-garden-table-1280.webp" srcset="assets/work-with-benjy/editorial/field-book-garden-table-640.webp 640w, assets/work-with-benjy/editorial/field-book-garden-table-1280.webp 1280w" sizes="(min-width: 60rem) 36rem, 92vw" width="1280" height="720" alt="Painted open field book on a stone garden table: a sketched slope with trees, water flow and soil on one page, an aerial view of terraced land on the other" loading="lazy" decoding="async"><figcaption class="eden-illustrative-caption">Illustrative sketch</figcaption></figure>
     <p class="vnext-hero__micro">We keep the first steps accessible on purpose. A focused design costs €250–650. Together we choose the level of detail that will help you put it into practice. Sketches are concepts, not surveys, engineering or construction plans.</p>
   </div>
 </section>
