@@ -235,12 +235,12 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
-  await expect(page.locator('.vnext-hero img:not(.sketch-welcome img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
+  await expect(page.locator('.vnext-hero img:not(#who-we-love img):not(.sketch-welcome img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
   const galleryImages = page.locator('#illustrated-ideas .gallery-feature img, #illustrated-ideas .gallery-beds img');
   await expect(galleryImages).toHaveCount(5);
-  const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-food-forest-concept-v2.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
+  const expectedArt = ['board_we-mimic-the-forest-800.webp', 'contour-olive-sketch.webp', 'garden-keyhole-800.webp', 'garden-round-800.webp', 'garden-radial-800.webp'];
   expect(await galleryImages.evaluateAll(images => images.map(img => img.getAttribute('src').split('/').pop()))).toEqual(expectedArt);
   for (const image of await galleryImages.all()) {
     await image.scrollIntoViewIfNeeded();
@@ -277,7 +277,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   // Only the two deliberately repeated teaching visuals may overlap the existing portfolio.
   expect(openingPhotos.filter(src => photos.includes(src)).sort()).toEqual([
     'assets/partners/board_we-mimic-the-forest-800.webp',
-    'assets/work-with-benjy/recent/contour-food-forest-concept-v2.webp'
+    'assets/work-with-benjy/recent/contour-olive-sketch.webp'
   ].sort());
   await expect(page.locator('#recent-design')).toContainText('Proposed food-forest gardens beside the levada');
   await expect(page.locator('#workshops')).toContainText('Learn it with your hands in the soil');
@@ -584,9 +584,9 @@ test('partners and Work with Benjy show the contour site and proposed planting s
     await expect(study.locator('img')).toHaveCount(2);
     await expect(study.locator('figcaption').first()).toHaveText(/Site photograph|Fotografia/);
     await expect(study.locator('figcaption').last()).toHaveText(/Illustration|Ilustração/);
-    await expect(study.locator('a img')).toHaveAttribute('src', /contour-food-forest-concept-v2/);
+    await expect(study.locator('a img')).toHaveAttribute('src', path === '/work-with-benjy' ? /contour-olive-sketch/ : /contour-food-forest-concept-v2/);
     await study.locator('a img').scrollIntoViewIfNeeded();
-    await study.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await study.locator('img').evaluateAll(images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); })));
   }
 });
 
@@ -643,7 +643,10 @@ test('real project gallery and illustrative concepts respect the owner-approved 
         const opening = document.querySelector('#design-inspiration');
         return opening.contains(gallery)
           && after(gallery, opening.querySelector('.gallery-next'))
-          && ['#from-the-land', '#watch', '#illustrated-ideas', '#eden-price-overview-title', '#services'].every(sel => after(gallery, document.querySelector(sel)))
+          && after(document.querySelector('#who-we-love'), document.querySelector('#get-clarity'))
+          && after(document.querySelector('#eden-price-overview-title'), gallery)
+          && after(gallery, document.querySelector('#garden-outcomes'))
+          && ['#from-the-land', '#watch', '#illustrated-ideas', '#services'].every(sel => after(gallery, document.querySelector(sel)))
           && after(document.querySelector('#from-the-land'),document.querySelector('#illustrated-ideas'))
           && after(document.querySelector('#lesson-mulch'),document.querySelector('#lesson-mini-swales'));
       }
