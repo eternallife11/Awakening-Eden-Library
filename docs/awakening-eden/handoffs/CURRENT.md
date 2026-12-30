@@ -2,6 +2,7 @@
 
 ## 30 December 2026 · Work with Benjy finish (review candidate, #95, Claude)
 
+- Later the same evening (Benjy): line dividers replaced by two paintings (seed, water and roots before the prices; Tree of Life before the services). Eden Designer section removed until it is ready. Outcomes have a handwritten line each and larger drawings.
 - Benjy asked Claude to take over #95. Four outcomes are now five under "Regenerative Interbeing", growing from seed to tree, with one measuring disclosure. New layer: `eden-work-finish.css`.
 - On computers the valley painting is full width with one caption under each panel. Two garden photos shown twice were removed from the later gallery. The FAQ now describes the form correctly. One enquiry form on the page; prices and terms unchanged.
 - The enquiry test pointed at a link name that no longer existed; it now follows the real link inside the folded service.

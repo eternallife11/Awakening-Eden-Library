@@ -2,7 +2,7 @@
    One calm rhythm, wide painting on computers, five outcomes that grow from seed to tree. */
 
 /* Headings use the width they have, so lines stop breaking after two words. */
-.work-vnext :is(#eden-price-overview-title, #watch-title, #design-inspiration-title, #illustrated-ideas-title, #work-designer-title, #living-outcomes-title) { max-width: 26ch; text-wrap: balance; }
+.work-vnext :is(#eden-price-overview-title, #watch-title, #design-inspiration-title, #illustrated-ideas-title, #living-outcomes-title) { max-width: 26ch; text-wrap: balance; }
 .work-vnext #watch-title { margin-inline: auto; }
 
 /* The move Benjy makes with people and land, in his own hand. */
@@ -58,8 +58,41 @@
 .eden-who-we-love--photos .eden-who-we-love__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; margin-inline: auto; }
 .eden-who-we-love--photos .eden-who-we-love__gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-.designer-fold { margin: 1rem 0; }
-.designer-fold > summary { min-height: 2.75rem; padding: .6rem 0; cursor: pointer; font-weight: 650; color: #2c5136; }
-.designer-fold > summary:focus-visible, .living-outcomes summary:focus-visible { outline: 3px solid #92482e; outline-offset: 3px; }
+.living-outcomes summary:focus-visible { outline: 3px solid #92482e; outline-offset: 3px; }
 .living-outcomes img[src*="growth-stage-07"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
 @media (min-width: 46.01rem) { .work-vnext .living-outcomes li { grid-template-rows: auto 3.5em; } }
+
+/* Painted chapter divider: our own hand-painted art, never line icons. Each painting once per page. */
+.painted-divider { width: min(100%, 54rem); margin: 0 auto clamp(1.2rem, 3vw, 2.2rem); pointer-events: none; }
+.painted-divider img { display: block; width: 100%; height: auto; }
+.work-vnext .painted-divider { margin-block: clamp(3rem, 6vw, 5.5rem) clamp(1.6rem, 3vw, 2.6rem); }
+.work-vnext #services > .painted-divider { margin-top: 0; }
+.work-vnext #services-title { max-width: none; text-wrap: balance; }
+
+/* Handwritten lines and fuller drawings for the five outcomes. */
+.work-vnext .living-outcomes .roots-together { margin: 1.1rem auto 0; color: #46543f; font-size: 1.08rem; line-height: 1.5; }
+.work-vnext .living-outcomes li small { color: #96492f; font: 500 1.3rem/1.12 "Caveat", cursive; text-wrap: balance; }
+.work-vnext .meet-us p + p { margin-top: .7rem; }
+@media (min-width: 46.01rem) {
+  .work-vnext .living-outcomes { max-width: 68rem; }
+  .work-vnext .living-outcomes ul { align-items: start; }
+  .work-vnext .living-outcomes li { grid-template-rows: 13rem auto auto; align-content: start; gap: .55rem; }
+  .work-vnext .living-outcomes li img { align-self: end; }
+  .work-vnext .living-outcomes li:nth-child(1) img { height: 5.6rem; }
+  .work-vnext .living-outcomes li:nth-child(2) img { height: 7.8rem; }
+  .work-vnext .living-outcomes li:nth-child(3) img { height: 9.6rem; }
+  .work-vnext .living-outcomes li:nth-child(4) img { height: 11.2rem; }
+  .work-vnext .living-outcomes li:nth-child(5) img { height: 12.8rem; }
+}
+@media (max-width: 46rem) {
+  .work-vnext .living-outcomes li { grid-template: auto auto / 7.4rem 1fr; gap: .1rem 1.1rem; }
+  .work-vnext .living-outcomes li img { grid-row: 1 / 3; }
+  .work-vnext .living-outcomes li span { align-self: end; }
+  .work-vnext .living-outcomes li small { align-self: start; }
+  .work-vnext .living-outcomes li:nth-child(1) img { height: 4rem; }
+  .work-vnext .living-outcomes li:nth-child(2) img { height: 5rem; }
+  .work-vnext .living-outcomes li:nth-child(3) img { height: 5.8rem; }
+  .work-vnext .living-outcomes li:nth-child(4) img { height: 6.6rem; }
+  .work-vnext .living-outcomes li:nth-child(5) img { height: 7.4rem; }
+}
+.work-vnext .living-outcomes li img { object-position: bottom; }

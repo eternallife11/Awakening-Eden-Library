@@ -213,9 +213,12 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   const outcomes = page.locator('.vnext-hero__landscape + .living-outcomes');
   await expect(outcomes.getByRole('heading')).toHaveText('Regenerative Interbeing');
   await expect(outcomes.locator('.roots-heart')).toHaveText('We are life creating the conditions for more life to thrive.');
-  await expect(outcomes.locator('li')).toHaveText(['Healthy, living soil', 'Living water', 'Abundant, nourishing food', 'Thriving ecosystems', 'Connected, healthy, happy people']);
+  await expect(outcomes.locator('li > span')).toHaveText(['Healthy, living soil', 'Living water', 'Abundant, nourishing food', 'Thriving ecosystems', 'Connected, healthy, happy people']);
   await expect(outcomes.locator('li img')).toHaveCount(5);
   await expect(page.locator('main form')).toHaveCount(1);
+  await expect(page.locator('.painted-divider img')).toHaveCount(2);
+  // The Eden Designer rests off this page until Benjy says it is ready.
+  await expect(page.locator('main a[href*="designer"]')).toHaveCount(0);
   await outcomes.locator('summary').click();
   await expect(outcomes.locator('dd').last()).toBeVisible();
   await outcomes.locator('summary').click();
@@ -252,7 +255,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€250–650', '€1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
-  await expect(page.locator('.vnext-hero img:not(.package-sketch):not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img):not(.fieldstrip img):not(.living-outcomes img)')).toHaveCount(3);
+  await expect(page.locator('.vnext-hero img:not(.package-sketch):not(.sketch-welcome img):not(.meet-us img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img):not(.fieldstrip img):not(.living-outcomes img):not(.painted-divider img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
   const galleryImages = page.locator('#illustrated-ideas .gallery-feature img, #illustrated-ideas .gallery-beds img');
@@ -266,7 +269,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   }
   const galleryIsBeforeFilms = await page.evaluate(() => Boolean(document.querySelector('#design-inspiration').compareDocumentPosition(document.querySelector('#from-the-land')) & Node.DOCUMENT_POSITION_FOLLOWING));
   expect(galleryIsBeforeFilms).toBe(true);
-  expect(await page.evaluate(() => ['#who-we-love','.fieldstrip','.sprout','#get-clarity','#watch','#design-inspiration','#from-the-land','#illustrated-ideas'].every((sel,i,arr)=>i===0||Boolean(document.querySelector(arr[i-1]).compareDocumentPosition(document.querySelector(sel)) & Node.DOCUMENT_POSITION_FOLLOWING)))).toBe(true);
+  expect(await page.evaluate(() => ['#who-we-love','.fieldstrip','.painted-divider','#get-clarity','#watch','#design-inspiration','#from-the-land','#illustrated-ideas'].every((sel,i,arr)=>i===0||Boolean(document.querySelector(arr[i-1]).compareDocumentPosition(document.querySelector(sel)) & Node.DOCUMENT_POSITION_FOLLOWING)))).toBe(true);
   await expect(firstSteps).toContainText('free 15–30 minute introductory call');
   await expect(gallery.getByRole('link', { name: /Explore all services/ })).toHaveAttribute('href', '#services');
   await expect(page.locator('.vnext-hero__photo figcaption blockquote p')).toHaveText('“We are the architects of the future, co-creating the New Earth, one living ecosystem at a time.”');
