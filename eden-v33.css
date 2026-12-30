@@ -231,3 +231,10 @@ div.botanical-divider > img[src^="assets/dividers/0"] {
   width: 100%;
   height: auto;
 }
+
+/* Keep the painted seed emblem inside a round profile frame. */
+img[src$="awakening-eden-mark-painted-192.webp"] {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
