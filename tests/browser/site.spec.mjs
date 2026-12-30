@@ -235,7 +235,7 @@ test('Work with Benjy makes the practical offer and evidence clear', async ({ pa
   await expect(page.locator('#services .eden-offer-fit')).toHaveCount(5);
   for (const price of ['€111', '€150', '€250–650', 'from €1,500']) await expect(page.locator('#services')).toContainText(price);
   // Preserve all three original hero images, and verify the owner-approved opening gallery.
-  await expect(page.locator('.vnext-hero img:not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
+  await expect(page.locator('.vnext-hero img:not(.sketch-welcome img):not(#design-inspiration img):not(#illustrated-ideas img):not(#watch img)')).toHaveCount(3);
   const gallery = page.locator('#design-inspiration');
   await expect(gallery).toBeVisible();
   const galleryImages = page.locator('#illustrated-ideas .gallery-feature img, #illustrated-ideas .gallery-beds img');
@@ -837,3 +837,23 @@ test('Living Library favoured films and communities are easy to find, with linke
   await expect(page.locator('#village-foundations').getByRole('heading',{name:'Portuguese Bar · find a lawyer'})).toBeVisible();
   await expect(page.locator('#regeneration-examples').getByRole('heading',{name:'Mulloon Institute · Australia'})).toBeVisible();
 });
+
+for (const [route, title] of [
+  ['/work-with-benjy', 'Bringing your land back to life.'],
+  ['/partners', 'Bringing your land back to life.'],
+  ['/partners-pt', 'Devolver a vida à sua terra.']
+]) {
+  test(`${route} opens with the hand-sketched welcome before the page heading`, async ({ page }) => {
+    await page.goto(route, { waitUntil: 'load' });
+    const welcome = page.locator('.sketch-welcome');
+    await expect(welcome.getByText(title, { exact: true })).toBeVisible();
+    await expect.poll(() => welcome.locator('img').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+    const box = await page.evaluate(() => {
+      const img = document.querySelector('.sketch-welcome img').getBoundingClientRect();
+      return { centre: img.left + img.width / 2, half: document.documentElement.clientWidth / 2, before: img.top < document.querySelector('h1').getBoundingClientRect().top, overflow: document.documentElement.scrollWidth - innerWidth };
+    });
+    expect(Math.abs(box.centre - box.half)).toBeLessThan(3);
+    expect(box.before).toBe(true);
+    expect(box.overflow).toBeLessThanOrEqual(1);
+  });
+}

@@ -1,5 +1,11 @@
 # Awakening Eden — current handoff
 
+## 30 December 2026 · Hand-sketched welcome (review candidate, Claude)
+
+- Benjy's new visual direction after feedback that pages looked like AI flyers: natural ink-and-watercolour sketches on open paper. His quinta sketch now opens Work with Benjy, Partners and Parceiros, above the existing openings. Text and buttons are live HTML; the flyer lettering was removed from the drawing. Existing headings, photos, prices and films are unchanged.
+- Shared style: `eden-sketch-welcome.css`, images in `assets/sketch/`. The source is 1199 px wide; replace it with the clean original without lettering when available.
+- Merging to `main` publishes. Owner approval of the preview comes first.
+
 ## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
 
 - The live land form does not deliver enquiries: it prepares an email draft the visitor must send. After the last step it now offers **Send on WhatsApp** first, prefilled with the visitor's answers, then the email draft and copy. The WhatsApp text leaves out email and phone. No price, layout or service change; no new service or cost.

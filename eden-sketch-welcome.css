@@ -1,0 +1,17 @@
+/* Hand-sketched welcome shared by Work with Benjy and Partners.
+   The drawing has a white ground and multiplies onto the page's own paper. */
+.sketch-welcome { width: min(92%, 72rem); margin: 0 auto; padding-top: clamp(1.4rem, 3vw, 2.4rem); text-align: center; }
+.sketch-welcome p { margin: 0 auto; max-width: none; }
+.sketch-welcome .sketch-welcome__hand { color: #a2543a; font-family: "Caveat", cursive; font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.15; text-wrap: balance; }
+.sketch-welcome .sketch-welcome__title { position: relative; z-index: 1; margin-top: .12em; color: #24401f; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.9rem, 6.6vw, 5.4rem); font-weight: 600; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+.sketch-welcome img, .quinta > .sketch-welcome:not(.land-story) img { display: block; width: min(100%, 62rem); height: auto; margin: clamp(-2.6rem, -3vw, -1rem) auto 0; border-radius: 0; mix-blend-mode: multiply; }
+.sketch-welcome .sketch-welcome__text { max-width: 40rem; margin-top: .4rem; color: #2b4128; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.sketch-welcome .sketch-welcome__action { margin-top: 1.1rem; }
+.sketch-welcome .sketch-welcome__action a.button { background: #2f4a24; color: #fffdf6; border: 0; box-shadow: none; text-decoration: none; }
+.sketch-welcome .sketch-welcome__action a.button:hover { background: #22381a; }
+@media (max-width: 40rem) {
+  /* Fill the phone width; the drawing fades out at its own edges. */
+  .sketch-welcome img, .quinta > .sketch-welcome:not(.land-story) img { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); margin-top: -.8rem; }
+}
+.vnext-hero > .sketch-welcome { padding-top: 0; margin-top: clamp(-2rem, -2vw, -.8rem); margin-bottom: clamp(2.6rem, 6vw, 5rem); }
+.quinta > .sketch-welcome { width: 100%; margin-bottom: clamp(1rem, 3vw, 2.4rem); }
