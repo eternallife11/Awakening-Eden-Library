@@ -1,0 +1,153 @@
+/* Homepage opening · 30 December 2026
+   Painting, one clear invitation, our philosophy, then five outcomes that grow from seed to tree.
+   The tree is driven by the open <details>, so it needs no script. */
+
+body.final-home-polish { --ink: #1f3f2b; --clay: #a2543a; --leaf: #6d8b5b; }
+
+/* Long-form text keeps the page margin on phones. */
+body.final-home-polish .container.narrow { width: min(calc(100% - 2 * var(--gutter)), var(--reading)); }
+
+/* ---------- First invitation ---------- */
+body.final-home-polish .home-opening .home-opening__shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1.6rem auto 0; }
+body.final-home-polish .home-opening .home-opening__shortcuts .button { min-height: 3.4rem; margin: 0; padding-inline: 1.7rem; }
+body.final-home-polish .home-opening .home-work-link { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); }
+body.final-home-polish .home-opening .home-work-link:hover { background: var(--ink); color: #fffdf7; }
+body.final-home-polish .home-opening .home-work-link:focus-visible { outline: 3px solid #a7654f; outline-offset: 4px; }
+
+/* ---------- Regenerative Interbeing ---------- */
+.home-interbeing { max-width: 58rem; margin: clamp(3.6rem, 8vw, 7rem) auto 0; text-align: center; }
+.home-interbeing__kicker { margin: 0 0 1.1rem; color: #8a5632; font-weight: 700; font-size: .92rem; letter-spacing: .17em; text-transform: uppercase; }
+body.final-home-polish .home-interbeing h2 { max-width: 17ch; margin: 0 auto clamp(1.5rem, 3vw, 2.3rem); color: var(--ink); font: 600 clamp(2.7rem, 7vw, 5.4rem)/.98 "Cormorant Garamond", Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+.home-interbeing > p:not([class]) { max-width: 38rem; margin: 0 auto 1.1rem; color: #3f4f3a; font-size: 1.12rem; line-height: 1.7; text-wrap: pretty; }
+body.final-home-polish .home-interbeing .home-interbeing__close { margin: 1.7rem auto .8rem; color: var(--clay); font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.1; }
+
+/* ---------- Five outcomes, one growing tree ---------- */
+.home-outcomes { margin: clamp(3.4rem, 7vw, 6rem) auto 0; padding: clamp(2rem, 5vw, 4.4rem) clamp(1.1rem, 4.5vw, 4.4rem); border-radius: clamp(1.4rem, 4vw, 3rem) clamp(2.2rem, 7vw, 6rem) clamp(1.6rem, 4vw, 3.2rem) clamp(2.6rem, 8vw, 7rem); background: radial-gradient(ellipse at 22% 78%, #e3e9cf 0, transparent 58%), radial-gradient(ellipse at 90% 8%, #f6e9c6 0, transparent 46%), #f0efdc; text-align: left; }
+.home-outcomes__heading { max-width: 40rem; margin: 0 auto clamp(1.6rem, 3.6vw, 3rem); text-align: center; }
+body.final-home-polish .home-outcomes__heading h2 { max-width: 20ch; margin: 0 auto .7rem; color: var(--ink); font: 600 clamp(2.1rem, 4.4vw, 3.4rem)/1.04 "Cormorant Garamond", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.home-outcomes__heading p { margin: 0; color: #46543f; font-size: 1.08rem; line-height: 1.6; text-wrap: balance; }
+.home-outcomes__stage { display: none; }
+.home-outcome { border-top: 1px solid rgb(77 104 66 / .3); }
+.home-outcome:last-child { border-bottom: 1px solid rgb(77 104 66 / .3); }
+.home-outcome summary { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 1.4rem; align-items: center; gap: .9rem; min-height: 5.2rem; padding: .6rem 0; cursor: pointer; list-style: none; }
+.home-outcome summary::-webkit-details-marker { display: none; }
+.home-outcome summary::after { content: ""; justify-self: center; width: .62rem; height: .62rem; border: solid var(--clay); border-width: 0 2px 2px 0; transform: translateY(-20%) rotate(45deg); transition: transform .3s ease; }
+.home-outcome[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.home-outcome summary:focus-visible { outline: 3px solid #a7654f; outline-offset: 3px; border-radius: .5rem; }
+.home-outcome summary img { display: block; width: auto; max-width: 100%; height: 3.5rem; margin: 0 auto; object-fit: contain; object-position: bottom; transform-origin: 50% 85%; transition: transform .6s cubic-bezier(.22, .7, .25, 1); }
+#outcome-soil summary img { height: 2.7rem; }
+#outcome-people summary img, #outcome-ecosystems summary img { height: 4.3rem; }
+.home-outcome[open] summary img { transform: scale(1.18); }
+body.final-home-polish .home-outcome h3 { margin: 0; color: var(--ink); font: 600 clamp(1.5rem, 2.6vw, 1.95rem)/1.1 "Cormorant Garamond", Georgia, serif; text-wrap: balance; }
+.home-outcome__body { padding: .3rem 0 1.6rem; }
+.home-outcome__body p { max-width: 36rem; margin: 0 0 .9rem; color: #36452f; font-size: 1.06rem; line-height: 1.65; }
+.home-outcome__body .home-outcome__track { margin-bottom: 0; padding-left: 1rem; border-left: 3px solid #c79a48; color: #4a5641; font-size: 1rem; }
+.home-outcome__track strong { display: block; color: #7c4a2a; }
+
+@media (min-width: 56rem) {
+  .home-outcomes__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(2.4rem, 5vw, 5rem); align-items: start; }
+  .home-outcomes__stage { position: sticky; top: 8rem; display: block; height: 31rem; }
+  .home-outcomes__stage img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: 100%; opacity: 0; transform: translateX(-50%) scale(.9); transform-origin: 50% 90%; transition: opacity .7s ease, transform 1s cubic-bezier(.22, .7, .25, 1); }
+  .home-outcomes__stage .grow-soil { height: 12rem; }
+  .home-outcomes__stage .grow-water { height: 18rem; }
+  .home-outcomes__stage .grow-food { height: 23rem; }
+  .home-outcomes__stage .grow-ecosystems { height: 27rem; }
+  .home-outcomes__stage .grow-people { height: 30rem; }
+  .home-outcomes:has(#outcome-soil[open]) .grow-soil,
+  .home-outcomes:not(:has(details[open])) .grow-soil,
+  .home-outcomes:has(#outcome-water[open]) .grow-water,
+  .home-outcomes:has(#outcome-food[open]) .grow-food,
+  .home-outcomes:has(#outcome-ecosystems[open]) .grow-ecosystems,
+  .home-outcomes:has(#outcome-people[open]) .grow-people { opacity: 1; transform: translateX(-50%); }
+  .home-outcome summary { grid-template-columns: minmax(0, 1fr) 1.4rem; min-height: 4.4rem; }
+  .home-outcome summary img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-outcome summary img, .home-outcome summary::after, .home-outcomes__stage img { transition: none; }
+}
+
+/* ---------- Founders, letter, land support, closing ---------- */
+body.final-home-polish .home-opening .home-welcome { margin-block: clamp(3.6rem, 8vw, 7rem) clamp(1.6rem, 3vw, 2.4rem); }
+body.final-home-polish .home-opening .home-hero-doorways { margin-top: clamp(2.6rem, 6vw, 5rem); }
+.home-opening .home-land-invite__copy > p.home-land-invite__journey:not(.home-land-invite__kicker) { margin-bottom: .8rem; color: var(--ink); font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.25 "Cormorant Garamond", Georgia, serif; text-wrap: pretty; }
+.home-opening .home-land-invite__prices { justify-self: center; font-weight: 700; }
+@media (min-width: 46.01rem) {
+  .home-opening .home-land-invite { row-gap: .5rem; }
+  .home-opening .home-land-invite__copy { grid-row: 1 / span 2; }
+  .home-opening .home-land-invite__button { align-self: end; }
+  .home-opening .home-land-invite__prices { align-self: start; }
+}
+.mission-closing { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid rgb(184 148 75 / .45); font-size: 1.05rem; line-height: 1.6; }
+.mission-closing strong { display: block; margin-top: .35rem; font: 600 1.6rem/1.15 "Cormorant Garamond", Georgia, serif; }
+
+/* The faded side copy of the painting ended in a hard edge beside the words. */
+body.final-home-polish .hero--welcome::before { display: none; }
+body.final-home-polish .home-interbeing .home-interbeing__close { text-wrap: balance; }
+@media (max-width: 38rem) {
+  /* Name on one line, so the first button arrives with the first view. */
+  body.final-home-polish .hero--welcome { padding-top: 1.3rem; }
+  body.final-home-polish .home-opening__copy h1 { font-size: clamp(2.3rem, 12.6vw, 3.6rem); white-space: nowrap; }
+  body.final-home-polish .home-new-earth-art { margin-top: 1rem; }
+  body.final-home-polish .home-opening .home-opening__shortcuts { margin-top: 1.1rem; }
+}
+
+/* The full-grown tree drawing is trimmed at its left edge; let the leaves fade out softly. */
+.home-outcomes img[src*="growth-stage-07"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+@media (max-width: 23rem) {
+  body.final-home-polish .harmonics-toggle__label small, body.final-home-polish .brand-words small { display: none; }
+  body.final-home-polish .brand-words strong { font-size: .76rem; letter-spacing: .02em; }
+}
+
+/* Painted chapter divider: our own hand-painted art, never line icons. Each painting once per page. */
+.painted-divider { width: min(100%, 54rem); margin: 0 auto clamp(1.2rem, 3vw, 2.2rem); pointer-events: none; }
+.painted-divider img { display: block; width: 100%; height: auto; }
+.home-interbeing .painted-divider { width: min(100vw, 62rem); margin-inline: 50%; transform: translateX(-50%); }
+@media (max-width: 38rem) { .home-interbeing { margin-top: 2.6rem; } }
+/* Text keeps the page margin on phones in the story and shared-vision chapters. */
+@media (max-width: 58rem) {
+  body.final-home-polish .container.story-grid, body.final-home-polish .container.founders-welcome__grid { width: calc(100% - 2 * var(--gutter)); }
+}
+body.final-home-polish .founders-welcome .botanical-divider { margin-top: clamp(2rem, 4vw, 3.4rem); }
+
+/* Each outcome carries one handwritten line, and the seed and trees have more presence. */
+.home-outcome__name { display: grid; gap: .15rem; }
+body.final-home-polish .home-outcome__name .handwritten { color: #96492f; font-size: clamp(1.25rem, 2vw, 1.45rem); line-height: 1.15; }
+@media (max-width: 55.99rem) {
+  .home-outcome summary { grid-template-columns: 5.6rem minmax(0, 1fr) 1.2rem; min-height: 6.6rem; padding: .8rem 0; }
+  .home-outcome summary img { height: 4.6rem; }
+  #outcome-soil summary img { height: 3.6rem; }
+  #outcome-ecosystems summary img { height: 5.2rem; }
+  #outcome-people summary img { height: 5.6rem; }
+  .home-outcome[open] summary img { transform: scale(1.14); }
+}
+@media (min-width: 56rem) { .home-outcome summary { min-height: 5.2rem; } .home-outcomes__stage { height: 34rem; } .home-outcomes__stage .grow-people { height: 33rem; } .home-outcomes__stage .grow-ecosystems { height: 29rem; } }
+
+/* ---------- The whole welcome again: painting, two clear first steps, letter, words we live by ---------- */
+body.final-home-polish .home-opening__copy .home-tagline { max-width: 32ch; margin: clamp(1.2rem, 3vw, 2rem) auto 0; color: var(--ink); font-size: clamp(1.5rem, 2.7vw, 2.2rem); text-wrap: balance; }
+body.final-home-polish .home-opening .home-invitation { margin-top: clamp(3rem, 6vw, 5rem); }
+.home-opening .home-intro { width: min(100%, 48rem); margin-block: clamp(2.6rem, 5vw, 4rem) 0; }
+body.final-home-polish .home-opening__copy .home-intro .hero-blueprint { max-width: 40rem; font-size: 1.1rem; line-height: 1.68; text-wrap: pretty; }
+body.final-home-polish .home-opening__copy .home-intro .hero-blueprint + .hero-blueprint { margin-top: 1rem; }
+body.final-home-polish .home-opening .home-welcome { margin-block: clamp(2.8rem, 6vw, 5rem) 0; }
+body.final-home-polish .home-opening .home-circle-header { margin-top: clamp(3rem, 6vw, 5rem); }
+body.final-home-polish .home-circle-header .home-lotus-belief summary { min-height: 2.75rem; padding: .45rem 0; cursor: pointer; color: #ecda9e; font: 600 1.3rem/1.3 "Cormorant Garamond", Georgia, serif; }
+body.final-home-polish .home-circle-header .home-lotus-belief { width: 100%; padding: .3rem 1.2rem; }
+body.final-home-polish .home-circle-header .home-lotus-belief p { margin: .2rem 0 .9rem; }
+.home-circle-header__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.8rem; }
+.home-circle-header__links a { padding: .5rem 0; }
+.home-opening .home-land-invite { margin-top: clamp(2.6rem, 6vw, 4.5rem); }
+
+/* Doorways: larger words, an unmistakable first door, one door per row on phones. */
+.door-card__start { display: block; margin-bottom: .3rem; color: #8a4a2e; font: 700 .82rem/1.3 "Source Sans 3", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+body.final-home-polish .home-opening .home-doorways .door-card__lead { color: #4d4632; font: 400 1rem/1.5 "Source Sans 3", sans-serif; }
+body.final-home-polish .home-opening .home-doorways .door-card__cta { min-height: 2.75rem; display: grid; place-items: center; text-align: center; line-height: 1.15; }
+body.final-home-polish .home-opening .home-doorways .door-card--first .door-card__cta { border-color: #d9b45f; background: linear-gradient(135deg, #fbeab9, #eccb82); color: #26402c; }
+/* Painted doors are the buttons: picture beside words, right under the welcome painting. */
+body.final-home-polish .home-opening .home-hero-doorways { width: min(100%, 74rem); margin-top: clamp(1.3rem, 3vw, 2rem); }
+body.final-home-polish .home-opening .home-doorways .grow-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr)); gap: .9rem; }
+body.final-home-polish .home-opening .home-doorways .door-card { display: grid; grid-template-columns: 34% minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; column-gap: 1rem; min-height: 0; padding: .95rem .95rem 1rem .8rem; text-align: left; }
+body.final-home-polish .home-opening .home-doorways .door-card__art { grid-row: 1 / -1; align-self: center; margin: 0; border-radius: .8rem .8rem 2.6rem 2.6rem; }
+body.final-home-polish .home-opening .home-doorways .door-card h3 { align-self: end; margin: .1rem 0 .3rem; font-size: 1.5rem; text-align: left; }
+body.final-home-polish .home-opening .home-doorways .door-card__lead { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.42; text-align: left; }
+body.final-home-polish .home-opening .home-doorways .door-card__cta { grid-column: 2; justify-self: start; margin: 0; padding: .35rem 1rem; font-size: 1.08rem; }
+body.final-home-polish .home-opening .home-doorways .door-card__lotus--library { top: 81.2%; }

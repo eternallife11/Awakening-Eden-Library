@@ -23,12 +23,52 @@
       control.value = String(Math.max(Number(control.min), Math.min(Number(control.max), Number(value))));
     }
   }
-  restore(volume, 'eden-harmonics-volume');
+  // New key: the scale changed on 31 Dec 2026 when the soundscape was made properly audible.
+  restore(volume, 'eden-harmonics-level');
   restore(frequency, 'eden-harmonics-frequency', ['432', '528']);
   restore(nature, 'eden-harmonics-nature', ['forest', 'dawn', 'stream', 'rain', 'ocean', 'off']);
-  restore(mood, 'eden-harmonics-mood', ['rainforest', 'sunrise', 'heart', 'newearth', 'flute', 'pure']);
+  restore(mood, 'eden-harmonics-mood', ['rainforest', 'sunrise', 'heart', 'newearth', 'flute', 'handpan', 'pure']);
   restore(natureVolume, 'eden-harmonics-nature-volume');
   restore(instruments, 'eden-harmonics-instruments');
+
+  // Leaf buttons: each one is a ready-made mix of the controls in the sound panel.
+  const leaves = [...document.querySelectorAll('[data-sound-leaf]')];
+  const leafStatus = document.querySelector('[data-leaf-status]');
+  const spotifyLeaf = document.querySelector('[data-spotify-leaf]');
+  const spotifyHere = document.querySelector('#leaf-spotify');
+  let touched = false;
+  const PRESETS = {
+    birds: { nature: 'forest', instruments: false },
+    lemuria: { nature: 'forest', instruments: true, mood: 'rainforest' },
+    flutes: { nature: 'stream', instruments: true, mood: 'flute' },
+    handpan: { nature: 'off', instruments: true, mood: 'handpan' }
+  };
+  const matches = preset => scene() === preset.nature && instrumentsOn() === preset.instruments && (!preset.mood || currentMood() === preset.mood);
+  function closeSpotify() {
+    if (!spotifyHere || spotifyHere.hidden) return;
+    spotifyHere.replaceChildren();
+    spotifyHere.hidden = true;
+    spotifyLeaf.setAttribute('aria-expanded', 'false');
+  }
+  if (spotifyLeaf && spotifyHere) {
+    // Plays on this page. Without JavaScript the leaf is a normal link to Spotify.
+    spotifyLeaf.setAttribute('role', 'button');
+    spotifyLeaf.setAttribute('aria-expanded', 'false');
+    spotifyLeaf.setAttribute('aria-controls', 'leaf-spotify');
+    spotifyLeaf.addEventListener('keydown', event => { if (event.key === ' ') { event.preventDefault(); spotifyLeaf.click(); } });
+    spotifyLeaf.addEventListener('click', event => {
+      event.preventDefault();
+      if (!spotifyHere.hidden) return closeSpotify();
+      const frame = document.createElement('iframe');
+      frame.title = 'Our Awakening Eden playlist on Spotify';
+      frame.src = 'https://open.spotify.com/embed/playlist/1EdXfG3DFGkjpBhiNAa4wi?utm_source=generator';
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      spotifyHere.replaceChildren(frame);
+      spotifyHere.hidden = false;
+      spotifyLeaf.setAttribute('aria-expanded', 'true');
+      if (leafStatus) leafStatus.textContent = 'Press play in our playlist and keep reading.';
+    });
+  }
 
   let context, master, instrumentBus, noiseBuffer;
   const natureBuses = {};
@@ -45,7 +85,7 @@
   const scene = () => nature?.value || 'off';
   const instrumentsOn = () => instruments?.checked ?? false;
   const sceneNames = { forest: 'Tropical birds, kookaburra & magpies', dawn: 'Rainforest dawn · kookaburras & magpies', stream: 'Rainforest stream & birds', rain: 'Gentle rain', ocean: 'Ocean waves', off: 'Nature off' };
-  const moodNames = { rainforest: 'Rainforest dawn', sunrise: 'Hopeful sunrise', heart: 'Empowering heart', newearth: 'New Earth', flute: 'Flutes & handpan', pure: 'Pure tones' };
+  const moodNames = { rainforest: 'Rainforest dawn', sunrise: 'Hopeful sunrise', heart: 'Empowering heart', newearth: 'New Earth', flute: 'Flutes & handpan', handpan: 'Handpan', pure: 'Pure tones' };
   const currentMood = () => mood?.value || 'rainforest';
 
   // Real CC0 recordings from Freesound (credits in the player and in
@@ -106,6 +146,7 @@
       { s: 'bansuri', every: [38, 60], level: 0.75, first: 34 },
       { s: 'fluteLow', every: [55, 85], len: [16, 26], level: 0.7, first: 56 }
     ] },
+    handpan: { bed: { s: 'handpan', level: 1 }, layers: [] },
     pure: { layers: [] }
   };
   const NATURE_RECORDINGS = { dawn: { s: 'dawn', level: 0.16 }, stream: { s: 'stream', level: 0.2 } };
@@ -230,6 +271,7 @@
   }
 
   function loadRecordings() {
+    if (scene() !== 'forest') return Promise.resolve();
     if (recordingsPromise) return recordingsPromise;
     recordingsPromise = Promise.allSettled([
       ['tropical-birds-dubminister.mp3', buffer => { tropicalBirds = buffer; }],
@@ -264,15 +306,21 @@
       button.setAttribute('aria-pressed', String(playing));
       button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Lemuria Harmonics`);
       const headerLabel = button.querySelector('[data-harmonics-header-label]');
-      if (headerLabel) headerLabel.textContent = playing ? 'Pause Lemuria' : 'Play Lemuria';
+      if (headerLabel) headerLabel.textContent = playing ? (instrumentsOn() && currentMood() !== 'handpan' && currentMood() !== 'flute' ? 'Pause Lemuria' : 'Pause sound') : 'Play Lemuria';
       const icon = button.querySelector('[data-harmonics-icon]');
       if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
       const label = button.querySelector('[data-harmonics-label]');
       if (label) label.textContent = playing ? 'Pause soundscape' : 'Play soundscape';
     });
+    leaves.forEach(leaf => {
+      const on = playing && matches(PRESETS[leaf.dataset.soundLeaf]);
+      leaf.setAttribute('aria-pressed', String(on));
+      leaf.toggleAttribute('aria-busy', false);
+    });
     status.textContent = message || (playing
       ? `Playing · ${instrumentsOn() ? `${moodNames[currentMood()]} · ${root()} Hz · ` : ''}${sceneNames[scene()]}`
       : 'Sound paused · press Play whenever you like.');
+    if (leafStatus && (playing || touched)) leafStatus.textContent = status.textContent;
   }
   function gain(value, destination) {
     const node = context.createGain();
@@ -328,7 +376,16 @@
   function prepare() {
     if (context) return;
     context = new AudioEngine();
-    master = gain(0, context.destination);
+    master = context.createGain();
+    master.gain.value = 0;
+    // The field recordings are very quiet (about -40 LUFS), so lift the whole mix to a
+    // normal listening level and let a limiter catch any sudden peak.
+    const boost = context.createGain();
+    boost.gain.value = 14;
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -9; limiter.knee.value = 6; limiter.ratio.value = 16;
+    limiter.attack.value = 0.003; limiter.release.value = 0.25;
+    master.connect(boost).connect(limiter).connect(context.destination);
     instrumentBus = gain(0, master);
     recordingBus = gain(0, master);
     noiseBuffer = makeNoise();
@@ -394,7 +451,7 @@
     }
     if (scene() === 'forest' && tropicalBirds && nextForest < now + 1.2) {
       const start = Math.max(now + 0.08, nextForest);
-      fieldRecording(tropicalBirds, start, 0.8, 3);
+      fieldRecording(tropicalBirds, start, 1.35, 3);
       nextForest = start + tropicalBirds.duration - 3;
     }
     scheduleRecordings(now);
@@ -422,6 +479,7 @@
     scheduler = null;
   }
   async function play(next) {
+    if (next) { touched = true; closeSpotify(); }
     const currentRequest = ++requestId;
     wanted = next;
     save('eden-harmonics-enabled', next ? 'on' : 'off');
@@ -433,7 +491,7 @@
       }
       fieldSources.clear();
       if (context?.state === 'running') {
-        fade(master, 0, 0.08);
+        fade(master, 0, 0.055);
         pauseTimer = setTimeout(() => {
           if (wanted) return;
           for (const oscillator of transientVoices) { try { oscillator.stop(); } catch { /* Already ended. */ } }
@@ -456,20 +514,35 @@
     } catch {
       wanted = false;
       stopScheduler();
-      if (master) fade(master, 0, 0.08);
+      if (master) fade(master, 0, 0.055);
       if (context) context.suspend().catch(() => {});
       update('Sound could not start. Try Play again, or enjoy the Spotify playlist.');
     }
   }
   if (!AudioEngine) {
-    buttons.forEach(button => { button.disabled = true; });
+    [...buttons, ...leaves].forEach(button => { button.disabled = true; });
     for (const control of [volume, frequency, nature, natureVolume, instruments, mood]) if (control) control.disabled = true;
     status.textContent = 'Harmonics are unavailable in this browser. The Spotify playlist is still here for you.';
     return;
   }
   buttons.forEach(button => button.addEventListener('click', () => play(!(wanted && context?.state === 'running'))));
+  leaves.forEach(leaf => leaf.addEventListener('click', () => {
+    if (leaf.getAttribute('aria-pressed') === 'true') return play(false);
+    const preset = PRESETS[leaf.dataset.soundLeaf];
+    const set = (control, property, value) => {
+      if (!control || value === undefined || control[property] === value) return;
+      control[property] = value;
+      control.dispatchEvent(new Event('change'));
+    };
+    set(nature, 'value', preset.nature);
+    set(mood, 'value', preset.mood);
+    set(instruments, 'checked', preset.instruments);
+    if (wanted && context?.state === 'running') return update();
+    leaf.setAttribute('aria-busy', 'true');
+    play(true);
+  }));
   volume.addEventListener('input', () => {
-    save('eden-harmonics-volume', volume.value);
+    save('eden-harmonics-level', volume.value);
     if (context && wanted && context.state === 'running') fade(master, Number(volume.value) / 100, 0.15);
   });
   [[frequency, 'frequency'], [nature, 'nature'], [natureVolume, 'nature-volume'], [instruments, 'instruments'], [mood, 'mood']].forEach(([control, key]) => {
@@ -497,7 +570,7 @@
           nextBed = context.currentTime + 0.3;
         }
         if (control === nature) nextNatureBed = context.currentTime + 0.1;
-        if (wanted) loadSamples();
+        if (wanted) { loadSamples(); loadRecordings(); }
       }
       applyMix();
       if (wanted) update();

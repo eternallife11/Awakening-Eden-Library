@@ -41,6 +41,11 @@ descriptive alt text, never a header/footer/favicon logo.
 
 ## Working on this site
 
+- **Page dividers are painted, never line art** (Benjy, 21 and 30 Dec 2026). Use the paintings in `assets/dividers/`:
+  `celtic-tree-of-life`, `01-…tree-of-life`, `03-…butterfly`, `04-…garden-book`, `05-seed-water-roots-hummingbird`. Each at most
+  once per page. Never the `*-divider.svg` files, `eden-divider-*.svg` or `botanical-divider-01…06`. `02-…hummingbird` has a faint
+  Flower of Life in its crown: do not use it until it is repainted.
+- The Eden Designer stays off the homepage and Work with Benjy until Benjy says it is ready (30 Dec 2026).
 - Verify a deploy by fetching a route that only exists in the new version, not by timestamp.
 - Strict CSP: `script-src 'self'`. Never add inline `<script>` — put JS in an `eden-*.js` file.
 - `_headers` carries all HTTP headers.
