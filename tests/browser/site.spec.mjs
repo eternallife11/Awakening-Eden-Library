@@ -541,7 +541,7 @@ test('partnership page exposes the referral pathway and current service ladder',
     await expect(sticky).toBeVisible();
   }
   await expect(page.locator('footer')).toHaveCount(1);
-  await expect(page.locator('.botanical-divider img')).toHaveAttribute('srcset', /02-benji.*720w, .*02-benji.*1440w/);
+  await expect(page.locator('.botanical-divider img')).toHaveAttribute('srcset', /05-seed-water-roots.*720w, .*05-seed-water-roots.*1440w/);
   await expect(page.locator('#family-quinta h2')).toHaveText('A Family Quinta, Brought Back to Life');
   await expect(page.locator('main')).not.toContainText(/Adam|Sandra|Luísa/);
   await expect(page.locator('main img[src*="luisa-sim"]')).toHaveCount(0);
