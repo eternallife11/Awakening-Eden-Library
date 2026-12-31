@@ -257,8 +257,3 @@
   .vnext-hero__quote { order: 5; margin: .5rem 0 .3rem; }
 }
 .vnext-hero__quote p { font-size: clamp(1.3rem, 2.1vw, 1.65rem); }
-
-/* 29 Dec 2026: WhatsApp request for the €111 online session */
-.eden-price-overview__card .eden-session-note { grid-column: 1 / -1; margin: .5rem 0 .8rem; font-size: .95rem; }
-.eden-price-overview__card .eden-session-request { grid-column: 1 / -1; margin-top: .6rem; box-sizing: border-box; max-width: 100%; white-space: normal; text-align: center; color: #f4fbf4; text-decoration: none; }
-.eden-price-overview__card .eden-session-request:is(:hover, :focus-visible) { color: #fff; }

@@ -1,0 +1,104 @@
+/* Work with Benjy · finishing layer, 30 December 2026.
+   One calm rhythm, wide painting on computers, five outcomes that grow from seed to tree. */
+
+/* Headings use the width they have, so lines stop breaking after two words. */
+.work-vnext :is(#eden-price-overview-title, #watch-title, #design-inspiration-title, #illustrated-ideas-title, #living-outcomes-title) { max-width: 26ch; text-wrap: balance; }
+.work-vnext #watch-title { margin-inline: auto; }
+
+/* The move Benjy makes with people and land, in his own hand. */
+.work-vnext .hero-becoming { max-width: 34ch; margin: 0 0 1.2rem; color: #a2543a; font-family: "Caveat", cursive; font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1.22; text-wrap: pretty; }
+
+/* Valley painting: full width on computers, with one caption under each panel. */
+@media (min-width: 60.01rem) {
+  .work-vnext .vnext-hero > .vnext-hero__grid { grid-template-areas: "copy photo" "land land" "roots roots" "prices prices"; row-gap: clamp(3rem, 5vw, 5rem); align-items: center; }
+  .work-vnext .vnext-hero .meet-us { margin-bottom: 0; }
+  .work-vnext .vnext-hero__landscape { margin: 0; }
+  .work-vnext .vnext-hero__landscape .valley-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem clamp(1.5rem, 3vw, 2.8rem); padding: 1.4rem .4rem 0; }
+  .work-vnext .valley-story > span { grid-column: 1 / -1; font-size: 1.6rem; }
+  .work-vnext .valley-story > a { grid-column: 1 / -1; justify-self: start; margin-top: .6rem; }
+}
+
+/* Regenerative Interbeing and the five outcomes. */
+.work-vnext .living-outcomes #living-outcomes-title { max-width: none; margin-inline: auto; color: #8a5632; font: 600 .95rem/1.4 "Source Sans 3", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.work-vnext .living-outcomes .roots-heart { max-width: 22ch; margin: 1.1rem auto 0; color: #1f3f2b; font: 600 clamp(2.1rem, 4.2vw, 3.6rem)/1.06 "Cormorant Garamond", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.work-vnext .living-outcomes .roots-intro { font-size: 1.08rem; line-height: 1.6; }
+.work-vnext .living-outcomes ul { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 1rem clamp(.8rem, 2vw, 2rem); margin: clamp(2rem, 4vw, 3.4rem) 0 1.6rem; }
+.work-vnext .living-outcomes li { display: grid; grid-template-rows: auto 2.4em; gap: .6rem; font-size: clamp(1.2rem, 1.7vw, 1.45rem); }
+.work-vnext .living-outcomes li img { width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+/* Each drawing is a little taller than the one before: seed, sprout, sapling, tree, home. */
+.work-vnext .living-outcomes li:nth-child(1) img { height: 4.6rem; }
+.work-vnext .living-outcomes li:nth-child(2) img { height: 6.2rem; }
+.work-vnext .living-outcomes li:nth-child(3) img { height: 7.8rem; }
+.work-vnext .living-outcomes li:nth-child(4) img { height: 9.2rem; }
+.work-vnext .living-outcomes li:nth-child(5) img { height: 10.4rem; }
+@media (max-width: 46rem) {
+  .work-vnext .living-outcomes { padding-block: 2rem 1rem; }
+  .work-vnext .living-outcomes ul { grid-template-columns: 1fr; gap: 0; max-width: 21rem; margin-inline: auto; }
+  .work-vnext .living-outcomes li { grid-template: auto / 6.5rem 1fr; align-items: center; gap: 1.1rem; padding: .75rem 0; border-bottom: 1px solid rgb(109 139 91 / .28); font-size: 1.4rem; text-align: left; }
+  .work-vnext .living-outcomes li:last-child { border-bottom: 0; }
+  .work-vnext .living-outcomes li:nth-child(1) img { height: 3.2rem; }
+  .work-vnext .living-outcomes li:nth-child(2) img { height: 4.1rem; }
+  .work-vnext .living-outcomes li:nth-child(3) img { height: 4.9rem; }
+  .work-vnext .living-outcomes li:nth-child(4) img { height: 5.6rem; }
+  .work-vnext .living-outcomes li:nth-child(5) img { height: 6.4rem; }
+}
+
+/* Room between chapters. */
+.work-vnext .work-examples > :is(.eden-watch, .early-design-gallery, .eden-pastwork) { margin-block: clamp(3.4rem, 7vw, 6.5rem); }
+.work-vnext #start-here { max-width: 60rem; margin-inline: auto; }
+@media (min-width: 44.01rem) { .work-vnext #start-here .eden-price-overview__grid { column-gap: clamp(2rem, 5vw, 4.5rem); } }
+.work-vnext .eden-price-overview__card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.work-vnext #start-here .eden-price-overview__price { font-size: 1.5rem; }
+.work-vnext .hero-first-steps__invitation { font-size: 1rem; }
+
+/* The Cairns frame has film lettering along its lower edge. */
+.work-vnext .garden-real img[src*="cairns-syntropic-research"] { object-position: 50% 18%; }
+
+/* Two portraits, side by side. */
+.eden-who-we-love--photos .eden-who-we-love__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; margin-inline: auto; }
+.eden-who-we-love--photos .eden-who-we-love__gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.living-outcomes summary:focus-visible { outline: 3px solid #92482e; outline-offset: 3px; }
+.living-outcomes img[src*="growth-stage-07"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+@media (min-width: 46.01rem) { .work-vnext .living-outcomes li { grid-template-rows: auto 3.5em; } }
+
+/* Painted chapter divider: our own hand-painted art, never line icons. Each painting once per page. */
+.painted-divider { width: min(100%, 54rem); margin: 0 auto clamp(1.2rem, 3vw, 2.2rem); pointer-events: none; }
+.painted-divider img { display: block; width: 100%; height: auto; }
+.work-vnext .painted-divider { margin-block: clamp(3rem, 6vw, 5.5rem) clamp(1.6rem, 3vw, 2.6rem); }
+.work-vnext #services > .painted-divider { margin-top: 0; }
+.work-vnext #services-title { max-width: none; text-wrap: balance; }
+
+/* Handwritten lines and fuller drawings for the five outcomes. */
+.work-vnext .living-outcomes .roots-together { margin: 1.1rem auto 0; color: #46543f; font-size: 1.08rem; line-height: 1.5; }
+.work-vnext .living-outcomes li small { color: #96492f; font: 500 1.3rem/1.12 "Caveat", cursive; text-wrap: balance; }
+.work-vnext .meet-us p + p { margin-top: .7rem; }
+@media (min-width: 46.01rem) {
+  .work-vnext .living-outcomes { max-width: 68rem; }
+  .work-vnext .living-outcomes ul { align-items: start; }
+  .work-vnext .living-outcomes li { grid-template-rows: 13rem auto auto; align-content: start; gap: .55rem; }
+  .work-vnext .living-outcomes li img { align-self: end; }
+  .work-vnext .living-outcomes li:nth-child(1) img { height: 5.6rem; }
+  .work-vnext .living-outcomes li:nth-child(2) img { height: 7.8rem; }
+  .work-vnext .living-outcomes li:nth-child(3) img { height: 9.6rem; }
+  .work-vnext .living-outcomes li:nth-child(4) img { height: 11.2rem; }
+  .work-vnext .living-outcomes li:nth-child(5) img { height: 12.8rem; }
+}
+@media (max-width: 46rem) {
+  .work-vnext .living-outcomes li { grid-template: auto auto / 7.4rem 1fr; gap: .1rem 1.1rem; }
+  .work-vnext .living-outcomes li img { grid-row: 1 / 3; }
+  .work-vnext .living-outcomes li span { align-self: end; }
+  .work-vnext .living-outcomes li small { align-self: start; }
+  .work-vnext .living-outcomes li:nth-child(1) img { height: 4rem; }
+  .work-vnext .living-outcomes li:nth-child(2) img { height: 5rem; }
+  .work-vnext .living-outcomes li:nth-child(3) img { height: 5.8rem; }
+  .work-vnext .living-outcomes li:nth-child(4) img { height: 6.6rem; }
+  .work-vnext .living-outcomes li:nth-child(5) img { height: 7.4rem; }
+}
+.work-vnext .living-outcomes li img { object-position: bottom; }
+
+.sketch-welcome .field-sound.leaf-sounds { margin-top: 1rem; }
+.sketch-welcome .field-sound .leaf-sound { border: 0; background: none; text-decoration: none; }
+/* The sketch's full-bleed image rules must not reach the small leaves. */
+.work-vnext .sketch-welcome .field-sound .leaf-sound__leaf img, .sketch-welcome .field-sound .leaf-sound__leaf img { width: 100%; max-width: 100%; height: auto; margin: 0; transform: none; -webkit-mask: none; mask: none; mix-blend-mode: normal; }
+.sketch-welcome .field-sound .leaf-sound { color: #1f3f2b; font-size: 1.12rem; font-weight: 650; }
