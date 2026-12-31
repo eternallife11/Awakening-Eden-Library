@@ -1,5 +1,13 @@
 # Awakening Eden — current handoff
 
+## 30 December 2026 · Homepage opening · Regenerative Interbeing (review candidate, Claude)
+
+- 31 Dec (Benjy): "Play sound whilst reading" leaves (birds, Lemuria, flutes, handpan, Spotify on the page) in `eden-harmonics.js`; the mix is lifted through a limiter because it was far too quiet. Benjy & Sofia and the intro now sit above the letter.
+- **Newest direction (Benjy, 30 Dec 22:08), replaces the order below:** the earlier welcome was better. The live letter, intro and Sofia's words are restored word for word. Order (22:36): painting, six painted doors as the buttons (guide, library, Benjy, Sofia, village vision, partners), Benjy & Sofia, intro, letter, village vision, Regenerative Interbeing, five outcomes, land support. Do not shorten the opening again.
+- Later the same evening (Benjy): the painted colibri tree opens the philosophy, and seed, water and roots replaces the painting with a faint Flower of Life. Eden Designer removed until it is ready. More poetic outcome wording and larger drawings. The divider rule is now in CLAUDE.md.
+- New order: painting, one sentence and two buttons, Regenerative Interbeing, five outcomes with one growing tree, Benjy & Sofia, the letter in one disclosure, four doorways, land support, Eden Designer. Everything after that is unchanged, except the closing line in the mission section.
+- `eden-home-interbeing.css` only; the tree follows the open `<details>`, so there is no new script. The earlier intro sentences now live inside the letter.
+- Separate from #94 and #95. Merging to `main` publishes. Owner approval of the preview comes first.
 ## 30 December 2026 · Work with Benjy finish (review candidate, #95, Claude)
 
 - 31 Dec (Benjy): the quinta drawing comes from Sandra and may be used publicly. Handpan and Spotify are painted leaf play buttons (`eden-leaf-sound.css`, `assets/sound-leaves/`); handpan volume raised.

@@ -130,10 +130,19 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(page.getByRole('heading', { level: 1, name: 'Awakening Eden' })).toBeVisible();
   await expect(page.locator('.home-together')).toHaveText('We love regenerating land, life & relationship.');
   await expect(page.locator('.hero-promise')).toContainText('already taking root within thousands of beautiful hearts like yours.');
+  await expect(page.locator('.home-intro')).toContainText('We help people and projects restore soil, hold water');
+  await expect(page.locator('.home-intro')).toContainText('Remembering our true nature.');
+  await expect(page.locator('#to-the-brave-hearts')).toContainText('the wolves and the eagles');
+  const philosophy = page.locator('#regenerative-interbeing');
+  await expect(philosophy.getByRole('heading', {level:2})).toHaveText('We are life creating the conditions for more life to thrive.');
+  await expect(philosophy.locator('a[href="/regenerate-together"]')).toBeVisible();
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-intro, .home-core-guide, .home-welcome, .home-doorways, .designer-invite, .home-land-invite, .home-circle-header, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .leaf-sounds, .home-doorways, .home-welcome, .home-intro, .home-invitation, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
+
+  await expect(page.locator('main img[src$="-divider.svg"]')).toHaveCount(0);
+  await expect(page.locator('.home-interbeing .painted-divider img')).toHaveAttribute('src', /celtic-tree-of-life\.webp/);
 
   const welcome = page.locator('.home-welcome');
   await expect(welcome.locator('img')).toHaveAttribute('src', /benjy-sofia-tree-planting-1280\.webp/);
@@ -141,9 +150,9 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(page.locator('img[src$="benjy-sofia-tree-planting-1280.webp"]')).toHaveCount(1);
   const openingActions = page.locator('.home-hero-doorways');
   await expect(openingActions.getByRole('heading', {name:'Choose the doorway that calls you.'})).toBeVisible();
-  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('Our free core guide');
+  await expect(openingActions.locator('a[href="/start-here"]')).toContainText('principles of regenerative living, farming and agroforestry');
   await expect(openingActions.locator('a[href="/work-with-benjy"]')).toContainText('Online and on-land consulting');
-  await expect(openingActions.locator('a.door-card')).toHaveCount(4);
+  await expect(openingActions.locator('a.door-card')).toHaveCount(6);
 
   await expect(page.getByRole('heading', { level: 2, name: 'We are Benjy & Sofia.' })).toBeVisible();
   await expect(page.locator('.hero-manifesto')).toContainText('A more beautiful future begins when inner care becomes visible');
@@ -152,7 +161,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
     return selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top + scrollY);
   });
   expect(openingOrder).toEqual([...openingOrder].sort((a, b) => a - b));
-  // The land-support invitation near the top is the single place that invites people to work with Benjy.
+  // The doorway leads to Benjy; the land-support invitation explains the offer.
   await expect(page.locator('.home-land-invite').getByRole('link', {name:'Work with Benjy'})).toHaveAttribute('href','/work-with-benjy');
   await expect(page.locator('#hero-land-invitation')).toHaveCount(0);
   await expect(page.locator('.founders-welcome__portrait')).toHaveCount(0);
@@ -165,9 +174,9 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(circle).toContainText('still dreaming, planting and walking toward the land');
 
   const fourDoors = page.locator('.grow-section--oct03 .door-card');
-  await expect(fourDoors).toHaveCount(4);
-  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/living-library');
-  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/start-here');
+  await expect(fourDoors).toHaveCount(6);
+  await expect(fourDoors.nth(0)).toHaveAttribute('href', '/start-here');
+  await expect(fourDoors.nth(1)).toHaveAttribute('href', '/living-library');
   await expect(fourDoors.nth(2)).toHaveAttribute('href', '/work-with-benjy');
   const lotusPositions = await page.locator('.door-card__lotus').evaluateAll(images => images.map(image => {
     const art = image.parentElement.getBoundingClientRect();
@@ -433,7 +442,8 @@ test('Living Library field-guide routes open their intended guide pages', async 
 test('future pathways are honest, connected and lightly surfaced', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const paths = page.locator('.future-paths');
-  await expect(paths.getByRole('link', { name: /Eden Designer/ })).toHaveAttribute('href', '/eden-designer');
+  // The Eden Designer rests off the homepage until Benjy says it is ready.
+  await expect(page.locator('main a[href*="designer"]')).toHaveCount(0);
   await expect(paths.getByRole('link', { name: /Affordable regenerative village vision/ })).toHaveAttribute('href', '/village-vision');
   await expect(paths.getByRole('link', { name: /Village research garden/ })).toHaveAttribute('href', '/village-research');
 
@@ -854,10 +864,10 @@ test('Homepage introduces Benjy’s land support near the beginning with one cle
   // The five topics are supporting text, not links to sections that do not exist.
   await expect(invite.locator('.home-land-invite__topics li')).toHaveCount(5);
   await expect(invite.locator('.home-land-invite__topics a')).toHaveCount(0);
-  // It sits before the Circle of Belonging painting, near the top of the page.
+  // The village vision comes first now; the land invitation follows the five outcomes.
   const inviteTop = await invite.evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
-  const circleTop = await page.locator('.home-circle-header').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
-  expect(inviteTop).toBeLessThan(circleTop);
+  const outcomesTop = await page.locator('.home-outcomes').evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
+  expect(inviteTop).toBeGreaterThan(outcomesTop);
 });
 
 
