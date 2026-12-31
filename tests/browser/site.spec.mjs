@@ -138,7 +138,7 @@ test('homepage exposes the final opening journey and approved visual choices', a
   await expect(philosophy.locator('a[href="/regenerate-together"]')).toBeVisible();
   await expect(page.locator('.home-circle-header picture img')).toHaveAttribute('src', /circle-of-belonging-painted-tree-home-oct23-1448\.webp/);
   await expect(page.locator('img[src$="circle-of-belonging-painted-tree-home-oct23-1448.webp"]')).toHaveCount(1);
-  const headerOrder = await page.locator('#hero-title, .home-doorways, .home-invitation, .home-welcome, .home-intro, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
+  const headerOrder = await page.locator('#hero-title, .leaf-sounds, .home-doorways, .home-welcome, .home-intro, .home-invitation, .home-circle-header, .home-interbeing, .home-outcomes, .home-land-invite, .home-opening__harmonics').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top + scrollY));
   expect(headerOrder).toEqual([...headerOrder].sort((a,b)=>a-b));
 
   await expect(page.locator('main img[src$="-divider.svg"]')).toHaveCount(0);

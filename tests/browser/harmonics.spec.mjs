@@ -37,7 +37,7 @@ test('harmonics play, pause, volume and remembered quiet remain under visitor co
   await page.locator('#harmonics-instruments').uncheck();
   expect(await page.evaluate(()=>localStorage.getItem('eden-harmonics-enabled'))).toBe('on');
   await page.locator('#harmonics-volume').fill('12');
-  expect(await page.evaluate(()=>localStorage.getItem('eden-harmonics-volume'))).toBe('12');
+  expect(await page.evaluate(()=>localStorage.getItem('eden-harmonics-level'))).toBe('12');
   await player.click();
   await expect(header).toHaveAttribute('aria-pressed','false');
   await expect.poll(()=>page.evaluate(()=>window.edenAudio.contexts[0].state)).toBe('suspended');
@@ -153,6 +153,36 @@ test('soundscapes load real CC0 recordings, retune them to the chosen tuning and
     await expect(page.locator('.harmonics-mix a[href*="freesound.org/people/"]').filter({ hasText: creator })).toHaveCount(1);
   }
   expect(errors).toEqual([]);
+});
+
+test('painted leaves play birds, flutes and handpan at a clearly audible level, and Spotify opens in place', async ({page}) => {
+  await page.addInitScript(() => {
+    const Original = window.AudioContext;
+    window.AudioContext = class extends Original {
+      createDynamicsCompressor() {
+        const node = super.createDynamicsCompressor();
+        const analyser = this.createAnalyser(); analyser.fftSize = 32768; node.connect(analyser);
+        window.edenOut = analyser; return node;
+      }
+    };
+  });
+  await page.route('https://open.spotify.com/**', route => route.fulfill({contentType:'text/html', body:'<p>playlist</p>'}));
+  await page.goto('/');
+  const db = () => page.evaluate(() => { const d = new Float32Array(window.edenOut.fftSize); window.edenOut.getFloatTimeDomainData(d); return 10 * Math.log10(d.reduce((s, x) => s + x * x, 1e-12) / d.length); });
+  for (const name of ['birds', 'handpan', 'flutes', 'lemuria']) {
+    const leaf = page.locator(`[data-sound-leaf="${name}"]`);
+    await leaf.click();
+    await expect(leaf).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-sound-leaf][aria-pressed="true"]')).toHaveCount(1);
+    await expect.poll(db, {timeout: 20000}).toBeGreaterThan(-36);
+    expect(await db()).toBeLessThan(-6);
+  }
+  const spotify = page.locator('[data-spotify-leaf]');
+  await spotify.click();
+  await expect(page.locator('#leaf-spotify iframe')).toHaveCount(1);
+  await expect(page.locator('[data-sound-leaf][aria-pressed="true"]')).toHaveCount(0);
+  await page.locator('[data-sound-leaf="birds"]').click();
+  await expect(page.locator('#leaf-spotify iframe')).toHaveCount(0);
 });
 
 test('sound gracefully offers Spotify when Web Audio is unavailable', async ({page}) => {
