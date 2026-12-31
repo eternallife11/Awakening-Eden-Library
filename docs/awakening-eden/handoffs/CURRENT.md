@@ -8,6 +8,21 @@
 - New order: painting, one sentence and two buttons, Regenerative Interbeing, five outcomes with one growing tree, Benjy & Sofia, the letter in one disclosure, four doorways, land support, Eden Designer. Everything after that is unchanged, except the closing line in the mission section.
 - `eden-home-interbeing.css` only; the tree follows the open `<details>`, so there is no new script. The earlier intro sentences now live inside the letter.
 - Separate from #94 and #95. Merging to `main` publishes. Owner approval of the preview comes first.
+## 30 December 2026 · Work with Benjy finish (review candidate, #95, Claude)
+
+- 31 Dec (Benjy): the quinta drawing comes from Sandra and may be used publicly. Handpan and Spotify are painted leaf play buttons (`eden-leaf-sound.css`, `assets/sound-leaves/`); handpan volume raised.
+- Later the same evening (Benjy): line dividers replaced by two paintings (seed, water and roots before the prices; Tree of Life before the services). Eden Designer section removed until it is ready. Outcomes have a handwritten line each and larger drawings.
+- Benjy asked Claude to take over #95. Four outcomes are now five under "Regenerative Interbeing", growing from seed to tree, with one measuring disclosure. New layer: `eden-work-finish.css`.
+- On computers the valley painting is full width with one caption under each panel. Two garden photos shown twice were removed from the later gallery. The FAQ now describes the form correctly. One enquiry form on the page; prices and terms unchanged.
+- The enquiry test pointed at a link name that no longer existed; it now follows the real link inside the folded service.
+- Before release: owner yes, and owner confirmation that the quinta sketch may be used publicly. #93 comes first, then #95. Do not merge #92 over this page.
+
+## 30 December 2026 · Hand-sketched welcome (review candidate, Claude)
+
+- Benjy's new visual direction after feedback that pages looked like AI flyers: natural ink-and-watercolour sketches on open paper. His quinta sketch now opens Work with Benjy, Partners and Parceiros, above the existing openings. Text and buttons are live HTML; the flyer lettering was removed from the drawing. Existing headings, photos, prices and films are unchanged.
+- Work with Benjy (Benjy, 30 Dec midday): the welcome also has a WhatsApp button, and on phones and tablets the photo of him teaching follows it directly. Benjy and Sofia's photo and one-line invitation now sit above the prices; the later section keeps its four photos. The gardens gallery stays where it is.
+- Shared style: `eden-sketch-welcome.css`, images in `assets/sketch/`. The source is 1199 px wide; replace it with the clean original without lettering when available.
+- Merging to `main` publishes. Owner approval of the preview comes first.
 
 ## 29 December 2026 · Land form: send on WhatsApp (review candidate, Claude)
 
