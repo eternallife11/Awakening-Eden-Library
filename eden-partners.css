@@ -269,3 +269,7 @@
   .quinta .offer-head { flex-wrap: wrap; }
   .quinta #online .enlarge { flex-basis: 100%; }
 }
+
+/* 29 Dec 2026: section for eco-home builders and architects */
+.quinta #home-builders p, .quinta #home-builders ol { max-width: 72ch; }
+.quinta #home-builders li { margin-block: .35rem; }
