@@ -893,9 +893,9 @@ for (const [route, title] of [
     await page.goto(route, { waitUntil: 'load' });
     const welcome = page.locator('.sketch-welcome');
     await expect(welcome.getByText(title, { exact: true })).toBeVisible();
-    await expect.poll(() => welcome.locator('img').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => welcome.locator('> img').evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
     const box = await page.evaluate(() => {
-      const img = document.querySelector('.sketch-welcome img').getBoundingClientRect();
+      const img = document.querySelector('.sketch-welcome > img').getBoundingClientRect();
       return { centre: img.left + img.width / 2, half: document.documentElement.clientWidth / 2, before: img.top < document.querySelector('h1').getBoundingClientRect().top, overflow: document.documentElement.scrollWidth - innerWidth };
     });
     expect(Math.abs(box.centre - box.half)).toBeLessThan(3);

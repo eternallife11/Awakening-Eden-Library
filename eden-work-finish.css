@@ -96,3 +96,9 @@
   .work-vnext .living-outcomes li:nth-child(5) img { height: 7.4rem; }
 }
 .work-vnext .living-outcomes li img { object-position: bottom; }
+
+.sketch-welcome .field-sound.leaf-sounds { margin-top: 1rem; }
+.sketch-welcome .field-sound .leaf-sound { border: 0; background: none; text-decoration: none; }
+/* The sketch's full-bleed image rules must not reach the small leaves. */
+.work-vnext .sketch-welcome .field-sound .leaf-sound__leaf img, .sketch-welcome .field-sound .leaf-sound__leaf img { width: 100%; max-width: 100%; height: auto; margin: 0; transform: none; -webkit-mask: none; mask: none; mix-blend-mode: normal; }
+.sketch-welcome .field-sound .leaf-sound { color: #1f3f2b; font-size: 1.12rem; font-weight: 650; }

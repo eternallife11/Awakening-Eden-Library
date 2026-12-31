@@ -12,9 +12,10 @@
   const button = document.querySelector('#field-play');
   if (!track || !button) return;
   button.hidden = false;
-  track.volume = 0.12;
+  track.volume = 0.6;
+  const label = button.querySelector('[data-field-label]') || button;
   const sync = () => {
-    button.textContent = track.paused ? 'Play soft handpan' : 'Pause handpan';
+    label.textContent = track.paused ? 'Play handpan' : 'Pause handpan';
     button.setAttribute('aria-pressed', String(!track.paused));
   };
   track.addEventListener('play', sync);
@@ -24,7 +25,7 @@
     document.querySelectorAll('video').forEach(v => { if (!v.muted) v.pause(); });
     try { await track.play(); }
     catch (error) {
-      if (error.name !== 'AbortError') button.textContent = 'Sound unavailable · retry';
+      if (error.name !== 'AbortError') label.textContent = 'Sound unavailable · retry';
     }
   });
   document.addEventListener('play', event => {
