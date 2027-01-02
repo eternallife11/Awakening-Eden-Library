@@ -23,10 +23,10 @@ test('Eden Land Questionnaire gives visitors a clear, protected three-step path'
   await expect(page.locator('script[src^="eden-enquiry.js"]')).toHaveCount(1);
 
   // The enquiry link sits inside its folded service, next to the WhatsApp option.
-  const clarityLink = page.locator('a[data-enquiry-service="Land + Project Clarity Session — €111"]');
+  const clarityLink = page.locator('a[data-enquiry-service="Land + Project Clarity Session — €222"]');
   await page.locator('#services details.field-fold').filter({ has: clarityLink }).locator('> summary').click();
   await clarityLink.click();
-  await expect(form.locator('select[name="service-interest"]')).toHaveValue('Land + Project Clarity Session — €111');
+  await expect(form.locator('select[name="service-interest"]')).toHaveValue('Land + Project Clarity Session — €222');
 
   await form.getByLabel('Where is the land?').fill('Coimbra, Portugal');
   await form.getByLabel('What are you caring for?').selectOption({ label: 'Home garden' });
